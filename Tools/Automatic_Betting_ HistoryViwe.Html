@@ -210,20 +210,6 @@
   }
   .empty i { font-size: 22px; margin-bottom: 8px; display: block; opacity: 0.5; }
 
-  /* ============ PERMISSION BANNER ============ */
-  .perm-banner {
-    display: flex; align-items: flex-start; gap: 9px;
-    margin: 0 0 8px; padding: 9px 12px;
-    background: var(--demo-bg); border: 1px solid var(--border); border-radius: 12px;
-    color: var(--demo-text); font-size: 0.7rem; font-weight: 700; line-height: 1.5;
-  }
-  .perm-banner i { margin-top: 2px; }
-  .perm-x {
-    margin-left: auto; background: none; border: none; cursor: pointer;
-    color: inherit; opacity: 0.65; font-size: 14px; line-height: 1;
-    padding: 2px 3px; flex-shrink: 0;
-  }
-  .perm-x:active { opacity: 1; transform: scale(0.9); }
   .brand-sub .ver { color: var(--text-subtle); opacity: 0.85; letter-spacing: 0.04em; }
 
   /* ============ ROW MENU ============ */
@@ -334,7 +320,6 @@
     </div>
   </div>
   <div><span class="count-chip" id="histChip"></span></div>
-  <div id="permBanner" class="perm-banner" hidden><i class="fa-solid fa-triangle-exclamation"></i><span id="permTxt"></span><button class="perm-x" id="permX" type="button" aria-label="Close">&#10005;</button></div>
   <div id="histList"></div>
 </main>
 
@@ -401,10 +386,8 @@ let PLATFORM = 'ck';
 let sessionsCache = [], liveCache = [];
 let fRange = 'all', fDate = '', fMod = 'all';
 let connState = false;
-let permDeniedSess = false;   // owner_panel/sessions read denied
-let permDeniedLive = false;   // owner_panel/live read denied
-let everSessOk = false;       // sessions data loaded at least once -> banner can never show again
-let permDismissed = false;    // user closed the banner manually
+let permDeniedSess = false;   // owner_panel/sessions read denied (drives auto-retry only)
+let permDeniedLive = false;   // owner_panel/live read denied (drives auto-retry only)
 let renderTimer = null;
 let retryTimer = null;
 let currentRec = null;      // session record shown in the open modal
@@ -432,7 +415,6 @@ const T = {
     st_win_sec: 'Win In A Row', st_lose_sec: 'Lose In A Row', st_none: 'None',
     win_word: 'Win', lose_word: 'Lose', times_in_row: 'Times In a Row',
     uf_title: 'Live Feed', uf_no_events: 'No events yet',
-    perm_denied: 'Database read is not allowed yet - Firebase Rules must allow public read on owner_panel/sessions and owner_panel/live.',
     close: 'Close', bal: 'Bal'
   },
   mm: {
@@ -453,7 +435,6 @@ const T = {
     st_win_sec: 'ဆက်တိုက် အနိုင်ရမှု', st_lose_sec: 'ဆက်တိုက် အရှုံး', st_none: 'မရှိပါ',
     win_word: 'အနိုင်', lose_word: 'အရှုံး', times_in_row: 'ပွဲ ဆက်တိုက်',
     uf_title: 'တိုက်ရိုက် ဖြစ်စဉ်', uf_no_events: 'ဖြစ်ရပ် မရှိသေးပါ',
-    perm_denied: 'Database ဖတ်ခွင့် မရှိသေးပါ - Firebase Rules တွင် owner_panel/sessions နှင့် owner_panel/live ကို public read ခွင့်ပြုရန် လိုအပ်သည်။',
     close: 'ပိတ်', bal: 'Bal'
   }
 };
@@ -538,32 +519,17 @@ function maskUid(s) {
 }
 
 // ================= FIREBASE LISTENERS =================
-// Permission flags are tracked per path; the banner only reacts to the sessions path
-// (the critical one). The SDK sometimes fires a transient permission_denied on a
-// listen, and a denied listen is cancelled by the SDK forever - so the banner is
-// delayed 20s (transient blips never show) and a timer re-attaches denied listens
-// every 15s. When rules become readable the page self-heals and the banner
-// disappears without a reload.
-let permConfirmT = null;      // banner show timer (only if denial persists)
-function sessFlagOk() {
-  permDeniedSess = false;
-  everSessOk = true;            // data arrived -> read access is proven, banner is pointless from now on
-  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
-  updatePerm();
-}
-function sessFlagDenied() {
-  permDeniedSess = true;
-  startRetry();
-  if (permConfirmT) clearTimeout(permConfirmT);
-  permConfirmT = setTimeout(updatePerm, 20000);   // show banner only if still denied (retry heals in 15s)
-}
-function liveFlagOk()   { permDeniedLive = false; }
+// Permission flags only drive the auto-retry loop: the SDK sometimes fires a
+// transient permission_denied on a listen, and a denied listen is cancelled by
+// the SDK forever - so a timer re-attaches denied listens every 15s and the page
+// self-heals when rules become readable, without a reload. No banner is shown.
+function sessFlagOk()     { permDeniedSess = false; }
+function sessFlagDenied() { permDeniedSess = true; startRetry(); }
+function liveFlagOk()     { permDeniedLive = false; }
 function liveFlagDenied() { permDeniedLive = true; startRetry(); }
 function attach() {
   if (ATTACHED.length) return;
-  permDeniedSess = false; permDeniedLive = false; permDismissed = false;
-  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
-  updatePerm();
+  permDeniedSess = false; permDeniedLive = false;
   const reg = (r, onOk, onErr, cb) => {
     const fn = r.on('value', s => { onOk(); cb(s); }, () => { onErr(); });
     ATTACHED.push({ r, fn });
@@ -613,8 +579,6 @@ function detach() {
   sessionsCache = []; liveCache = [];
   prevVals.clear();
   permDeniedSess = false; permDeniedLive = false;
-  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
-  updatePerm();
   closeModal();
   scheduleRender();
 }
@@ -630,7 +594,6 @@ function switchPlatform(p) {
 function renderStatic() {
   document.getElementById('appTitle').textContent = t('app_title');
   document.title = t('app_title');
-  document.getElementById('permTxt').textContent = t('perm_denied');
   document.getElementById('siClose').textContent = t('close');
   document.getElementById('stClose').textContent = t('close');
   document.getElementById('ufClose').textContent = t('close');
@@ -646,13 +609,6 @@ function renderConn() {
   dot.classList.toggle('on', connState);
   txt.textContent = connState ? t('conn_on') : t('conn_off');
 }
-function updatePerm() {
-  // Show only when sessions read is denied BEFORE any data ever arrived.
-  // If history is visible, read access is proven - a "read not allowed" banner
-  // would be a false alarm, so it stays hidden no matter what the flags say.
-  document.getElementById('permBanner').hidden = !permDeniedSess || everSessOk || permDismissed;
-}
-
 // ================= RENDER: PLATFORM TABS =================
 function renderPTabs() {
   document.getElementById('ptabs').innerHTML = PLATFORMS.map(p =>
@@ -1026,7 +982,6 @@ function renderFeedList() {
 }
 
 document.getElementById('siClose').addEventListener('click', closeModal);
-document.getElementById('permX').addEventListener('click', () => { permDismissed = true; updatePerm(); });
 document.getElementById('stClose').addEventListener('click', closeModal);
 document.getElementById('ufClose').addEventListener('click', closeModal);
 document.querySelectorAll('.overlay').forEach(o =>
