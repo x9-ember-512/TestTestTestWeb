@@ -554,6 +554,8 @@
     animation: iframeLogoPulse 1.6s ease-in-out infinite;
   }
   .iframe-loading-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .iframe-loading-logo.iframe-loading-logo--icon { display: flex; align-items: center; justify-content: center; background: rgba(99, 102, 241, 0.12); color: var(--ck-2); font-size: 26px; }
+  body.dark .iframe-loading-logo.iframe-loading-logo--icon { background: rgba(129, 140, 248, 0.15); color: #a5b4fc; }
   @keyframes iframeLogoPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.95); opacity: 0.85; } }
   .iframe-loading-spinner {
     width: 24px; height: 24px; border-radius: 50%;
@@ -1459,6 +1461,11 @@
             <div class="tool-card-body"><div class="tool-card-title" data-t="bet_size_customize_btn">Bet Size Customize</div></div>
             <i class="fa-solid fa-chevron-right tool-card-arrow"></i>
           </button>
+          <button class="tool-card" onclick="openAutoBetHistory()" style="animation-delay: 150ms;">
+            <div class="tool-card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="tool-card-body"><div class="tool-card-title" data-t="auto_bet_history_btn">Automatic Betting History</div></div>
+            <i class="fa-solid fa-chevron-right tool-card-arrow"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -1697,6 +1704,7 @@
       premium_activated: 'Premium Activated', premium_removed: 'Premium Removed',
       fixing_in_progress: 'Fixing in progress... Please wait',
       loading_game: 'Loading Game...', loading_history: 'Loading History...',
+      auto_bet_history_btn: 'Automatic Betting History', loading_auto_history: 'Loading Automatic Betting History...',
       telegram_title: 'Telegram',
       auto_bot_title: 'Automatic Prediction Bot',
       tg_ch1_title: 'Telegram Channel 1', tg_ch2_title: 'Telegram Channel 2',
@@ -1740,6 +1748,7 @@
       premium_activated: 'ပရီမီယံ အသက်သွင်းပြီး', premium_removed: 'ပရီမီယံ ဖြုတ်လိုက်ပြီ',
       fixing_in_progress: 'ပြင်ဆင်နေသည်... ခဏစောင့်ပါ',
       loading_game: 'ဂိမ်း တင်နေသည်...', loading_history: 'မှတ်တမ်း တင်နေသည်...',
+      auto_bet_history_btn: 'Automatic Betting မှတ်တမ်း', loading_auto_history: 'Automatic Betting မှတ်တမ်း တင်နေသည်...',
       telegram_title: 'Telegram', auto_bot_title: 'အလိုအလျောက် ခန့်မှန်းချက် Bot',
       tg_ch1_title: 'Telegram Channel 1', tg_ch2_title: 'Telegram Channel 2',
       tg_prem_title: 'Telegram Premium Bot', tg_group_title: 'Telegram Group',
@@ -2275,7 +2284,10 @@
   function createIframeLoading(logo, text) {
     const el = document.createElement('div');
     el.className = 'iframe-loading';
-    el.innerHTML = `<div class="iframe-loading-logo"><img src="${logo}" alt=""></div><div class="iframe-loading-spinner"></div><div class="iframe-loading-text">${escapeHtml(text)}</div>`;
+    const logoHtml = logo
+      ? `<div class="iframe-loading-logo"><img src="${logo}" alt=""></div>`
+      : `<div class="iframe-loading-logo iframe-loading-logo--icon"><i class="fa-solid fa-clock-rotate-left"></i></div>`;
+    el.innerHTML = `${logoHtml}<div class="iframe-loading-spinner"></div><div class="iframe-loading-text">${escapeHtml(text)}</div>`;
     return el;
   }
   function hideIframeLoading(loadingEl) {
@@ -2362,6 +2374,7 @@
     if (fixingText) fixingText.textContent = T[lang].fixing_in_progress || 'Fixing in progress...';
     if (currentSub) {
       if (currentSub.brand === 'tools' && currentSub.action === 'betsize') renderBetSizePage(true);
+      else if (currentSub.brand === 'tools' && currentSub.action === 'autobethistory') { /* iframe syncs itself via app-sync */ }
       else if (currentSub.brand === 'settings') renderSettingsPage(true);
       else if (currentSub.brand === 'prediction') { renderPredictionPlatformDetail(); updateVersionWinRateDisplays(); }
       else if (currentSub.brand !== 'history') renderSubPage(currentSub.brand, currentSub.action, true);
@@ -2502,6 +2515,27 @@
     document.getElementById('bottomNav').classList.remove('hidden');
     document.getElementById('floatingBackBtn').classList.add('visible');
     renderBetSizePage(false);
+  }
+  function openAutoBetHistory() {
+    if (currentSub) closeSub();
+    hideExtensionForSubscreen();
+    currentSub = { brand: 'tools', action: 'autobethistory' };
+    const subScreen = document.getElementById('subScreen');
+    const subBody = document.getElementById('subBody');
+    subBody.classList.add('sub-screen-body--iframe');
+    subBody.innerHTML = '';
+    const loadingEl = createIframeLoading(null, T[currentLang].loading_auto_history);
+    subBody.appendChild(loadingEl);
+    const iframe = document.createElement('iframe');
+    iframe.id = 'autoBetHistoryIframe';
+    iframe.src = 'Tools/Automatic_Betting_%20HistoryViwe.Html';
+    iframe.title = currentLang === 'mm' ? 'Automatic Betting မှတ်တမ်း' : 'Automatic Betting History';
+    iframe.addEventListener('load', () => { pushStateToIframe(iframe); hideIframeLoading(loadingEl); });
+    subBody.appendChild(iframe);
+    subScreen.classList.add('active');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    document.getElementById('floatingBackBtn').classList.add('visible');
+    setTimeout(() => hideIframeLoading(loadingEl), 8000);
   }
   function openSettingsPage() {
     currentSub = { brand: 'settings', action: 'settings' };
@@ -2737,8 +2771,9 @@
     const subBody = document.getElementById('subBody');
     const wasHistory = currentSub && currentSub.brand === 'history';
     const wasPrediction = currentSub && currentSub.brand === 'prediction';
+    const wasAutoBet = currentSub && currentSub.brand === 'tools' && currentSub.action === 'autobethistory';
     subBody.classList.remove('sub-screen-body--iframe');
-    if (wasHistory) subBody.innerHTML = '';
+    if (wasHistory || wasAutoBet) subBody.innerHTML = '';
     document.getElementById('subScreen').classList.remove('active');
     document.getElementById('floatingBackBtn').classList.remove('visible');
     currentSub = null;
