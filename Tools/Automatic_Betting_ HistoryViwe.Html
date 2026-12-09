@@ -218,6 +218,13 @@
     color: var(--demo-text); font-size: 0.7rem; font-weight: 700; line-height: 1.5;
   }
   .perm-banner i { margin-top: 2px; }
+  .perm-x {
+    margin-left: auto; background: none; border: none; cursor: pointer;
+    color: inherit; opacity: 0.65; font-size: 14px; line-height: 1;
+    padding: 2px 3px; flex-shrink: 0;
+  }
+  .perm-x:active { opacity: 1; transform: scale(0.9); }
+  .brand-sub .ver { color: var(--text-subtle); opacity: 0.85; letter-spacing: 0.04em; }
 
   /* ============ ROW MENU ============ */
   .rowmenu {
@@ -307,7 +314,7 @@
   <div class="brand-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
   <div class="brand-txt">
     <div class="brand-title" id="appTitle">Automatic Betting History</div>
-    <div class="brand-sub"><span class="dot" id="connDot"></span><span id="connTxt">Connected</span></div>
+    <div class="brand-sub"><span class="dot" id="connDot"></span><span id="connTxt">Connected</span><span class="ver">v3</span></div>
   </div>
 </header>
 
@@ -327,7 +334,7 @@
     </div>
   </div>
   <div><span class="count-chip" id="histChip"></span></div>
-  <div id="permBanner" class="perm-banner" hidden><i class="fa-solid fa-triangle-exclamation"></i><span id="permTxt"></span></div>
+  <div id="permBanner" class="perm-banner" hidden><i class="fa-solid fa-triangle-exclamation"></i><span id="permTxt"></span><button class="perm-x" id="permX" type="button" aria-label="Close">&#10005;</button></div>
   <div id="histList"></div>
 </main>
 
@@ -396,6 +403,8 @@ let fRange = 'all', fDate = '', fMod = 'all';
 let connState = false;
 let permDeniedSess = false;   // owner_panel/sessions read denied
 let permDeniedLive = false;   // owner_panel/live read denied
+let everSessOk = false;       // sessions data loaded at least once -> banner can never show again
+let permDismissed = false;    // user closed the banner manually
 let renderTimer = null;
 let retryTimer = null;
 let currentRec = null;      // session record shown in the open modal
@@ -538,6 +547,7 @@ function maskUid(s) {
 let permConfirmT = null;      // banner show timer (only if denial persists)
 function sessFlagOk() {
   permDeniedSess = false;
+  everSessOk = true;            // data arrived -> read access is proven, banner is pointless from now on
   if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
   updatePerm();
 }
@@ -551,7 +561,7 @@ function liveFlagOk()   { permDeniedLive = false; }
 function liveFlagDenied() { permDeniedLive = true; startRetry(); }
 function attach() {
   if (ATTACHED.length) return;
-  permDeniedSess = false; permDeniedLive = false;
+  permDeniedSess = false; permDeniedLive = false; permDismissed = false;
   if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
   updatePerm();
   const reg = (r, onOk, onErr, cb) => {
@@ -636,7 +646,12 @@ function renderConn() {
   dot.classList.toggle('on', connState);
   txt.textContent = connState ? t('conn_on') : t('conn_off');
 }
-function updatePerm() { document.getElementById('permBanner').hidden = !permDeniedSess; }
+function updatePerm() {
+  // Show only when sessions read is denied BEFORE any data ever arrived.
+  // If history is visible, read access is proven - a "read not allowed" banner
+  // would be a false alarm, so it stays hidden no matter what the flags say.
+  document.getElementById('permBanner').hidden = !permDeniedSess || everSessOk || permDismissed;
+}
 
 // ================= RENDER: PLATFORM TABS =================
 function renderPTabs() {
@@ -1011,6 +1026,7 @@ function renderFeedList() {
 }
 
 document.getElementById('siClose').addEventListener('click', closeModal);
+document.getElementById('permX').addEventListener('click', () => { permDismissed = true; updatePerm(); });
 document.getElementById('stClose').addEventListener('click', closeModal);
 document.getElementById('ufClose').addEventListener('click', closeModal);
 document.querySelectorAll('.overlay').forEach(o =>
