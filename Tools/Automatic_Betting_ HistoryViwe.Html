@@ -17,8 +17,9 @@
     --bg-page: #f8fafc; --bg-card: #ffffff;
     --text: #0f172a; --text-muted: #64748b; --text-subtle: #94a3b8;
     --border: #e2e8f0;
+    --tile-bg: rgba(100, 116, 139, 0.055); --tile-border: rgba(100, 116, 139, 0.14);
     --topbar-bg: rgba(255, 255, 255, 0.92);
-    --r-card: 20px; --r-btn: 14px;
+    --r-btn: 12px;
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease: cubic-bezier(0.32, 0.72, 0, 1);
     --ok-bg: rgba(34, 197, 94, 0.12); --ok-text: #15803d;
@@ -31,6 +32,7 @@
     --bg-page: #0f172a; --bg-card: #1e293b;
     --text: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b;
     --border: #334155;
+    --tile-bg: rgba(148, 163, 184, 0.07); --tile-border: rgba(148, 163, 184, 0.16);
     --topbar-bg: rgba(15, 23, 42, 0.92);
     --ok-bg: rgba(52, 211, 153, 0.15); --ok-text: #86efac;
     --bad-bg: rgba(239, 68, 68, 0.15); --bad-text: #fca5a5;
@@ -52,85 +54,85 @@
   }
   body.lang-mm { font-family: 'Padauk', 'Inter', system-ui, sans-serif; }
 
-  @keyframes stepFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes stepFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes runningPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
 
   /* ============ TOP BAR ============ */
   .topbar {
     position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
     background: var(--topbar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .brand-icon {
-    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
     background: linear-gradient(135deg, #818cf8, #4f46e5);
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 17px;
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    color: #fff; font-size: 14px;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32);
   }
   .brand-txt { flex: 1; min-width: 0; }
-  .brand-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+  .brand-title { font-size: 0.875rem; font-weight: 800; color: var(--text); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { display: flex; align-items: center; gap: 5px; font-size: 0.625rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
   .dot.on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
 
   /* ============ LAYOUT ============ */
-  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 40px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 10px 10px 28px; }
 
   /* ============ PLATFORM TABS ============ */
-  .ptabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .ptabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
   .ptabs button {
-    padding: 10px 4px; border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px 4px; border: 1px solid var(--border); border-radius: 11px;
     background: var(--bg-card); color: var(--text-muted);
-    font-family: inherit; font-size: 0.8125rem; font-weight: 800; cursor: pointer;
+    font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
     transition: transform 0.25s var(--spring), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
   .ptabs button:active { transform: scale(0.94); }
-  .ptabs button.active { color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+  .ptabs button.active { color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); }
   .ptabs button.active[data-pf="ck"]     { background: linear-gradient(135deg, #818cf8, #4f46e5); }
   .ptabs button.active[data-pf="6win"]  { background: linear-gradient(135deg, #f87171, #dc2626); }
   .ptabs button.active[data-pf="shwe"]  { background: linear-gradient(135deg, #fb923c, #ea580c); }
   .ptabs button.active[data-pf="bigwin"]{ background: linear-gradient(135deg, #34d399, #16a34a); }
 
   /* ============ FILTERS ============ */
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; }
   .seg button {
-    padding: 6px 12px; border: none; border-radius: 999px; background: transparent;
-    color: var(--text-muted); font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    padding: 5px 10px; border: none; border-radius: 999px; background: transparent;
+    color: var(--text-muted); font-family: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
   }
   .seg button.active { background: var(--acc-bg); color: var(--acc-text); }
   #fDate {
-    padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px;
     background: var(--bg-card); color: var(--text);
-    font-family: inherit; font-size: 0.75rem; font-weight: 700; outline: none;
+    font-family: inherit; font-size: 0.7rem; font-weight: 700; outline: none;
   }
   .count-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px; margin-bottom: 12px;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     background: var(--acc-bg); color: var(--acc-text);
-    font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    font-size: 0.68rem; font-weight: 800; font-variant-numeric: tabular-nums;
   }
 
-  /* ============ HISTORY CARDS ============ */
-  #histList { display: flex; flex-direction: column; gap: 12px; }
+  /* ============ HISTORY CARDS (compact) ============ */
+  #histList { display: flex; flex-direction: column; gap: 8px; }
   .hist-card {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--r-card); padding: 14px 15px;
-    overflow: hidden;
-    animation: stepFadeUp 0.55s var(--spring) both;
+    border-radius: 13px; padding: 9px 11px 10px;
   }
-  .hc-top { display: flex; align-items: center; gap: 8px; }
-  .hc-time { flex: 1; min-width: 0; font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-  .hc-time .hc-day { color: var(--text-subtle); font-weight: 700; font-size: 0.75rem; }
-  .hc-chips { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .hist-card.anim { animation: stepFadeUp 0.5s var(--spring) both; }
+  .hc-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .hc-name { font-size: 0.78rem; font-weight: 800; color: var(--text); letter-spacing: 0.02em; flex-shrink: 0; white-space: nowrap; }
+  .hc-sep { color: var(--text-subtle); font-size: 0.68rem; flex-shrink: 0; }
+  .hc-game { flex: 1; min-width: 0; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hc-chips { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .chip {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 9px; border-radius: 999px;
-    font-size: 0.625rem; font-weight: 800; letter-spacing: 0.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap;
   }
   .chip.ok { background: var(--ok-bg); color: var(--ok-text); }
   .chip.bad { background: var(--bad-bg); color: var(--bad-text); }
@@ -139,40 +141,49 @@
   .chip.acc .chip-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: runningPulse 1.6s ease-in-out infinite; }
   .chip.neutral { background: var(--neutral-bg); color: var(--neutral-text); }
   .dots {
-    width: 30px; height: 30px; border-radius: 10px; border: 1px solid var(--border);
+    width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--border);
     background: var(--bg-card); color: var(--text-muted);
     display: flex; align-items: center; justify-content: center;
-    font-size: 15px; cursor: pointer; flex-shrink: 0; line-height: 1;
+    font-size: 11px; cursor: pointer; flex-shrink: 0; line-height: 1;
     transition: background 0.2s ease, transform 0.2s var(--spring);
   }
   .dots:active { transform: scale(0.9); }
-  .hc-mid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 8px; }
-  .hc-game { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
-  .hc-member { font-size: 0.8125rem; font-weight: 800; color: var(--text); letter-spacing: 0.03em; }
-  .hc-uid { font-size: 0.75rem; font-weight: 700; color: var(--text-subtle); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-  .hc-sep { color: var(--text-subtle); font-size: 0.75rem; }
-  .hc-stats {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  .hc-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 3px; }
+  .hc-tz { font-size: 0.5625rem; font-weight: 600; color: var(--text-subtle); opacity: 0.9; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hc-uid { font-size: 0.625rem; font-weight: 700; color: var(--text-subtle); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; flex-shrink: 0; }
+  .hc-timerow { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .hc-time { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hc-time .hc-day { color: var(--text-subtle); font-weight: 700; font-size: 0.625rem; }
+
+  /* ---- stat tiles: each value in its own small box ---- */
+  .hc-stats { display: grid; gap: 6px; margin-top: 7px; }
+  .hc-stats-bal { grid-template-columns: 1fr 1fr; }
+  .hc-stats-res { grid-template-columns: repeat(3, 1fr); }
+  .hstat {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    padding: 5px 7px 6px; border-radius: 9px;
+    background: var(--tile-bg); border: 1px solid var(--tile-border);
   }
-  .hc-stats-res { grid-template-columns: repeat(3, 1fr); margin-top: 10px; padding-top: 10px; }
-  .hstat { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .hstat-l { font-size: 0.625rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-  .hstat-v { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; position: relative; align-self: flex-start; max-width: 100%; }
-  .hstat-v .vt { display: inline-block; }
+  .hstat-l { font-size: 0.5625rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .hstat-v { font-size: 0.72rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; position: relative; align-self: flex-start; max-width: 100%; }
+  .hstat-v .vt { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
   .hstat.win .hstat-v { color: var(--ok-text); }
   .hstat.lose .hstat-v { color: var(--bad-text); }
 
-  /* ---- Balance / result change animation (fly-in green / fly-out red) ---- */
+  /* ---- odometer roll: old number slides up + out, new number slides in from below ---- */
+  .roll-out { position: absolute; left: 0; top: 0; width: 100%; white-space: nowrap; pointer-events: none; animation: rollOutUp 0.55s var(--ease) forwards; }
+  .roll-in { display: inline-block; animation: rollInUp 0.55s var(--ease) forwards; }
+  @keyframes rollOutUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-105%); } }
+  @keyframes rollInUp { 0% { opacity: 0.25; transform: translateY(105%); } 100% { opacity: 1; transform: translateY(0); } }
+
+  /* ---- balance change: green K10,000+ flies in / red K10,000- flies out ---- */
   .delta-fly {
-    position: absolute; left: 100%; top: -0.4em; margin-left: 5px;
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em;
+    position: absolute; left: 100%; top: -0.4em; margin-left: 4px;
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em;
     white-space: nowrap; pointer-events: none; z-index: 3;
   }
   .delta-fly.ok { color: var(--ok-text); }
   .delta-fly.bad { color: var(--bad-text); }
-  .delta-fly.acc { color: var(--acc-text); }
-  .delta-fly.neutral { color: var(--neutral-text); }
   .delta-fly.in { animation: flyInDelta 1.25s var(--ease) forwards; }
   .delta-fly.out { animation: flyOutDelta 1.25s var(--ease) forwards; }
   @keyframes flyInDelta {
@@ -189,102 +200,101 @@
   }
   .hstat-v.pulse-ok { animation: pulseOk 1.05s var(--ease); }
   .hstat-v.pulse-bad { animation: pulseBad 1.05s var(--ease); }
-  @keyframes pulseOk { 0%, 45% { color: var(--ok-text); transform: scale(1.09); } 100% { color: var(--text); transform: none; } }
-  @keyframes pulseBad { 0%, 45% { color: var(--bad-text); transform: scale(1.09); } 100% { color: var(--text); transform: none; } }
+  @keyframes pulseOk { 0%, 45% { color: var(--ok-text); transform: scale(1.06); } 100% { color: var(--text); transform: none; } }
+  @keyframes pulseBad { 0%, 45% { color: var(--bad-text); transform: scale(1.06); } 100% { color: var(--text); transform: none; } }
 
-  /* ============ EMPTY / FOOT ============ */
+  /* ============ EMPTY ============ */
   .empty {
-    text-align: center; padding: 46px 20px; color: var(--text-subtle);
-    font-size: 0.8125rem; font-weight: 700;
+    text-align: center; padding: 34px 16px; color: var(--text-subtle);
+    font-size: 0.75rem; font-weight: 700;
   }
-  .empty i { font-size: 26px; margin-bottom: 10px; display: block; opacity: 0.5; }
-  .foot { text-align: center; margin-top: 22px; font-size: 0.6875rem; font-weight: 700; color: var(--text-subtle); opacity: 0.8; }
+  .empty i { font-size: 22px; margin-bottom: 8px; display: block; opacity: 0.5; }
 
   /* ============ PERMISSION BANNER ============ */
   .perm-banner {
-    display: flex; align-items: flex-start; gap: 10px;
-    margin: 0 14px 12px; padding: 12px 14px;
-    background: var(--demo-bg); border: 1px solid var(--border); border-radius: 16px;
-    color: var(--demo-text); font-size: 0.75rem; font-weight: 700; line-height: 1.5;
+    display: flex; align-items: flex-start; gap: 9px;
+    margin: 0 0 8px; padding: 9px 12px;
+    background: var(--demo-bg); border: 1px solid var(--border); border-radius: 12px;
+    color: var(--demo-text); font-size: 0.7rem; font-weight: 700; line-height: 1.5;
   }
   .perm-banner i { margin-top: 2px; }
 
   /* ============ ROW MENU ============ */
   .rowmenu {
-    position: fixed; z-index: 300; min-width: 200px;
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    position: fixed; z-index: 300; min-width: 190px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22); overflow: hidden;
     animation: menuPop 0.25s var(--spring) both;
   }
   @keyframes menuPop { from { opacity: 0; transform: scale(0.92) translateY(-4px); } to { opacity: 1; transform: none; } }
   .rowmenu button {
     display: flex; align-items: center; gap: 9px; width: 100%;
-    padding: 11px 15px; border: none; background: transparent; cursor: pointer;
-    font-family: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--text);
+    padding: 10px 14px; border: none; background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--text);
     text-align: left;
   }
   .rowmenu button + button { border-top: 1px solid var(--border); }
-  .rowmenu button i { width: 16px; text-align: center; color: var(--text-muted); font-size: 0.8125rem; }
+  .rowmenu button i { width: 15px; text-align: center; color: var(--text-muted); font-size: 0.78rem; }
   .rowmenu button:active { background: var(--acc-bg); }
 
   /* ============ OVERLAY / MODAL ============ */
   .overlay {
     position: fixed; inset: 0; z-index: 200;
-    display: flex; align-items: center; justify-content: center; padding: 18px;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
     background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease);
   }
   .overlay.show { opacity: 1; pointer-events: auto; }
   .modal {
     width: 100%; max-width: 400px; max-height: 86vh; overflow-y: auto;
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
-    padding: 20px 18px 16px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px 15px 14px;
     transform: scale(0.92) translateY(14px); transition: transform 0.35s var(--spring);
   }
   .overlay.show .modal { transform: none; }
-  .modal h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
-  .modal .sec { font-size: 0.6875rem; font-weight: 800; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px; }
-  .modal-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .modal h3 { font-size: 0.875rem; font-weight: 800; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
+  .modal .sec { font-size: 0.625rem; font-weight: 800; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; margin: 12px 0 7px; }
+  .modal-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
   .btn {
-    padding: 9px 18px; border: none; border-radius: var(--r-btn); cursor: pointer;
+    padding: 8px 16px; border: none; border-radius: var(--r-btn); cursor: pointer;
     background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff;
-    font-family: inherit; font-size: 0.8125rem; font-weight: 800;
+    font-family: inherit; font-size: 0.75rem; font-weight: 800;
     transition: transform 0.25s var(--spring);
   }
   .btn:active { transform: scale(0.94); }
 
   .kv { display: flex; flex-direction: column; }
   .kv-row {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
-    padding: 8px 0; border-bottom: 1px dashed var(--border);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 6px 0; border-bottom: 1px dashed var(--border);
   }
   .kv-row:last-child { border-bottom: none; }
-  .kv-k { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
-  .kv-v { font-size: 0.8125rem; font-weight: 800; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .kv-k { font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+  .kv-v { font-size: 0.75rem; font-weight: 800; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
   .kv-v.muted { color: var(--text-subtle); }
 
-  .hist-list { display: flex; flex-direction: column; gap: 6px; }
-  .hist-list > div { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .hist-list { display: flex; flex-direction: column; gap: 5px; }
+  .hist-list > div { font-size: 0.72rem; font-weight: 700; color: var(--text); }
   .hist-list .mark-ok { color: var(--ok-text); margin-right: 4px; }
   .hist-list .mark-bad { color: var(--bad-text); margin-right: 4px; }
-  .hist-list .empty { padding: 14px; }
+  .hist-list .empty { padding: 12px; }
 
-  .ab-list { display: flex; flex-direction: column; gap: 7px; }
+  .ab-list { display: flex; flex-direction: column; gap: 6px; }
   .ab-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 11px; border: 1px solid var(--border); border-radius: 12px;
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 9px; border: 1px solid var(--border); border-radius: 10px;
   }
-  .ab-name { flex: 1; min-width: 0; font-size: 0.75rem; font-weight: 700; color: var(--text); }
-  .ab-val { font-size: 0.6875rem; font-weight: 700; color: var(--text-subtle); white-space: nowrap; }
-  .ab-chip { padding: 3px 8px; border-radius: 999px; font-size: 0.625rem; font-weight: 800; flex-shrink: 0; }
+  .ab-name { flex: 1; min-width: 0; font-size: 0.7rem; font-weight: 700; color: var(--text); }
+  .ab-val { font-size: 0.625rem; font-weight: 700; color: var(--text-subtle); white-space: nowrap; }
+  .ab-chip { padding: 2px 7px; border-radius: 999px; font-size: 0.5625rem; font-weight: 800; flex-shrink: 0; }
   .ab-chip.on { background: var(--ok-bg); color: var(--ok-text); }
   .ab-chip.off { background: var(--neutral-bg); color: var(--neutral-text); }
 
-  #ufList { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; max-height: 46vh; overflow-y: auto; }
+  #ufList { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 46vh; overflow-y: auto; }
   .feed-item {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-    padding: 8px 11px; border: 1px solid var(--border); border-radius: 12px;
-    font-size: 0.72rem; font-weight: 700; color: var(--text);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 0.68rem; font-weight: 700; color: var(--text);
   }
   .feed-item .f-time { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
   .feed-item .f-act { color: var(--text); }
@@ -319,7 +329,6 @@
   <div><span class="count-chip" id="histChip"></span></div>
   <div id="permBanner" class="perm-banner" hidden><i class="fa-solid fa-triangle-exclamation"></i><span id="permTxt"></span></div>
   <div id="histList"></div>
-  <div class="foot" id="footNote">Asia/Yangon Time</div>
 </main>
 
 <!-- Betting System Info -->
@@ -384,8 +393,11 @@ const db = firebase.database();
 let PLATFORM = 'ck';
 let sessionsCache = [], liveCache = [];
 let fRange = 'all', fDate = '', fMod = 'all';
-let connState = false, permDenied = false;
+let connState = false;
+let permDeniedSess = false;   // owner_panel/sessions read denied
+let permDeniedLive = false;   // owner_panel/live read denied
 let renderTimer = null;
+let retryTimer = null;
 let currentRec = null;      // session record shown in the open modal
 let openModal = null;       // 'si' | 'st' | 'uf'
 const ATTACHED = [];
@@ -398,6 +410,7 @@ const T = {
     f_all: 'All', f_today: 'Today', f_date: 'Date', f_real: 'Real', f_demo: 'Demo',
     running: 'Running', interrupted: 'Interrupted',
     sessions: 'sessions', no_sessions: 'No sessions yet',
+    tz_label: 'Time zone Bangkok (GMT+07:00)',
     lbl_before: 'Before', lbl_after: 'After', lbl_win: 'Win', lbl_lose: 'Lose', lbl_match: 'Match',
     menu_sysinfo: 'Betting System Info', menu_stats: 'Statistics & History', menu_feed: 'Live Feed',
     si_title: 'Betting System Info', si_member: 'Member', si_premium: 'Premium Member - Active',
@@ -411,13 +424,14 @@ const T = {
     win_word: 'Win', lose_word: 'Lose', times_in_row: 'Times In a Row',
     uf_title: 'Live Feed', uf_no_events: 'No events yet',
     perm_denied: 'Database read is not allowed yet - Firebase Rules must allow public read on owner_panel/sessions and owner_panel/live.',
-    foot: 'Asia/Yangon Time', close: 'Close', bal: 'Bal'
+    close: 'Close', bal: 'Bal'
   },
   mm: {
     app_title: 'Automatic Betting မှတ်တမ်း', conn_on: 'ချိတ်ဆက်ပြီး', conn_off: 'ချိတ်ဆက်မှု မရှိ',
     f_all: 'အားလုံး', f_today: 'ဒီနေ့', f_date: 'ရက်စွဲ', f_real: 'အစစ်', f_demo: 'စမ်းသပ်',
     running: 'လည်ပတ်နေ', interrupted: 'ကြားဖြတ်ခံရ',
     sessions: 'မှတ်တမ်း', no_sessions: 'မှတ်တမ်း မရှိသေးပါ',
+    tz_label: 'အချိန်ဇုန် ဘန်ကောက် (GMT+07:00)',
     lbl_before: 'မခင်', lbl_after: 'ပြီးနောက်', lbl_win: 'အနိုင်', lbl_lose: 'အရှုံး', lbl_match: 'ပွဲစဉ်',
     menu_sysinfo: 'လောင်းကစားစနစ် အချက်အလက်', menu_stats: 'စာရင်းအင်း နှင့် မှတ်တမ်း', menu_feed: 'တိုက်ရိုက် ဖြစ်စဉ်',
     si_title: 'လောင်းကစားစနစ် အချက်အလက်', si_member: 'အဖွဲ့ဝင်', si_premium: 'Premium အဖွဲ့ဝင် - Active',
@@ -431,7 +445,7 @@ const T = {
     win_word: 'အနိုင်', lose_word: 'အရှုံး', times_in_row: 'ပွဲ ဆက်တိုက်',
     uf_title: 'တိုက်ရိုက် ဖြစ်စဉ်', uf_no_events: 'ဖြစ်ရပ် မရှိသေးပါ',
     perm_denied: 'Database ဖတ်ခွင့် မရှိသေးပါ - Firebase Rules တွင် owner_panel/sessions နှင့် owner_panel/live ကို public read ခွင့်ပြုရန် လိုအပ်သည်။',
-    foot: 'မြန်မာ စံတော်ချိန်', close: 'ပိတ်', bal: 'Bal'
+    close: 'ပိတ်', bal: 'Bal'
   }
 };
 let currentLang = localStorage.getItem('appLang') === 'mm' ? 'mm' : 'en';
@@ -476,15 +490,17 @@ function esc(s) { return String(s === null || s === undefined ? '' : s)
 function fmtK(n) { const v = Number(n || 0); return loc('K' + v.toLocaleString('en-US')); }
 function fmtBal(n) { const v = Number(n === null || n === undefined || isNaN(Number(n)) ? 0 : n);
   return loc('K' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
+// Times are displayed in Bangkok time (GMT+07:00) to match the "Time zone Bangkok" label
+const TZ = 'Asia/Bangkok';
 function t12(ts) { if (!ts) return '—';
-  return loc(new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Yangon', hour:'numeric', minute:'2-digit',
+  return loc(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour:'numeric', minute:'2-digit',
     hour12:true }).format(new Date(ts))); }
 function yTime(ts) { if (!ts) return '—';
-  return loc(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', hour:'2-digit', minute:'2-digit',
+  return loc(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour:'2-digit', minute:'2-digit',
     second:'2-digit', hour12:false }).format(new Date(ts))); }
 function dShort(ts) { if (!ts) return '';
-  return loc(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', day:'2-digit', month:'short' }).format(new Date(ts))); }
-function yangonDay(ts) { return new Date(Number(ts || Date.now()) + 6.5 * 3600 * 1000).toISOString().slice(0, 10); }
+  return loc(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day:'numeric', month:'short' }).format(new Date(ts))); }
+function tzDay(ts) { return new Date(Number(ts || Date.now()) + 7 * 3600 * 1000).toISOString().slice(0, 10); }
 function fmtDur(sec) { sec = Math.max(0, Math.round(Number(sec || 0)));
   const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
   const p = (n) => String(n).padStart(2, '0');
@@ -492,7 +508,7 @@ function fmtDur(sec) { sec = Math.max(0, Math.round(Number(sec || 0)));
 function fmtRange(a, b) { return t12(a) + ' - ' + (b ? t12(b) : t('running')); }
 function cmpWin(before, after) { const b = Number(before||0), a = Number(after||0); return a > b ? (a - b) : 0; }
 function cmpLose(before, after) { const b = Number(before||0), a = Number(after||0); return b > a ? (b - a) : 0; }
-function dayKeyOf(rec) { return rec.dayKey || yangonDay(rec.startedAt); }
+function dayKeyOf(rec) { return rec.dayKey || tzDay(rec.startedAt); }
 function histWinLose(r) {
   if (r.beforeBal === undefined || r.afterBal === undefined) return [Number(r.win || 0), Number(r.lose || 0)];
   return [cmpWin(r.beforeBal, r.afterBal), cmpLose(r.beforeBal, r.afterBal)];
@@ -500,7 +516,7 @@ function histWinLose(r) {
 
 // ================= MASKING (public view) =================
 // MemberNNGIPDB0 -> ****DB0 / 228200 -> ***200
-// Balance Amount is NOT masked anymore: cards, Statistics modal and Live Feed show full K values.
+// Balance Amount is NOT masked: cards, Statistics modal and Live Feed show full K values.
 function maskName(s) {
   const str = String(s === null || s === undefined ? '' : s).trim();
   if (!str) return '—';
@@ -512,15 +528,37 @@ function maskUid(s) {
   return loc(str.length > 4 ? '***' + str.slice(-3) : '***');
 }
 
-// ================= FIREBASE LISTENERS (same source -> Delete syncs automatically) =================
+// ================= FIREBASE LISTENERS =================
+// Permission flags are tracked per path; the banner only reacts to the sessions path
+// (the critical one). The SDK sometimes fires a transient permission_denied on a
+// listen, and a denied listen is cancelled by the SDK forever - so the banner is
+// delayed 20s (transient blips never show) and a timer re-attaches denied listens
+// every 15s. When rules become readable the page self-heals and the banner
+// disappears without a reload.
+let permConfirmT = null;      // banner show timer (only if denial persists)
+function sessFlagOk() {
+  permDeniedSess = false;
+  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
+  updatePerm();
+}
+function sessFlagDenied() {
+  permDeniedSess = true;
+  startRetry();
+  if (permConfirmT) clearTimeout(permConfirmT);
+  permConfirmT = setTimeout(updatePerm, 20000);   // show banner only if still denied (retry heals in 15s)
+}
+function liveFlagOk()   { permDeniedLive = false; }
+function liveFlagDenied() { permDeniedLive = true; startRetry(); }
 function attach() {
   if (ATTACHED.length) return;
-  permDenied = false;
-  const reg = (r, cb) => {
-    const fn = r.on('value', s => { permDenied = false; updatePerm(); cb(s); }, () => { permDenied = true; updatePerm(); });
+  permDeniedSess = false; permDeniedLive = false;
+  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
+  updatePerm();
+  const reg = (r, onOk, onErr, cb) => {
+    const fn = r.on('value', s => { onOk(); cb(s); }, () => { onErr(); });
     ATTACHED.push({ r, fn });
   };
-  reg(db.ref('owner_panel/sessions/' + PLATFORM), s => {
+  reg(db.ref('owner_panel/sessions/' + PLATFORM), sessFlagOk, sessFlagDenied, s => {
     const v = s.val() || {};
     const arr = [];
     Object.keys(v).forEach(cid => {
@@ -536,7 +574,7 @@ function attach() {
     scheduleRender();
     if (openModal && openModal !== 'uf') refreshCurrentRec();
   });
-  reg(db.ref('owner_panel/live/' + PLATFORM).limitToLast(150), s => {
+  reg(db.ref('owner_panel/live/' + PLATFORM).limitToLast(150), liveFlagOk, liveFlagDenied, s => {
     const v = s.val() || {};
     liveCache = Object.keys(v).map(k => v[k]).sort((a, b) => (b.ts || 0) - (a.ts || 0));
     if (openModal === 'uf' && currentRec) renderFeedList();
@@ -544,11 +582,29 @@ function attach() {
   const connRef = db.ref('.info/connected');
   const connFn = connRef.on('value', s => { connState = !!s.val(); renderConn(); });
   ATTACHED.push({ r: connRef, fn: connFn });
+  startRetry();
 }
-function detach() {
+function detachListenersOnly() {
   ATTACHED.forEach(x => { try { x.r.off('value', x.fn); } catch (e) {} });
   ATTACHED.length = 0;
+}
+function startRetry() {
+  if (retryTimer) return;
+  retryTimer = setInterval(() => {
+    if (!ATTACHED.length || (!permDeniedSess && !permDeniedLive)) { stopRetry(); return; }
+    detachListenersOnly();
+    attach();
+  }, 15000);
+}
+function stopRetry() { if (retryTimer) { clearInterval(retryTimer); retryTimer = null; } }
+function detach() {
+  stopRetry();
+  detachListenersOnly();
   sessionsCache = []; liveCache = [];
+  prevVals.clear();
+  permDeniedSess = false; permDeniedLive = false;
+  if (permConfirmT) { clearTimeout(permConfirmT); permConfirmT = null; }
+  updatePerm();
   closeModal();
   scheduleRender();
 }
@@ -564,7 +620,6 @@ function switchPlatform(p) {
 function renderStatic() {
   document.getElementById('appTitle').textContent = t('app_title');
   document.title = t('app_title');
-  document.getElementById('footNote').textContent = t('foot');
   document.getElementById('permTxt').textContent = t('perm_denied');
   document.getElementById('siClose').textContent = t('close');
   document.getElementById('stClose').textContent = t('close');
@@ -581,7 +636,7 @@ function renderConn() {
   dot.classList.toggle('on', connState);
   txt.textContent = connState ? t('conn_on') : t('conn_off');
 }
-function updatePerm() { document.getElementById('permBanner').hidden = !permDenied; }
+function updatePerm() { document.getElementById('permBanner').hidden = !permDeniedSess; }
 
 // ================= RENDER: PLATFORM TABS =================
 function renderPTabs() {
@@ -593,15 +648,16 @@ function renderPTabs() {
 // ================= RENDER: HISTORY LIST =================
 function filteredSessions() {
   let arr = sessionsCache;
-  if (fRange === 'today') { const tk = yangonDay(Date.now()); arr = arr.filter(r => dayKeyOf(r) === tk); }
+  if (fRange === 'today') { const tk = tzDay(Date.now()); arr = arr.filter(r => dayKeyOf(r) === tk); }
   else if (fRange === 'date' && fDate) { arr = arr.filter(r => dayKeyOf(r) === fDate); }
   if (fMod === 'real') arr = arr.filter(r => String(r.mode || 'Real') !== 'Demo');
   else if (fMod === 'demo') arr = arr.filter(r => String(r.mode || '') === 'Demo');
   return arr;
 }
 // ================= RENDER: HISTORY LIST =================
-// Stable card positions: cards are reconciled by key (chatId|sid).
-// Data updates only repaint the changed values in place - cards never jump or re-animate.
+// Stable positions: cards are reconciled by key (chatId|sid) with a cursor walk, so a
+// data update only repaints the changed values in place - cards never jump, never
+// re-animate and never "refresh" as a whole.
 
 function cardKey(s) { return s.chatId + '|' + s.sid; }
 
@@ -614,42 +670,68 @@ function buildCard(s, pos) {
   const el = document.createElement('div');
   el.className = 'hist-card';
   el.dataset.key = cardKey(s);
+  el.classList.add('anim');
   el.style.animationDelay = Math.min(pos, 12) * 30 + 'ms';
+  el.addEventListener('animationend', e => {
+    if (e.target === el && e.animationName === 'stepFadeUp') el.classList.remove('anim');
+  });
   el.innerHTML =
-    '<div class="hc-top"><div class="hc-time"></div><div class="hc-chips"></div></div>' +
-    '<div class="hc-mid"></div>' +
-    '<div class="hc-stats"></div>' +
+    '<div class="hc-static"></div>' +
+    '<div class="hc-stats hc-stats-bal"></div>' +
     '<div class="hc-stats hc-stats-res"></div>';
   return el;
 }
+
+function setHtmlIf(el, html) { if (el && el._h !== html) { el._h = html; el.innerHTML = html; } }
 
 function paintCardStatic(el, s) {
   const isDemo = String(s.mode || '') === 'Demo';
   const ended = !!s.endedAt;
   const interrupted = ended && String(s.reason || '') === 'error';
-  const todayKey = yangonDay(Date.now());
+  const todayKey = tzDay(Date.now());
   const dayTag = dayKeyOf(s) !== todayKey ? '<span class="hc-day">' + esc(dShort(s.startedAt)) + ' · </span>' : '';
-  el.querySelector('.hc-time').innerHTML = dayTag + esc(fmtRange(s.startedAt, s.endedAt));
-  el.querySelector('.hc-chips').innerHTML =
-    (interrupted ? '<span class="chip bad">' + esc(t('interrupted')) + '</span>' : '') +
-    (!ended ? '<span class="chip acc"><span class="chip-dot"></span>' + esc(t('running')) + '</span>' : '') +
-    '<span class="chip ' + (isDemo ? 'demo' : 'ok') + '">' + esc(isDemo ? t('f_demo') : t('f_real')) + '</span>' +
-    '<button class="dots" type="button">&#8943;</button>';
-  el.querySelector('.hc-mid').innerHTML =
-    '<span class="hc-game">' + esc(s.game || '—') + '</span>' +
-    '<span class="hc-sep">·</span>' +
-    '<span class="hc-member">' + esc(maskName(s.username || s.chatId)) + '</span>' +
-    '<span class="hc-sep">·</span>' +
-    '<span class="hc-uid">' + esc(maskUid(s.uid)) + '</span>';
+  const html =
+    '<div class="hc-top">' +
+      '<span class="hc-name">' + esc(maskName(s.username || s.chatId)) + '</span>' +
+      '<span class="hc-sep">·</span>' +
+      '<span class="hc-game">' + esc(s.game || '—') + '</span>' +
+      '<div class="hc-chips">' +
+        '<span class="chip ' + (isDemo ? 'demo' : 'ok') + '">' + esc(isDemo ? t('f_demo') : t('f_real')) + '</span>' +
+        '<button class="dots" type="button">&#8943;</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hc-meta">' +
+      '<span class="hc-tz">' + esc(t('tz_label')) + '</span>' +
+      '<span class="hc-uid">' + esc(maskUid(s.uid)) + '</span>' +
+    '</div>' +
+    '<div class="hc-timerow">' +
+      '<span class="hc-time">' + dayTag + esc(fmtRange(s.startedAt, s.endedAt)) + '</span>' +
+      (interrupted ? '<span class="chip bad">' + esc(t('interrupted')) + '</span>' : '') +
+      (!ended ? '<span class="chip acc"><span class="chip-dot"></span>' + esc(t('running')) + '</span>' : '') +
+    '</div>';
+  setHtmlIf(el.querySelector('.hc-static'), html);
 }
 
-// Delta label style per stat kind: which color for up / down
-const DELTA_STYLE = {
-  bal:   { up: 'ok',  down: 'bad' },
-  win:   { up: 'ok',  down: 'bad' },
-  lose:  { up: 'bad', down: 'ok'  },
-  match: { up: 'acc', down: 'neutral' }
-};
+// Odometer roll: the old number slides up and fades, the new number slides in from below.
+function rollSwap(vt, newText) {
+  const inEl = vt.querySelector('.roll-in');
+  const cur = inEl ? inEl.textContent : vt.textContent;
+  if (cur === newText) return;
+  if (vt._rollT) { clearTimeout(vt._rollT); vt._rollT = null; }
+  const old = document.createElement('span');
+  old.className = 'roll-out';
+  old.textContent = cur;
+  const nw = document.createElement('span');
+  nw.className = 'roll-in';
+  nw.textContent = newText;
+  vt.textContent = '';
+  vt.appendChild(old);
+  vt.appendChild(nw);
+  vt._rollT = setTimeout(() => {
+    vt._rollT = null;
+    if (vt.querySelector('.roll-in')) vt.textContent = vt._wantText !== undefined ? vt._wantText : newText;
+  }, 620);
+}
 
 function setStat(box, idx, lblKey, cls, text, newRaw, oldRaw, kind) {
   let cell = box.children[idx];
@@ -668,34 +750,37 @@ function setStat(box, idx, lblKey, cls, text, newRaw, oldRaw, kind) {
   v.classList.remove('pulse-ok', 'pulse-bad');
   if (v._swapT) { clearTimeout(v._swapT); v._swapT = null; }
 
+  v._wantText = text;
   const changed = oldRaw !== undefined && oldRaw !== null && Number(oldRaw) !== Number(newRaw);
   if (!changed) {
-    if (vt.textContent !== text) vt.textContent = text;   // quiet update (language switch, repaint)
+    // quiet repaint (language switch, same values): never interrupt a running roll
+    if (!vt.querySelector('.roll-in') && vt.textContent !== text) vt.textContent = text;
     return;
   }
-  const delta = Number(newRaw) - Number(oldRaw);
-  const isUp = delta > 0;
-  const style = DELTA_STYLE[kind] || DELTA_STYLE.bal;
-  const colorCls = isUp ? style.up : style.down;
-  const dir = (kind === 'lose' ? !isUp : isUp) ? 'in' : 'out';
-  const fly = document.createElement('span');
-  fly.className = 'delta-fly ' + colorCls + ' ' + dir;
-  fly.textContent = (kind === 'match' ? num(Math.abs(delta)) : fmtK(Math.abs(delta))) + (isUp ? '+' : '-');
-  v.appendChild(fly);
-  setTimeout(() => { if (fly.parentNode === v) fly.remove(); }, 1400);
-  // value text switches to the new value shortly after the label starts flying
-  v._swapT = setTimeout(() => {
-    vt.textContent = text;
-    if (kind === 'bal') {
+  if (kind === 'bal') {
+    // Before/After Balance: green K10,000+ flies IN on increase, red K10,000- flies OUT
+    // on decrease, then the value itself rolls to the new amount.
+    const delta = Number(newRaw) - Number(oldRaw);
+    const isUp = delta > 0;
+    const fly = document.createElement('span');
+    fly.className = 'delta-fly ' + (isUp ? 'ok' : 'bad') + ' ' + (isUp ? 'in' : 'out');
+    fly.textContent = fmtK(Math.abs(delta)) + (isUp ? '+' : '-');
+    v.appendChild(fly);
+    setTimeout(() => { if (fly.parentNode === v) fly.remove(); }, 1400);
+    v._swapT = setTimeout(() => {
+      rollSwap(vt, v._wantText);
       v.classList.add(isUp ? 'pulse-ok' : 'pulse-bad');
       setTimeout(() => v.classList.remove('pulse-ok', 'pulse-bad'), 1100);
-    }
-    v._swapT = null;
-  }, 620);
+      v._swapT = null;
+    }, 620);
+  } else {
+    // Win / Lose / Match: straight odometer roll
+    rollSwap(vt, text);
+  }
 }
 
 function paintStats(el, s, isFirst) {
-  const statsEl = el.querySelector('.hc-stats');
+  const statsEl = el.querySelector('.hc-stats-bal');
   const resEl = el.querySelector('.hc-stats-res');
   const key = cardKey(s);
   const prev = isFirst ? null : (prevVals.get(key) || null);
@@ -724,39 +809,34 @@ function renderList() {
     return;
   }
   const shown = rows.slice(0, 500);
-  const wantKeys = shown.map(cardKey);
-  const wantSet = new Set(wantKeys);
 
   // drop empty-state and cards that no longer belong (filters, deleted sessions)
   Array.from(list.children).forEach(el => {
     if (!el.classList.contains('hist-card')) { el.remove(); return; }
-    if (!wantSet.has(el.dataset.key)) { prevVals.delete(el.dataset.key); el.remove(); }
+    if (!shown.some(s => cardKey(s) === el.dataset.key)) { prevVals.delete(el.dataset.key); el.remove(); }
   });
 
+  // cursor reconciliation: place every wanted card exactly after the previous one,
+  // moving (not recreating) existing cards only when the order really changed
+  const map = {};
+  Array.from(list.querySelectorAll('.hist-card')).forEach(el => { map[el.dataset.key] = el; });
+  let cursor = null;
   shown.forEach((s, pos) => {
     const key = cardKey(s);
-    let el = list.querySelector('.hist-card[data-key="' + key + '"]');
+    let el = map[key];
     if (!el) {
       el = buildCard(s, pos);
+      map[key] = el;
       paintCardStatic(el, s);
       paintStats(el, s, true);
-      const nextKey = wantKeys[pos + 1];
-      const nextEl = nextKey ? list.querySelector('.hist-card[data-key="' + nextKey + '"]') : null;
-      list.insertBefore(el, nextEl);      // insert without moving any existing card
     } else {
       paintCardStatic(el, s);
       paintStats(el, s, false);
     }
+    const anchor = cursor ? cursor.nextSibling : list.firstChild;
+    if (el !== anchor) list.insertBefore(el, anchor);
+    cursor = el;
   });
-
-  // safety: enforce exact order (only runs when it actually differs)
-  const domKeys = Array.from(list.querySelectorAll('.hist-card')).map(e => e.dataset.key).join('\u0001');
-  if (domKeys !== wantKeys.join('\u0001')) {
-    wantKeys.forEach(k => {
-      const el = list.querySelector('.hist-card[data-key="' + k + '"]');
-      if (el) list.appendChild(el);
-    });
-  }
 }
 
 // ================= ROW MENU (no User Information) =================
@@ -780,7 +860,7 @@ function openRowMenu(btn) {
     (running ? '<button data-act="feed"><i class="fa-solid fa-tower-broadcast"></i>' + esc(t('menu_feed')) + '</button>' : '');
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect();
-  const mw = Math.min(220, window.innerWidth - 16);
+  const mw = Math.min(210, window.innerWidth - 16);
   let left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8));
   let top = r.bottom + 6;
   if (top + m.offsetHeight > window.innerHeight - 8) top = Math.max(8, r.top - m.offsetHeight - 6);
@@ -850,7 +930,7 @@ function openSysInfo(rec) {
   repaintModal();
   showOverlay('siOverlay');
 }
-// ---- Statistics & History (Before / After Balance hidden) ----
+// ---- Statistics & History ----
 function openStats(rec) {
   currentRec = rec; openModal = 'st';
   document.getElementById('stTitle').textContent = t('st_title') + ' — ' + maskName(rec.username || rec.chatId);
@@ -949,7 +1029,14 @@ document.getElementById('segRange').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]');
   if (!b) return;
   fRange = b.getAttribute('data-v');
-  document.getElementById('fDate').hidden = fRange !== 'date';
+  const dEl = document.getElementById('fDate');
+  if (fRange === 'date') {
+    // the date box must never open empty - prefill with today (e.g. 9/12/2026)
+    if (!fDate) { fDate = tzDay(Date.now()); dEl.value = fDate; }
+    dEl.hidden = false;
+  } else {
+    dEl.hidden = true;
+  }
   markSeg('segRange', fRange);
   renderList();
 });
