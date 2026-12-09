@@ -120,6 +120,7 @@
   .hist-card {
     background: var(--bg-card); border: 1px solid var(--border);
     border-radius: var(--r-card); padding: 14px 15px;
+    overflow: hidden;
     animation: stepFadeUp 0.55s var(--spring) both;
   }
   .hc-top { display: flex; align-items: center; gap: 8px; }
@@ -157,9 +158,39 @@
   .hc-stats-res { grid-template-columns: repeat(3, 1fr); margin-top: 10px; padding-top: 10px; }
   .hstat { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .hstat-l { font-size: 0.625rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-  .hstat-v { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hstat-v { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; position: relative; align-self: flex-start; max-width: 100%; }
+  .hstat-v .vt { display: inline-block; }
   .hstat.win .hstat-v { color: var(--ok-text); }
   .hstat.lose .hstat-v { color: var(--bad-text); }
+
+  /* ---- Balance / result change animation (fly-in green / fly-out red) ---- */
+  .delta-fly {
+    position: absolute; left: 100%; top: -0.4em; margin-left: 5px;
+    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em;
+    white-space: nowrap; pointer-events: none; z-index: 3;
+  }
+  .delta-fly.ok { color: var(--ok-text); }
+  .delta-fly.bad { color: var(--bad-text); }
+  .delta-fly.acc { color: var(--acc-text); }
+  .delta-fly.neutral { color: var(--neutral-text); }
+  .delta-fly.in { animation: flyInDelta 1.25s var(--ease) forwards; }
+  .delta-fly.out { animation: flyOutDelta 1.25s var(--ease) forwards; }
+  @keyframes flyInDelta {
+    0%   { opacity: 0; transform: translate(26px, 7px) scale(0.75); }
+    22%  { opacity: 1; transform: translate(15px, 3px) scale(1); }
+    68%  { opacity: 1; transform: translate(3px, -1px) scale(1); }
+    100% { opacity: 0; transform: translate(-38%, -5px) scale(0.85); }
+  }
+  @keyframes flyOutDelta {
+    0%   { opacity: 0; transform: translate(2px, 4px) scale(0.75); }
+    22%  { opacity: 1; transform: translate(13px, 0) scale(1); }
+    70%  { opacity: 1; transform: translate(27px, -9px) scale(1); }
+    100% { opacity: 0; transform: translate(40px, -20px) scale(0.85); }
+  }
+  .hstat-v.pulse-ok { animation: pulseOk 1.05s var(--ease); }
+  .hstat-v.pulse-bad { animation: pulseBad 1.05s var(--ease); }
+  @keyframes pulseOk { 0%, 45% { color: var(--ok-text); transform: scale(1.09); } 100% { color: var(--text); transform: none; } }
+  @keyframes pulseBad { 0%, 45% { color: var(--bad-text); transform: scale(1.09); } 100% { color: var(--text); transform: none; } }
 
   /* ============ EMPTY / FOOT ============ */
   .empty {
@@ -358,6 +389,7 @@ let renderTimer = null;
 let currentRec = null;      // session record shown in the open modal
 let openModal = null;       // 'si' | 'st' | 'uf'
 const ATTACHED = [];
+const prevVals = new Map(); // cardKey -> last painted raw numbers (for change animation)
 
 // ================= LANGUAGE =================
 const T = {
@@ -383,8 +415,8 @@ const T = {
   },
   mm: {
     app_title: 'Automatic Betting မှတ်တမ်း', conn_on: 'ချိတ်ဆက်ပြီး', conn_off: 'ချိတ်ဆက်မှု မရှိ',
-    f_all: 'အားလုံး', f_today: 'ဒီနေ့', f_date: 'ရက်စွဲ', f_real: 'အမှန်', f_demo: 'စမ်းသပ်',
-    running: 'လည်ပတ်နေ', interrupted: 'အနှောင့်အှိခွဲခြင်း',
+    f_all: 'အားလုံး', f_today: 'ဒီနေ့', f_date: 'ရက်စွဲ', f_real: 'အစစ်', f_demo: 'စမ်းသပ်',
+    running: 'လည်ပတ်နေ', interrupted: 'ကြားဖြတ်ခံရ',
     sessions: 'မှတ်တမ်း', no_sessions: 'မှတ်တမ်း မရှိသေးပါ',
     lbl_before: 'မခင်', lbl_after: 'ပြီးနောက်', lbl_win: 'အနိုင်', lbl_lose: 'အရှုံး', lbl_match: 'ပွဲစဉ်',
     menu_sysinfo: 'လောင်းကစားစနစ် အချက်အလက်', menu_stats: 'စာရင်းအင်း နှင့် မှတ်တမ်း', menu_feed: 'တိုက်ရိုက် ဖြစ်စဉ်',
@@ -406,6 +438,8 @@ let currentLang = localStorage.getItem('appLang') === 'mm' ? 'mm' : 'en';
 const MM_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
 function toMmNum(str) { return String(str).replace(/[0-9]/g, d => MM_DIGITS[+d]); }
 function num(s) { const str = String(s); return currentLang === 'mm' ? toMmNum(str) : str; }
+// loc(): Myanmar numerals for every displayed number when language = mm
+function loc(s) { return num(s); }
 function t(k) { return (T[currentLang] && T[currentLang][k] !== undefined) ? T[currentLang][k] : (T.en[k] || k); }
 
 // ================= THEME + SYNC (index.html connected) =================
@@ -439,20 +473,22 @@ applyLang(localStorage.getItem('appLang') === 'mm' ? 'mm' : 'en');
 // ================= HELPERS (same rules as Owner-Panel) =================
 function esc(s) { return String(s === null || s === undefined ? '' : s)
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function fmtK(n) { const v = Number(n || 0); return 'K' + v.toLocaleString('en-US'); }
+function fmtK(n) { const v = Number(n || 0); return loc('K' + v.toLocaleString('en-US')); }
+function fmtBal(n) { const v = Number(n === null || n === undefined || isNaN(Number(n)) ? 0 : n);
+  return loc('K' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
 function t12(ts) { if (!ts) return '—';
-  return new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Yangon', hour:'numeric', minute:'2-digit',
-    hour12:true }).format(new Date(ts)); }
+  return loc(new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Yangon', hour:'numeric', minute:'2-digit',
+    hour12:true }).format(new Date(ts))); }
 function yTime(ts) { if (!ts) return '—';
-  return new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', hour:'2-digit', minute:'2-digit',
-    second:'2-digit', hour12:false }).format(new Date(ts)); }
+  return loc(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', hour:'2-digit', minute:'2-digit',
+    second:'2-digit', hour12:false }).format(new Date(ts))); }
 function dShort(ts) { if (!ts) return '';
-  return new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', day:'2-digit', month:'short' }).format(new Date(ts)); }
+  return loc(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Yangon', day:'2-digit', month:'short' }).format(new Date(ts))); }
 function yangonDay(ts) { return new Date(Number(ts || Date.now()) + 6.5 * 3600 * 1000).toISOString().slice(0, 10); }
 function fmtDur(sec) { sec = Math.max(0, Math.round(Number(sec || 0)));
   const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
   const p = (n) => String(n).padStart(2, '0');
-  return h + ':' + p(m) + ':' + p(s); }
+  return loc(h + ':' + p(m) + ':' + p(s)); }
 function fmtRange(a, b) { return t12(a) + ' - ' + (b ? t12(b) : t('running')); }
 function cmpWin(before, after) { const b = Number(before||0), a = Number(after||0); return a > b ? (a - b) : 0; }
 function cmpLose(before, after) { const b = Number(before||0), a = Number(after||0); return b > a ? (b - a) : 0; }
@@ -463,29 +499,17 @@ function histWinLose(r) {
 }
 
 // ================= MASKING (public view) =================
-// MemberNNGIPDB0 -> ****DB0 / 228200 -> ***200 / K39,634.01 -> K3*,***.01
+// MemberNNGIPDB0 -> ****DB0 / 228200 -> ***200
+// Balance Amount is NOT masked anymore: cards, Statistics modal and Live Feed show full K values.
 function maskName(s) {
   const str = String(s === null || s === undefined ? '' : s).trim();
   if (!str) return '—';
-  return str.length > 5 ? '****' + str.slice(-3) : '****';
+  return loc(str.length > 5 ? '****' + str.slice(-3) : '****');
 }
 function maskUid(s) {
   const str = String(s === null || s === undefined ? '' : s).trim();
   if (!str) return '—';
-  return str.length > 4 ? '***' + str.slice(-3) : '***';
-}
-function maskK(n) {
-  const v = Number(n === null || n === undefined || isNaN(Number(n)) ? 0 : n);
-  const s = v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const dot = s.indexOf('.');
-  let int = dot >= 0 ? s.slice(0, dot) : s;
-  const dec = dot >= 0 ? s.slice(dot) : '';
-  let first = true;
-  int = int.split('').map(ch => {
-    if (ch >= '0' && ch <= '9') { if (first) { first = false; return ch; } return '*'; }
-    return ch;
-  }).join('');
-  return 'K' + int + dec;
+  return loc(str.length > 4 ? '***' + str.slice(-3) : '***');
 }
 
 // ================= FIREBASE LISTENERS (same source -> Delete syncs automatically) =================
@@ -575,10 +599,119 @@ function filteredSessions() {
   else if (fMod === 'demo') arr = arr.filter(r => String(r.mode || '') === 'Demo');
   return arr;
 }
+// ================= RENDER: HISTORY LIST =================
+// Stable card positions: cards are reconciled by key (chatId|sid).
+// Data updates only repaint the changed values in place - cards never jump or re-animate.
+
+function cardKey(s) { return s.chatId + '|' + s.sid; }
+
 function scheduleRender() {
   if (renderTimer) return;
   renderTimer = setTimeout(() => { renderTimer = null; renderList(); }, 400);
 }
+
+function buildCard(s, pos) {
+  const el = document.createElement('div');
+  el.className = 'hist-card';
+  el.dataset.key = cardKey(s);
+  el.style.animationDelay = Math.min(pos, 12) * 30 + 'ms';
+  el.innerHTML =
+    '<div class="hc-top"><div class="hc-time"></div><div class="hc-chips"></div></div>' +
+    '<div class="hc-mid"></div>' +
+    '<div class="hc-stats"></div>' +
+    '<div class="hc-stats hc-stats-res"></div>';
+  return el;
+}
+
+function paintCardStatic(el, s) {
+  const isDemo = String(s.mode || '') === 'Demo';
+  const ended = !!s.endedAt;
+  const interrupted = ended && String(s.reason || '') === 'error';
+  const todayKey = yangonDay(Date.now());
+  const dayTag = dayKeyOf(s) !== todayKey ? '<span class="hc-day">' + esc(dShort(s.startedAt)) + ' · </span>' : '';
+  el.querySelector('.hc-time').innerHTML = dayTag + esc(fmtRange(s.startedAt, s.endedAt));
+  el.querySelector('.hc-chips').innerHTML =
+    (interrupted ? '<span class="chip bad">' + esc(t('interrupted')) + '</span>' : '') +
+    (!ended ? '<span class="chip acc"><span class="chip-dot"></span>' + esc(t('running')) + '</span>' : '') +
+    '<span class="chip ' + (isDemo ? 'demo' : 'ok') + '">' + esc(isDemo ? t('f_demo') : t('f_real')) + '</span>' +
+    '<button class="dots" type="button">&#8943;</button>';
+  el.querySelector('.hc-mid').innerHTML =
+    '<span class="hc-game">' + esc(s.game || '—') + '</span>' +
+    '<span class="hc-sep">·</span>' +
+    '<span class="hc-member">' + esc(maskName(s.username || s.chatId)) + '</span>' +
+    '<span class="hc-sep">·</span>' +
+    '<span class="hc-uid">' + esc(maskUid(s.uid)) + '</span>';
+}
+
+// Delta label style per stat kind: which color for up / down
+const DELTA_STYLE = {
+  bal:   { up: 'ok',  down: 'bad' },
+  win:   { up: 'ok',  down: 'bad' },
+  lose:  { up: 'bad', down: 'ok'  },
+  match: { up: 'acc', down: 'neutral' }
+};
+
+function setStat(box, idx, lblKey, cls, text, newRaw, oldRaw, kind) {
+  let cell = box.children[idx];
+  if (!cell) {
+    cell = document.createElement('div');
+    cell.className = 'hstat ' + cls;
+    cell.innerHTML = '<span class="hstat-l"></span><span class="hstat-v"><span class="vt"></span></span>';
+    box.appendChild(cell);
+  }
+  const lbl = cell.querySelector('.hstat-l');
+  if (lbl.textContent !== t(lblKey)) lbl.textContent = t(lblKey);
+  const v = cell.querySelector('.hstat-v');
+  const vt = v.querySelector('.vt');
+  const oldFly = v.querySelector('.delta-fly');
+  if (oldFly) oldFly.remove();
+  v.classList.remove('pulse-ok', 'pulse-bad');
+  if (v._swapT) { clearTimeout(v._swapT); v._swapT = null; }
+
+  const changed = oldRaw !== undefined && oldRaw !== null && Number(oldRaw) !== Number(newRaw);
+  if (!changed) {
+    if (vt.textContent !== text) vt.textContent = text;   // quiet update (language switch, repaint)
+    return;
+  }
+  const delta = Number(newRaw) - Number(oldRaw);
+  const isUp = delta > 0;
+  const style = DELTA_STYLE[kind] || DELTA_STYLE.bal;
+  const colorCls = isUp ? style.up : style.down;
+  const dir = (kind === 'lose' ? !isUp : isUp) ? 'in' : 'out';
+  const fly = document.createElement('span');
+  fly.className = 'delta-fly ' + colorCls + ' ' + dir;
+  fly.textContent = (kind === 'match' ? num(Math.abs(delta)) : fmtK(Math.abs(delta))) + (isUp ? '+' : '-');
+  v.appendChild(fly);
+  setTimeout(() => { if (fly.parentNode === v) fly.remove(); }, 1400);
+  // value text switches to the new value shortly after the label starts flying
+  v._swapT = setTimeout(() => {
+    vt.textContent = text;
+    if (kind === 'bal') {
+      v.classList.add(isUp ? 'pulse-ok' : 'pulse-bad');
+      setTimeout(() => v.classList.remove('pulse-ok', 'pulse-bad'), 1100);
+    }
+    v._swapT = null;
+  }, 620);
+}
+
+function paintStats(el, s, isFirst) {
+  const statsEl = el.querySelector('.hc-stats');
+  const resEl = el.querySelector('.hc-stats-res');
+  const key = cardKey(s);
+  const prev = isFirst ? null : (prevVals.get(key) || null);
+  const wl = histWinLose(s);
+  const next = {
+    b: Number(s.beforeBal || 0), a: Number(s.afterBal || 0),
+    w: wl[0], l: wl[1], m: Number(s.match || 0)
+  };
+  setStat(statsEl, 0, 'lbl_before', '', fmtBal(s.beforeBal), next.b, prev && prev.b, 'bal');
+  setStat(statsEl, 1, 'lbl_after',  '', fmtBal(s.afterBal),  next.a, prev && prev.a, 'bal');
+  setStat(resEl, 0, 'lbl_win',   'win',  fmtK(next.w), next.w, prev && prev.w, 'win');
+  setStat(resEl, 1, 'lbl_lose',  'lose', fmtK(next.l), next.l, prev && prev.l, 'lose');
+  setStat(resEl, 2, 'lbl_match', '',     num(next.m),  next.m, prev && prev.m, 'match');
+  prevVals.set(key, next);
+}
+
 function renderList() {
   const list = document.getElementById('histList');
   const rows = filteredSessions();
@@ -586,48 +719,44 @@ function renderList() {
   document.getElementById('histChip').textContent =
     currentLang === 'mm' ? (t('sessions') + ' ' + num(n)) : (num(n) + ' ' + t('sessions'));
   if (!n) {
+    prevVals.clear();
     list.innerHTML = '<div class="empty"><i class="fa-solid fa-clock-rotate-left"></i>' + esc(t('no_sessions')) + '</div>';
     return;
   }
-  const todayKey = yangonDay(Date.now());
-  list.innerHTML = rows.slice(0, 500).map((s, i) => {
-    const isDemo = String(s.mode || '') === 'Demo';
-    const ended = !!s.endedAt;
-    const interrupted = ended && String(s.reason || '') === 'error';
-    const wl = histWinLose(s);
-    const dayTag = dayKeyOf(s) !== todayKey ? '<span class="hc-day">' + esc(dShort(s.startedAt)) + ' · </span>' : '';
-    return '<div class="hist-card" data-chat="' + esc(s.chatId) + '" data-sid="' + esc(s.sid) + '" style="animation-delay:' + Math.min(i, 12) * 30 + 'ms">' +
-      '<div class="hc-top">' +
-        '<div class="hc-time">' + dayTag + esc(fmtRange(s.startedAt, s.endedAt)) + '</div>' +
-        '<div class="hc-chips">' +
-          (interrupted ? '<span class="chip bad">' + esc(t('interrupted')) + '</span>' : '') +
-          (!ended ? '<span class="chip acc"><span class="chip-dot"></span>' + esc(t('running')) + '</span>' : '') +
-          '<span class="chip ' + (isDemo ? 'demo' : 'ok') + '">' + esc(isDemo ? t('f_demo') : t('f_real')) + '</span>' +
-          '<button class="dots" type="button">&#8943;</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="hc-mid">' +
-        '<span class="hc-game">' + esc(s.game || '—') + '</span>' +
-        '<span class="hc-sep">·</span>' +
-        '<span class="hc-member">' + esc(maskName(s.username || s.chatId)) + '</span>' +
-        '<span class="hc-sep">·</span>' +
-        '<span class="hc-uid">' + esc(maskUid(s.uid)) + '</span>' +
-      '</div>' +
-      '<div class="hc-stats">' +
-        hstat('lbl_before', maskK(s.beforeBal), '') +
-        hstat('lbl_after', maskK(s.afterBal), '') +
-      '</div>' +
-      '<div class="hc-stats hc-stats-res">' +
-        hstat('lbl_win', fmtK(wl[0]), 'win') +
-        hstat('lbl_lose', fmtK(wl[1]), 'lose') +
-        hstat('lbl_match', num(Number(s.match || 0)), '') +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-function hstat(lblKey, val, cls) {
-  return '<div class="hstat ' + cls + '"><span class="hstat-l">' + esc(t(lblKey)) + '</span>' +
-    '<span class="hstat-v">' + esc(val) + '</span></div>';
+  const shown = rows.slice(0, 500);
+  const wantKeys = shown.map(cardKey);
+  const wantSet = new Set(wantKeys);
+
+  // drop empty-state and cards that no longer belong (filters, deleted sessions)
+  Array.from(list.children).forEach(el => {
+    if (!el.classList.contains('hist-card')) { el.remove(); return; }
+    if (!wantSet.has(el.dataset.key)) { prevVals.delete(el.dataset.key); el.remove(); }
+  });
+
+  shown.forEach((s, pos) => {
+    const key = cardKey(s);
+    let el = list.querySelector('.hist-card[data-key="' + key + '"]');
+    if (!el) {
+      el = buildCard(s, pos);
+      paintCardStatic(el, s);
+      paintStats(el, s, true);
+      const nextKey = wantKeys[pos + 1];
+      const nextEl = nextKey ? list.querySelector('.hist-card[data-key="' + nextKey + '"]') : null;
+      list.insertBefore(el, nextEl);      // insert without moving any existing card
+    } else {
+      paintCardStatic(el, s);
+      paintStats(el, s, false);
+    }
+  });
+
+  // safety: enforce exact order (only runs when it actually differs)
+  const domKeys = Array.from(list.querySelectorAll('.hist-card')).map(e => e.dataset.key).join('\u0001');
+  if (domKeys !== wantKeys.join('\u0001')) {
+    wantKeys.forEach(k => {
+      const el = list.querySelector('.hist-card[data-key="' + k + '"]');
+      if (el) list.appendChild(el);
+    });
+  }
 }
 
 // ================= ROW MENU (no User Information) =================
@@ -635,7 +764,7 @@ function closeRowMenu() { const m = document.querySelector('.rowmenu'); if (m) m
 function openRowMenu(btn) {
   const card = btn.closest('.hist-card');
   if (!card) return;
-  const key = card.getAttribute('data-chat') + '|' + card.getAttribute('data-sid');
+  const key = card.dataset.key;
   const existing = document.querySelector('.rowmenu');
   if (existing && existing.dataset.key === key) { closeRowMenu(); return; }
   closeRowMenu();
@@ -760,11 +889,11 @@ function repaintModal() {
     document.getElementById('stInfoSec').textContent = t('st_info_sec');
     document.getElementById('stKv').innerHTML =
       kvRow(t('st_total_match'), num(Number(rec.match || 0))) +
-      kvRow(t('st_total_time'), num(fmtDur(rec.bettingTimeSec))) +
+      kvRow(t('st_total_time'), fmtDur(rec.bettingTimeSec)) +
       kvRow(t('st_total_win'), esc(fmtK(wl[0]))) +
       kvRow(t('st_total_lose'), esc(fmtK(wl[1]))) +
-      kvRow(t('st_before'), esc(maskK(rec.beforeBal))) +
-      kvRow(t('st_after'), esc(maskK(rec.afterBal)));
+      kvRow(t('st_before'), esc(fmtBal(rec.beforeBal))) +
+      kvRow(t('st_after'), esc(fmtBal(rec.afterBal)));
     document.getElementById('stWinSec').textContent = t('st_win_sec');
     document.getElementById('stLoseSec').textContent = t('st_lose_sec');
     streakList(document.getElementById('stWinRow'), rec.winRow || (rec.stats || {}).winRow || {}, 'w');
@@ -796,7 +925,7 @@ function renderFeedList() {
       '<span class="f-act">' + esc(x.action || '') + '</span>' +
       '<span class="chip ' + (isDemo ? 'demo' : 'ok') + '">' + esc(isDemo ? t('f_demo') : t('f_real')) + '</span>' +
       '<span class="chip ' + cls + '">' + esc(x.status || '') + '</span>' +
-      '<span class="f-bal">' + esc(t('bal') + ' ' + maskK(x.balance)) + '</span>' +
+      '<span class="f-bal">' + esc(t('bal') + ' ' + fmtBal(x.balance)) + '</span>' +
     '</div>';
   }).join('');
 }
