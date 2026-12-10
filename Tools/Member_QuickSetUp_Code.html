@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Quick Setup Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', 'Padauk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #1a1a1a; font-size: 14px; line-height: 1.5; min-height: 100vh; }
+body.lang-mm { font-family: 'Padauk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+/* ═══════════ DARK THEME ═══════════ */
+body.dark { background: #0d1117; color: #e6edf3; }
+body.dark .top-nav { background: #161b22; border-bottom-color: #30363d; box-shadow: none; }
+body.dark .top-nav .brand { color: #e6edf3; }
+body.dark .nav-tab { color: #8b949e; }
+body.dark .nav-tab:hover, body.dark .nav-tab.active { color: #58a6ff; }
+body.dark .card, body.dark .preview-panel, body.dark .history-header, body.dark .detail-header, body.dark .history-item, body.dark .empty-history { background: #161b22; border-color: #30363d; }
+body.dark .card-title { color: #e6edf3; border-bottom-color: #21262d; }
+body.dark .form-label { color: #c9d1d9; }
+body.dark .form-hint { color: #8b949e; }
+body.dark .form-input, body.dark .form-select { background: #0d1117; border-color: #30363d; color: #e6edf3; }
+body.dark .form-input:focus, body.dark .form-select:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,0.15); }
+body.dark .option-item { background: #21262d; border-color: #30363d; color: #c9d1d9; }
+body.dark .option-item:hover { background: #293039; }
+body.dark .option-item.checked { background: #122d42; border-color: #58a6ff; }
+body.dark .option-item.checked .option-label { color: #58a6ff; }
+body.dark .conditional-section { background: #161b22; border-color: #30363d; }
+body.dark .ability-row { background: #21262d; border-color: #30363d; }
+body.dark .ability-row.checked { background: #122d42; border-color: #58a6ff; }
+body.dark .ability-row.checked .ability-check span { color: #58a6ff; }
+body.dark .ability-customize input { background: #0d1117; border-color: #30363d; color: #e6edf3; }
+body.dark .ability-customize .suffix, body.dark .ability-customize .sep { color: #8b949e; }
+body.dark .pair-row { background: #21262d; border-color: #30363d; }
+body.dark .pair-row .pair-idx, body.dark .pair-row .pair-lbl { color: #8b949e; }
+body.dark .pair-row input[type="number"] { background: #0d1117; border-color: #30363d; color: #e6edf3; }
+body.dark .pair-row select { background: #0d1117; border-color: #30363d; color: #e6edf3; }
+body.dark .pair-remove { background: #21262d; border-color: #30363d; }
+body.dark .ability-pairs-box { background: #0d1117; border-color: #30363d; }
+body.dark .btn-secondary { background: #21262d; color: #c9d1d9; border-color: #30363d; }
+body.dark .btn-secondary:hover { background: #293039; }
+body.dark .preview-block { background: #0d1117; border-color: #30363d; color: #c9d1d9; }
+body.dark .preview-block .code-highlight { background: #122d42; color: #58a6ff; }
+body.dark .code-result { background: rgba(46,160,67,0.15); border-color: #238636; }
+body.dark .code-result-label { color: #3fb950; }
+body.dark .code-result-value { background: #0d1117; border-color: #238636; color: #e6edf3; }
+body.dark .sub-tabs { background: #21262d; border-color: #30363d; }
+body.dark .sub-tab { color: #8b949e; }
+body.dark .sub-tab:hover { background: #293039; color: #58a6ff; }
+body.dark .sub-tab.active { background: #0d1117; color: #58a6ff; box-shadow: none; }
+body.dark .sub-tab .tab-count { background: #122d42; color: #58a6ff; }
+body.dark .sub-tab.active .tab-count { background: #1f6feb; color: #fff; }
+body.dark .history-header h2, body.dark .detail-header .name { color: #e6edf3; }
+body.dark .history-header .count { color: #8b949e; }
+body.dark .item-status.s-active { background: rgba(46,160,67,0.2); color: #3fb950; }
+body.dark .item-status.s-expired { background: rgba(248,81,73,0.2); color: #f85149; }
+body.dark .item-status.s-revoked { background: #21262d; color: #8b949e; }
+body.dark .item-status.s-limit { background: rgba(187,128,9,0.25); color: #d29922; }
+body.dark .item-status.s-member { background: rgba(88,166,255,0.2); color: #58a6ff; }
+body.dark .notice.info { background: #122d42; border-color: #1f6feb; color: #58a6ff; }
+body.dark .notice.warn { background: rgba(187,128,9,0.15); border-color: #9e6a03; color: #d29922; }
+body.dark .notice.error { background: rgba(248,81,73,0.15); border-color: #f85149; color: #f85149; }
+body.dark .notice.success { background: rgba(46,160,67,0.15); border-color: #238636; color: #3fb950; }
+body.dark .identity-chip { background: #161b22; border-color: #30363d; color: #8b949e; }
+body.dark .identity-chip b { color: #c9d1d9; }
+body.dark .history-item .item-code { background: #122d42; color: #58a6ff; }
+body.dark .detail-header .code-badge { background: #122d42; color: #58a6ff; }
+body.dark .platform-badge.p-ck { background: rgba(187,128,9,0.25); color: #d29922; }
+body.dark .platform-badge.p-6win { background: rgba(88,166,255,0.2); color: #58a6ff; }
+body.dark .platform-badge.p-bigwin { background: rgba(46,160,67,0.2); color: #3fb950; }
+body.dark .platform-badge.p-shwe { background: rgba(163,113,247,0.25); color: #bc8cff; }
+body.dark .footer { color: #8b949e; }
+
+/* ═══════════ LAYOUT ═══════════ */
+.top-nav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid #d0d7de; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.top-nav .brand { font-size: 15px; font-weight: 700; color: #0d1117; padding: 14px 0; display: inline-flex; align-items: center; gap: 7px; }
+.top-nav .nav-tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.nav-tab { padding: 14px 14px; font-size: 13px; font-weight: 600; font-family: inherit; color: #57606a; background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; }
+.nav-tab:hover { color: #0969da; }
+.nav-tab.active { color: #0969da; border-bottom-color: #0969da; }
+.page { display: none; padding: 16px; }
+.page.active { display: block; }
+.container { max-width: 1100px; margin: 0 auto; }
+.main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+/* ═══════════ FORM ═══════════ */
+.card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
+.card:last-child { margin-bottom: 0; }
+.card-title { font-size: 15px; font-weight: 600; color: #0d1117; padding-bottom: 12px; border-bottom: 1px solid #eaeef2; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.card-title .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: #0969da; color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.card-title .required { color: #cf222e; font-size: 13px; }
+.form-group { margin-bottom: 16px; }
+.form-group:last-child { margin-bottom: 0; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: #24292f; margin-bottom: 6px; }
+.form-hint { display: block; font-size: 12px; color: #57606a; margin-top: 4px; }
+.form-input, .form-select { width: 100%; padding: 9px 12px; font-size: 14px; font-family: inherit; color: #1a1a1a; background: #fff; border: 1px solid #d0d7de; border-radius: 5px; outline: none; }
+.form-input:focus, .form-select:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,0.1); }
+.form-input.error { border-color: #cf222e; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-error { display: none; font-size: 12px; color: #cf222e; margin-top: 4px; }
+.form-error.active { display: block; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.option-item { position: relative; display: flex; align-items: center; padding: 9px 11px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; cursor: pointer; font-size: 13px; user-select: none; }
+.option-item:hover { background: #eef1f4; }
+.option-item input { margin-right: 8px; cursor: pointer; accent-color: #0969da; flex-shrink: 0; }
+.option-item.checked { background: #ddf4ff; border-color: #0969da; }
+.option-item.checked .option-label { font-weight: 600; color: #0969da; }
+.option-label { flex: 1; display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.conditional-section { display: none; padding: 12px; background: #f6f8fa; border: 1px dashed #d0d7de; border-radius: 5px; margin-top: 8px; }
+.conditional-section.active { display: block; }
+
+/* ═══════════ ABILITY ═══════════ */
+.ability-list { display: flex; flex-direction: column; gap: 6px; }
+.ability-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; font-size: 13px; }
+.ability-row.checked { background: #ddf4ff; border-color: #0969da; }
+.ability-row:hover { background: #eef1f4; }
+.ability-row.checked:hover { background: #ddf4ff; }
+.ability-check { display: flex; align-items: center; flex: 1; cursor: pointer; user-select: none; }
+.ability-check input { margin-right: 8px; cursor: pointer; accent-color: #0969da; }
+.ability-row.checked .ability-check span { font-weight: 600; color: #0550ae; }
+.ability-row.dimmed { opacity: 0.55; }
+.ability-row.dimmed .ability-check span::after { content: " (feature above is off)"; font-size: 10px; color: #8b949e; font-weight: 400; }
+.ability-customize { display: none; align-items: center; gap: 4px; }
+.ability-row.checked .ability-customize { display: flex; }
+.ability-customize input { width: 58px; padding: 4px 6px; font-size: 12px; font-family: inherit; text-align: center; border: 1px solid #d0d7de; border-radius: 4px; outline: none; }
+.ability-customize input:focus { border-color: #0969da; }
+.ability-customize .sep { font-size: 11px; font-weight: 600; color: #57606a; }
+.ability-customize .suffix { font-size: 11px; color: #57606a; font-weight: 600; }
+.ability-row.with-pairs { flex-wrap: wrap; }
+.ability-row.with-pairs .ability-check { flex: 1 1 auto; }
+.ability-pairs-box { flex-basis: 100%; margin-top: 10px; padding: 10px; background: #fff; border: 1px solid #d0d7de; border-radius: 4px; }
+.ability-row:not(.checked) .ability-pairs-box { display: none; }
+.pair-list { display: flex; flex-direction: column; gap: 6px; }
+.pair-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f6f8fa; border: 1px solid #eaeef2; border-radius: 3px; }
+.pair-row .pair-idx { min-width: 22px; font-size: 11px; font-weight: 700; color: #57606a; text-align: center; }
+.pair-row .pair-lbl { font-size: 11px; font-weight: 700; color: #57606a; }
+.pair-row input[type="number"] { width: 54px; padding: 3px 6px; font-size: 12px; font-family: inherit; text-align: center; border: 1px solid #d0d7de; border-radius: 3px; outline: none; }
+.pair-row input[type="number"]:focus { border-color: #0969da; box-shadow: 0 0 0 2px rgba(9,105,218,0.1); }
+.pair-row select { padding: 3px 6px; font-size: 12px; font-family: inherit; border: 1px solid #d0d7de; border-radius: 3px; outline: none; background: #fff; color: #1a1a1a; max-width: 300px; }
+.pair-row select:focus { border-color: #0969da; box-shadow: 0 0 0 2px rgba(9,105,218,0.1); }
+.pair-row select .opt-disabled { color: #cf222e; font-weight: 700; }
+.pair-row .pair-remove { width: 22px; height: 22px; padding: 0; margin-left: auto; font-size: 14px; font-weight: 700; line-height: 1; color: #cf222e; background: #fff; border: 1px solid #d0d7de; border-radius: 3px; cursor: pointer; }
+.pair-row .pair-remove:hover { background: #ffebe9; border-color: #cf222e; }
+.pair-row .pair-remove:disabled { opacity: 0.4; cursor: not-allowed; }
+.pair-add { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 5px 12px; font-size: 12px; font-weight: 600; font-family: inherit; color: #0969da; background: #ddf4ff; border: 1px solid #0969da; border-radius: 3px; cursor: pointer; }
+.pair-add:hover { background: #c8e7ff; }
+.pair-add:disabled { opacity: 0.45; cursor: not-allowed; }
+.pair-hint { display: block; margin-top: 6px; font-size: 11px; color: #57606a; line-height: 1.5; }
+.pair-hint code { background: #eaeef2; padding: 1px 5px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; color: #0550ae; font-size: 10px; }
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; font-size: 14px; font-weight: 600; font-family: inherit; border: 1px solid transparent; border-radius: 5px; cursor: pointer; }
+.btn-primary { background: #1f883d; color: #fff; border-color: #1f883d; }
+.btn-primary:hover { background: #1a7f37; }
+.btn-secondary { background: #f6f8fa; color: #24292f; border-color: #d0d7de; }
+.btn-secondary:hover { background: #eef1f4; }
+.btn-danger { background: #cf222e; color: #fff; border-color: #cf222e; }
+.btn-danger:hover { background: #b91d29; }
+.btn-warning { background: #bf8700; color: #fff; border-color: #bf8700; }
+.btn-warning:hover { background: #a97d00; }
+.btn-full { width: 100%; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ═══════════ PREVIEW / RESULT ═══════════ */
+.preview-panel { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 18px 20px; position: sticky; top: 76px; }
+.preview-title { font-size: 13px; font-weight: 600; color: #57606a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+.preview-block { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; padding: 14px; font-family: 'SF Mono', Consolas, Menlo, monospace; font-size: 12px; line-height: 1.8; color: #24292f; white-space: pre-wrap; word-break: break-word; }
+.preview-block .code-highlight { background: #ddf4ff; color: #0550ae; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+.preview-block .disabled-line { color: #8b949e; }
+.preview-block .enabled-line { color: #1a7f37; font-weight: 600; }
+.code-result { display: none; margin-top: 16px; padding: 16px; background: #dafbe1; border: 1px solid #1f883d; border-radius: 5px; text-align: center; }
+.code-result.active { display: block; }
+.code-result-label { font-size: 12px; font-weight: 600; color: #1a7f37; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.code-result-value { font-family: 'SF Mono', Consolas, monospace; font-size: 15px; font-weight: 700; color: #0d1117; letter-spacing: 1px; padding: 12px; background: #fff; border: 1px dashed #1f883d; border-radius: 4px; margin-bottom: 10px; word-break: break-all; line-height: 1.6; }
+.code-result-note { font-size: 12px; color: #1a7f37; margin-bottom: 10px; }
+
+/* ═══════════ HISTORY LISTS ═══════════ */
+.history-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 14px 18px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; gap: 10px; flex-wrap: wrap; }
+.history-header h2 { font-size: 17px; font-weight: 700; color: #0d1117; display: inline-flex; align-items: center; gap: 8px; }
+.history-header .count { font-size: 13px; color: #57606a; }
+.history-header .header-search { flex: 1 1 180px; max-width: 280px; }
+.sub-tabs { display: flex; gap: 4px; padding: 4px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.sub-tab { flex: 1; min-width: 110px; padding: 9px 12px; font-size: 13px; font-weight: 600; font-family: inherit; color: #57606a; background: transparent; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.sub-tab:hover { background: #eef1f4; color: #0969da; }
+.sub-tab.active { background: #fff; color: #0969da; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.sub-tab .tab-count { font-size: 11px; background: #ddf4ff; color: #0550ae; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+.sub-tab.active .tab-count { background: #0969da; color: #fff; }
+.history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .history-list { grid-template-columns: 1fr; } }
+.history-item { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; cursor: pointer; }
+.history-item:hover { border-color: #0969da; box-shadow: 0 2px 8px rgba(9,105,218,0.1); transform: translateY(-1px); }
+.history-item .item-name { font-size: 14px; font-weight: 700; color: #0d1117; margin-bottom: 6px; word-break: break-word; }
+.history-item .item-code { font-family: 'SF Mono', Consolas, monospace; font-size: 10px; color: #0969da; background: #ddf4ff; padding: 3px 8px; border-radius: 3px; display: block; margin-bottom: 8px; word-break: break-all; line-height: 1.4; }
+.history-item .item-meta { font-size: 11px; color: #57606a; line-height: 1.6; }
+.item-status { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; margin-right: 4px; }
+.item-status.s-active { background: #dafbe1; color: #1a7f37; }
+.item-status.s-expired { background: #ffebe9; color: #cf222e; }
+.item-status.s-revoked { background: #eaeef2; color: #57606a; }
+.item-status.s-limit { background: #fff8c5; color: #7d4e00; }
+.item-status.s-member { background: #ddf4ff; color: #0550ae; }
+.item-status.s-mine { background: #fbefff; color: #8250df; }
+.empty-history { text-align: center; padding: 46px 20px; color: #57606a; background: #fff; border: 1px dashed #d0d7de; border-radius: 6px; }
+.empty-history .icon { font-size: 40px; margin-bottom: 12px; display: block; }
+.empty-history .sub { font-size: 12px; margin-top: 6px; color: #8b949e; }
+
+/* ═══════════ DETAIL VIEW ═══════════ */
+.detail-view { display: none; }
+.detail-view.active { display: block; }
+.detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; padding: 14px 18px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; gap: 10px; flex-wrap: wrap; }
+.detail-header .info { flex: 1; min-width: 200px; }
+.detail-header .name { font-size: 17px; font-weight: 700; color: #0d1117; margin-bottom: 4px; }
+.detail-header .platform-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; }
+.platform-badge.p-6win { background: #ddf4ff; color: #0550ae; }
+.platform-badge.p-ck { background: #fff8c5; color: #7d4e00; }
+.platform-badge.p-bigwin { background: #dafbe1; color: #1a7f37; }
+.platform-badge.p-shwe { background: #f0e6ff; color: #6f42c1; }
+.detail-header .code-badge { font-family: 'SF Mono', Consolas, monospace; font-size: 11px; font-weight: 700; color: #0550ae; background: #ddf4ff; padding: 4px 10px; border-radius: 4px; display: inline-block; word-break: break-all; max-width: 100%; line-height: 1.5; }
+.detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ═══════════ NOTICE / MISC ═══════════ */
+.notice { padding: 10px 14px; margin-bottom: 14px; border-radius: 5px; font-size: 13px; line-height: 1.6; }
+.notice.info { background: #ddf4ff; border: 1px solid #54aeff; color: #0550ae; }
+.notice.warn { background: #fff8c5; border: 1px solid #d4a72c; color: #7d4e00; }
+.notice.error { background: #ffebe9; border: 1px solid #ff8182; color: #82071e; }
+.notice.success { background: #dafbe1; border: 1px solid #1f883d; color: #1a7f37; }
+.identity-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #57606a; padding: 8px 14px; margin-bottom: 14px; background: #fff; border: 1px solid #d0d7de; border-radius: 5px; }
+.identity-chip b { color: #0d1117; }
+.footer { text-align: center; font-size: 12px; color: #57606a; padding: 20px 0; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ═══════════ ICONS ═══════════ */
+.ic { width: 1em; height: 1em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.14em; flex-shrink: 0; }
+.ic-slot { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.ic-slot .ic { width: 1em; height: 1em; }
+.top-nav .brand { display: inline-flex; align-items: center; gap: 7px; }
+.history-header h2 { display: inline-flex; align-items: center; gap: 8px; }
+.preview-title { display: flex; align-items: center; gap: 7px; }
+.option-label { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.ability-check span { display: inline-flex; align-items: center; gap: 7px; }
+.history-item .item-meta .ic { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+    <div class="brand"><span data-ic="bolt"></span><span data-t="brand">Member Quick Setup</span></div>
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="create" data-t="tab_create">Create Code</button>
+        <button class="nav-tab" data-tab="my" data-t="tab_my">My Codes</button>
+        <button class="nav-tab" data-tab="owner" data-t="tab_owner">Owner Codes</button>
+    </div>
+</div>
+
+<!-- ═══════════ PAGE: CREATE ═══════════ -->
+<div class="page active" id="pageCreate">
+    <div class="container">
+        <div id="authStatus" class="notice info">Connecting to Firebase...</div>
+        <div id="identityBar" class="identity-chip"></div>
+
+        <div class="main-grid">
+            <div class="form-column">
+                <div class="card">
+                    <div class="card-title"><span class="step-num">1</span><span><span data-t="step_platform">Platform</span> <span class="required">*</span></span></div>
+                    <div class="option-grid">
+                        <label class="option-item">
+                            <input type="radio" name="platform" value="Ck Lottery" checked>
+                            <span class="option-label"><span data-ic="clover"></span>Ck Lottery</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="platform" value="6Win">
+                            <span class="option-label"><span data-ic="dice"></span>6Win</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="platform" value="BigWin">
+                            <span class="option-label"><span data-ic="coins"></span>BigWin</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="platform" value="Shwe Lottery">
+                            <span class="option-label"><span data-ic="gem"></span>Shwe Lottery</span>
+                        </label>
+                    </div>
+                    <div class="form-hint" style="margin-top:8px;display:flex;align-items:flex-start;gap:6px;"><span data-ic="alert" style="margin-top:2px;"></span><span>Code prefix is picked automatically: CK- &middot; 6WIN- &middot; BW- &middot; SHWE- (each bot only accepts its own platform code).</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">2</span><span><span data-t="step_name">Name</span> <span class="required">*</span></span></div>
+                    <div class="form-group">
+                        <label class="form-label" data-t="setup_name">Setup Name</label>
+                        <input type="text" class="form-input" id="nameInput" placeholder="e.g., Wingo30 S-1 Basic" maxlength="40">
+                        <span class="form-hint"></span>
+                        <div class="form-error" id="nameError">Please enter a name (max 40 chars).</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">3</span><span data-t="step_game">Select Game</span></div>
+                    <div class="option-grid">
+                        <label class="option-item"><input type="radio" name="game" value="WinGo 30Sec" checked><span class="option-label"><span data-ic="game"></span>WinGo 30Sec</span></label>
+                        <label class="option-item"><input type="radio" name="game" value="WinGo 1Min"><span class="option-label"><span data-ic="game"></span>WinGo 1Min</span></label>
+                        <label class="option-item"><input type="radio" name="game" value="WinGo 3Min"><span class="option-label"><span data-ic="game"></span>WinGo 3Min</span></label>
+                        <label class="option-item"><input type="radio" name="game" value="WinGo 5Min"><span class="option-label"><span data-ic="game"></span>WinGo 5Min</span></label>
+                        <label class="option-item"><input type="radio" name="game" value="TRX 1Min"><span class="option-label"><span data-ic="coin"></span>TRX 1Min</span></label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">4</span><span data-t="step_bet">Bet Amount</span></div>
+                    <div class="option-grid" style="margin-bottom:12px;">
+                        <label class="option-item"><input type="radio" name="betType" value="customize" checked><span class="option-label"><span data-ic="banknote"></span>Customize</span></label>
+                        <label class="option-item"><input type="radio" name="betType" value="riskMgmt"><span class="option-label"><span data-ic="percent"></span>Risk Mgmt</span></label>
+                        <label class="option-item"><input type="radio" name="betType" value="multiple"><span class="option-label"><span data-ic="layers"></span>Multiple</span></label>
+                    </div>
+                    <div class="conditional-section active" id="secBetCustomize">
+                        <div class="form-group">
+                            <label class="form-label" data-t="amounts_lbl">Amounts (space-separated)</label>
+                            <input type="text" class="form-input" id="betCustomizeInput" placeholder="10 20 50 100" value="10 20 50">
+                            <span class="form-hint" data-t="amounts_hint">Min 10, multiple of 10</span>
+                            <div class="form-error" id="betCustomizeError">Invalid. Min 10, multiple of 10.</div>
+                        </div>
+                    </div>
+                    <div class="conditional-section" id="secBetRisk">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" data-t="base_amount">Base Amount</label>
+                                <input type="number" class="form-input" id="riskBaseInput" value="100000" min="10000" step="10000">
+                                <span class="form-hint">Min 10,000</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-t="percentage">Percentage (%)</label>
+                                <input type="number" class="form-input" id="riskPctInput" value="5" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="conditional-section" id="secBetMultiple">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" data-t="base_amount">Base Amount</label>
+                                <input type="number" class="form-input" id="multBaseInput" value="10" min="10" step="10">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-t="multiplier">Multiplier (×)</label>
+                                <input type="number" class="form-input" id="multValInput" value="2" min="2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">5</span><span data-t="step_sys">Betting System</span></div>
+                    <div class="form-group">
+                        <label class="form-label" data-t="sys_type">System Type</label>
+                        <div class="option-grid">
+                            <label class="option-item"><input type="radio" name="sysType" value="ai" checked><span class="option-label"><span data-ic="cpu"></span>AI Pattern</span></label>
+                            <label class="option-item"><input type="radio" name="sysType" value="follow"><span class="option-label"><span data-ic="repeat"></span>Follow Bet</span></label>
+                            <label class="option-item"><input type="radio" name="sysType" value="prediction"><span class="option-label"><span data-ic="wifi"></span>Prediction</span></label>
+                        </div>
+                    </div>
+                    <div class="conditional-section active" id="secAi">
+                        <div class="form-label" style="margin-bottom:8px;" data-t="select_ai">Select AI Pattern</div>
+                        <div class="option-grid">
+                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern1" checked><span class="option-label">Pattern 1</span></label>
+                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern2"><span class="option-label">Pattern 2</span></label>
+                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern3"><span class="option-label">Pattern 3</span></label>
+                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern4"><span class="option-label">Pattern 4</span></label>
+                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern5"><span class="option-label">Pattern 5</span></label>
+                        </div>
+                    </div>
+                    <div class="conditional-section" id="secFollow">
+                        <div class="form-label" style="margin-bottom:8px;" data-t="select_follow">Select Follow Bet</div>
+                        <div class="option-grid">
+                            <label class="option-item"><input type="radio" name="followBet" value="bs" checked><span class="option-label">BS Follow</span></label>
+                            <label class="option-item"><input type="radio" name="followBet" value="bb"><span class="option-label">BB Follow</span></label>
+                            <label class="option-item"><input type="radio" name="followBet" value="bbs"><span class="option-label">BBS Follow</span></label>
+                            <label class="option-item"><input type="radio" name="followBet" value="bss"><span class="option-label">BSS Follow</span></label>
+                            <label class="option-item"><input type="radio" name="followBet" value="bbssbb"><span class="option-label">BBSSBB</span></label>
+                            <label class="option-item"><input type="radio" name="followBet" value="bbsbbs"><span class="option-label">BBSBBS</span></label>
+                        </div>
+                    </div>
+                    <div class="conditional-section" id="secPrediction">
+                        <div class="form-label" style="margin-bottom:8px;" data-t="select_pred">Select Prediction System</div>
+                        <div class="option-grid" id="predictionOptions"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">6</span><span data-t="step_ability">Ability Settings</span></div>
+                    <div class="ability-list" id="abilityList">
+                        <div class="ability-row" data-ability-row="opposite">
+                            <label class="ability-check"><input type="checkbox" data-ability="opposite"><span><span data-ic="wifi"></span>Opposite Bet</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="followOpposite">
+                            <label class="ability-check"><input type="checkbox" data-ability="followOpposite"><span><span data-ic="repeat"></span>Follow Opposite Bet</span></label>
+                            <div class="ability-customize"><input type="number" data-field="followOpposite_th" value="3" min="1" max="10"><span class="suffix">losses</span></div>
+                        </div>
+                        <div class="ability-row with-pairs" data-ability-row="loseSys">
+                            <label class="ability-check"><input type="checkbox" data-ability="loseSys"><span><span data-ic="repeat"></span>Lose Betting System</span></label>
+                            <div class="ability-pairs-box">
+                                <div class="pair-list" data-pair-list="loseSys"></div>
+                                <button type="button" class="pair-add" data-pair-add="loseSys">+ Add Pair</button>
+                                <span class="pair-hint">Format: <code>L2 C1 L3 C2</code> — Up to 10 pairs.<br>L = loss count (1-20) · C = system index from the list (1-18)<br>E.g - <code>L2 C1</code> = after 2 losses → switch to system #1 (Ai Pattern 1)</span>
+                            </div>
+                        </div>
+                        <div class="ability-row" data-ability-row="winStop">
+                            <label class="ability-check"><input type="checkbox" data-ability="winStop"><span><span data-ic="checkCircle"></span>Win Stop</span></label>
+                            <div class="ability-customize"><input type="number" data-field="winStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="loseStop">
+                            <label class="ability-check"><input type="checkbox" data-ability="loseStop"><span><span data-ic="xCircle"></span>Lose Stop</span></label>
+                            <div class="ability-customize"><input type="number" data-field="loseStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="winStreak">
+                            <label class="ability-check"><input type="checkbox" data-ability="winStreak"><span><span data-ic="trendUp"></span>Win Streak Follow</span></label>
+                            <div class="ability-customize"><input type="number" data-field="winStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="loseStreak">
+                            <label class="ability-check"><input type="checkbox" data-ability="loseStreak"><span><span data-ic="trendDown"></span>Lose Streak Follow</span></label>
+                            <div class="ability-customize"><input type="number" data-field="loseStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="streakSafe">
+                            <label class="ability-check"><input type="checkbox" data-ability="streakSafe"><span><span data-ic="shieldCheck"></span>Streak - Opposite Safe (All)</span></label>
+                            <div class="ability-customize"><span class="suffix">Master switch</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="winStreakSafe">
+                            <label class="ability-check"><input type="checkbox" data-ability="winStreakSafe"><span><span data-ic="shieldCheck"></span>Win Streak Safe</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="loseStreakSafe">
+                            <label class="ability-check"><input type="checkbox" data-ability="loseStreakSafe"><span><span data-ic="shieldCheck"></span>Lose Streak Safe</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="oppositeSafe">
+                            <label class="ability-check"><input type="checkbox" data-ability="oppositeSafe"><span><span data-ic="shieldCheck"></span>Opposite Safe</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="winProgression">
+                            <label class="ability-check"><input type="checkbox" data-ability="winProgression"><span><span data-ic="arrowUpRight"></span>Win Progression</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="safeMod">
+                            <label class="ability-check"><input type="checkbox" data-ability="safeMod"><span><span data-ic="shieldCheck"></span>Safe Mod</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row" data-ability-row="profitMod">
+                            <label class="ability-check"><input type="checkbox" data-ability="profitMod"><span><span data-ic="barChart"></span>Profit Mod</span></label>
+                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
+                        </div>
+                        <div class="ability-row with-pairs" data-ability-row="loseSkipped">
+                            <label class="ability-check"><input type="checkbox" data-ability="loseSkipped"><span><span data-ic="ban"></span>Lose Skipped</span></label>
+                            <div class="ability-pairs-box">
+                                <div class="pair-list" data-pair-list="loseSkipped"></div>
+                                <button type="button" class="pair-add" data-pair-add="loseSkipped">+ Add Pair</button>
+                                <span class="pair-hint">Format: <code>L2 S1 L3 S3</code> — Up to 10 pairs.<br>L = loss count (1-20) · S = skip count (1-20)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="step-num">7</span><span data-t="step_code">Code Settings</span></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" data-t="expiry">Expiry</label>
+                            <select class="form-select" id="expirySelect">
+                                <option value="24h" selected>24 Hours</option>
+                                <option value="7d">7 Days</option>
+                                <option value="30d">30 Days</option>
+                                <option value="none">No Expiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-t="usage_limit">Usage Limit</label>
+                            <select class="form-select" id="usageSelect">
+                                <option value="1">1 time</option>
+                                <option value="5" selected>5 times</option>
+                                <option value="10">10 times</option>
+                                <option value="100">100 times</option>
+                                <option value="none">Unlimited</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary btn-full" id="generateBtn" disabled><span data-ic="key"></span><span data-t="generate">Generate Code</span></button>
+                    <button class="btn btn-warning btn-full" id="saveEditBtn" style="display:none;"><span data-ic="save"></span><span data-t="save_changes">Save Changes</span></button>
+                    <button class="btn btn-secondary btn-full" id="cancelEditBtn" style="display:none;"><span data-ic="x"></span><span data-t="cancel_edit">Cancel Edit</span></button>
+                </div>
+
+                <div class="code-result" id="codeResult">
+                    <div class="code-result-label" data-t="gen_label">Generated Code</div>
+                    <div class="code-result-value" id="generatedCode">—</div>
+                    <div class="code-result-note" id="codeResultNote"></div>
+                    <div class="btn-group" style="justify-content:center;">
+                        <button class="btn btn-secondary" id="copyBtn"><span data-ic="copy"></span><span data-t="copy">Copy</span></button>
+                        <button class="btn btn-secondary" id="resetBtn"><span data-ic="refresh"></span><span data-t="new_btn">New</span></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="preview-column">
+                <div class="preview-panel">
+                    <div class="preview-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
+                    <div class="preview-block" id="previewBlock">Loading preview...</div>
+                    <span class="form-hint" style="display:block;margin-top:12px;" data-t="preview_hint">This is what the bot will apply after entering the code.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+    </div>
+</div>
+
+<!-- ═══════════ PAGE: MY CODES ═══════════ -->
+<div class="page" id="pageMy">
+    <div class="container">
+        <div id="myListView">
+            <div class="history-header">
+                <h2><span data-ic="clock"></span><span data-t="my_codes_title">My Code History</span></h2>
+                <input type="text" class="form-input header-search" id="mySearch" placeholder="Search name or code" data-t-ph="search_ph">
+                <div class="count" id="myCount">0 codes</div>
+                <button class="btn btn-secondary btn-sm" id="myRefreshBtn"><span data-ic="refresh"></span><span data-t="refresh">Refresh</span></button>
+            </div>
+            <div class="notice info" data-t="my_hint">Codes you create are saved to YOUR history only — other users cannot see them.</div>
+            <div class="sub-tabs" id="myPlatformTabs">
+                <button class="sub-tab active" data-my-tab="all"><span data-ic="grid"></span>All <span class="tab-count" id="myTabCountAll">0</span></button>
+                <button class="sub-tab" data-my-tab="ck"><span data-ic="clover"></span>Ck <span class="tab-count" id="myTabCountCk">0</span></button>
+                <button class="sub-tab" data-my-tab="6win"><span data-ic="dice"></span>6Win <span class="tab-count" id="myTabCount6win">0</span></button>
+                <button class="sub-tab" data-my-tab="bigwin"><span data-ic="coins"></span>BigWin <span class="tab-count" id="myTabCountBigwin">0</span></button>
+                <button class="sub-tab" data-my-tab="shwe"><span data-ic="gem"></span>Shwe <span class="tab-count" id="myTabCountShwe">0</span></button>
+            </div>
+            <div class="history-list" id="myList"></div>
+            <div class="empty-history" id="myEmpty">
+                <span class="icon"><span data-ic="inbox"></span></span>
+                <div data-t="empty_my">No codes yet. Create your first code!</div>
+            </div>
+        </div>
+
+        <div class="detail-view" id="myDetailView">
+            <div class="detail-header">
+                <button class="btn btn-secondary btn-sm" id="myBackBtn"><span data-ic="arrowLeft"></span><span data-t="back">Back</span></button>
+                <div class="info">
+                    <div class="platform-badge" id="myDetailPlatform">CK</div>
+                    <div class="name" id="myDetailName">—</div>
+                    <div class="code-badge" id="myDetailCode">—</div>
+                </div>
+                <div class="detail-actions">
+                    <button class="btn btn-warning btn-sm" id="myEditBtn"><span data-ic="edit"></span><span data-t="edit">Edit</span></button>
+                    <button class="btn btn-secondary btn-sm" id="myCopyMsgBtn"><span data-ic="key"></span><span data-t="copy_msg">Copy Message</span></button>
+                    <button class="btn btn-secondary btn-sm" id="myCopyBtn"><span data-ic="copy"></span><span data-t="copy_code">Copy Code</span></button>
+                    <button class="btn btn-danger btn-sm" id="myDeleteBtn"><span data-ic="trash"></span><span data-t="delete">Delete</span></button>
+                </div>
+            </div>
+            <div class="main-grid">
+                <div>
+                    <div class="card">
+                        <div class="card-title"><span data-ic="sliders"></span><span data-t="code_settings">Code Settings</span></div>
+                        <div id="myDetailSettings" class="preview-block"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
+                        <div class="preview-block" id="myDetailPreview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+    </div>
+</div>
+
+<!-- ═══════════ PAGE: OWNER CODES ═══════════ -->
+<div class="page" id="pageOwner">
+    <div class="container">
+        <div id="ownerListView">
+            <div class="history-header">
+                <h2><span data-ic="bolt"></span><span data-t="owner_codes_title">Owner Uploaded Codes</span></h2>
+                <input type="text" class="form-input header-search" id="ownerSearch" placeholder="Search name or code" data-t-ph="search_ph">
+                <div class="count" id="ownerCount">0 codes</div>
+                <button class="btn btn-secondary btn-sm" id="ownerRefreshBtn"><span data-ic="refresh"></span><span data-t="refresh">Refresh</span></button>
+            </div>
+            <div class="notice warn" data-t="owner_note">Owner Codes are uploaded and controlled by the Owner. You can view and copy only.</div>
+            <div class="sub-tabs" id="ownerPlatformTabs">
+                <button class="sub-tab active" data-owner-tab="all"><span data-ic="grid"></span>All <span class="tab-count" id="ownerTabCountAll">0</span></button>
+                <button class="sub-tab" data-owner-tab="ck"><span data-ic="clover"></span>Ck <span class="tab-count" id="ownerTabCountCk">0</span></button>
+                <button class="sub-tab" data-owner-tab="6win"><span data-ic="dice"></span>6Win <span class="tab-count" id="ownerTabCount6win">0</span></button>
+                <button class="sub-tab" data-owner-tab="bigwin"><span data-ic="coins"></span>BigWin <span class="tab-count" id="ownerTabCountBigwin">0</span></button>
+                <button class="sub-tab" data-owner-tab="shwe"><span data-ic="gem"></span>Shwe <span class="tab-count" id="ownerTabCountShwe">0</span></button>
+            </div>
+            <div class="history-list" id="ownerList"></div>
+            <div class="empty-history" id="ownerEmpty">
+                <span class="icon"><span data-ic="inbox"></span></span>
+                <div data-t="empty_owner">No codes uploaded yet. The Owner has not shared any codes here.</div>
+            </div>
+        </div>
+
+        <div class="detail-view" id="ownerDetailView">
+            <div class="detail-header">
+                <button class="btn btn-secondary btn-sm" id="ownerBackBtn"><span data-ic="arrowLeft"></span><span data-t="back">Back</span></button>
+                <div class="info">
+                    <div class="platform-badge" id="ownerDetailPlatform">CK</div>
+                    <div class="name" id="ownerDetailName">—</div>
+                    <div class="code-badge" id="ownerDetailCode">—</div>
+                </div>
+                <div class="detail-actions">
+                    <button class="btn btn-secondary btn-sm" id="ownerCopyMsgBtn"><span data-ic="key"></span><span data-t="copy_msg">Copy Message</span></button>
+                    <button class="btn btn-secondary btn-sm" id="ownerCopyBtn"><span data-ic="copy"></span><span data-t="copy_code">Copy Code</span></button>
+                </div>
+            </div>
+            <div class="main-grid">
+                <div>
+                    <div class="card">
+                        <div class="card-title"><span data-ic="sliders"></span><span data-t="code_settings">Code Settings</span></div>
+                        <div id="ownerDetailSettings" class="preview-block"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
+                        <div class="preview-block" id="ownerDetailPreview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+    </div>
+</div>
+
+<!-- ═══════════ FIREBASE SDK (Compat) ═══════════ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   FIREBASE CONFIG — same project as the Owner generator
+   ═══════════════════════════════════════════════════════ */
+const firebaseConfig = {
+    apiKey: "AIzaSyBMRKbOavHAQTbufOjcAbnSxZH89-SeGek",
+    authDomain: "chackchack-d7445.firebaseapp.com",
+    databaseURL: "https://chackchack-d7445-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "chackchack-d7445",
+    storageBucket: "chackchack-d7445.firebasestorage.app",
+    messagingSenderId: "533782546151",
+    appId: "1:533782546151:web:13050e49252ca127388442",
+    measurementId: "G-5F8EC0C4YD"
+};
+
+const QUICK_SETUP_ROOT = 'quick_setup/codes';
+const SHWE_QUICK_SETUP_ROOT = 'shwe_quick_setup/codes';
+
+function getFirebaseRootForCode(codeId) {
+    if (String(codeId || '').toUpperCase().startsWith('SHWE-')) return SHWE_QUICK_SETUP_ROOT;
+    return QUICK_SETUP_ROOT;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LANGUAGE — EN / MM (synced with the app via app-sync)
+   Preview texts and bot messages stay in English, exactly
+   like the Owner generator (the bots show English text).
+   ═══════════════════════════════════════════════════════ */
+const T = {
+    en: {
+        brand: 'Member Quick Setup', tab_create: 'Create Code', tab_my: 'My Codes', tab_owner: 'Owner Codes',
+        auth_connecting: 'Connecting to Firebase...',
+        auth_ok: 'Connected to Firebase',
+        auth_error: 'Firebase error: ',
+        identity_member: 'Member ID',
+        identity_guest: 'Guest device — history is stored only on this device',
+        my_codes_title: 'My Code History', owner_codes_title: 'Owner Uploaded Codes',
+        search_ph: 'Search name or code',
+        step_platform: 'Platform', step_name: 'Name', step_game: 'Select Game', step_bet: 'Bet Amount',
+        step_sys: 'Betting System', step_ability: 'Ability Settings', step_code: 'Code Settings',
+        setup_name: 'Setup Name', name_err: 'Please enter a name (max 40 chars).',
+        amounts_lbl: 'Amounts (space-separated)', amounts_hint: 'Min 10, multiple of 10', amounts_err: 'Invalid. Min 10, multiple of 10.',
+        base_amount: 'Base Amount', percentage: 'Percentage (%)', multiplier: 'Multiplier (×)',
+        sys_type: 'System Type', select_ai: 'Select AI Pattern', select_follow: 'Select Follow Bet', select_pred: 'Select Prediction System',
+        no_pred_a: 'No prediction available for', no_pred_b: 'on',
+        expiry: 'Expiry', usage_limit: 'Usage Limit',
+        expiry24: '24 Hours', expiry7: '7 Days', expiry30: '30 Days', expiryNone: 'No Expiry',
+        use1: '1 time', use5: '5 times', use10: '10 times', use100: '100 times', useUnlimited: 'Unlimited',
+        generate: 'Generate Code', generating: 'Generating...', save_changes: 'Save Changes', saving: 'Saving...', cancel_edit: 'Cancel Edit',
+        copy: 'Copy', copied: ' Copied', new_btn: 'New', edit: 'Edit', delete: 'Delete', back: 'Back', refresh: 'Refresh',
+        copy_code: 'Copy Code', copy_msg: 'Copy Message',
+        gen_label: 'Generated Code', saved_note: 'Saved to My Codes — you can edit or delete it anytime.',
+        live_preview: 'Live Preview', code_settings: 'Code Settings',
+        preview_hint: 'This is what the bot will apply after entering the code.',
+        my_hint: 'Codes you create are saved to YOUR history only — other users cannot see them.',
+        owner_note: 'Owner Codes are uploaded and controlled by the Owner. You can view and copy only.',
+        empty_my: 'No codes yet. Create your first code!',
+        empty_owner: 'No codes uploaded yet. The Owner has not shared any codes here.',
+        confirm_delete: 'Delete this code?\n\nThis removes it from the system and the bot will reject it. Cannot be undone.',
+        deleted_note: 'The code has been removed. The bot will no longer accept it.',
+        loading: 'Loading...',
+        load_fail: 'Failed to load: ',
+        load_fail_hint: 'Check your internet connection and press Refresh.',
+        codes_one: 'code', codes_many: 'codes',
+        st_active: 'Active', st_expired: 'Expired', st_revoked: 'Revoked', st_deleted: 'Deleted',
+        st_limit: 'Limit',
+        fb_missing: 'Saved locally, but not found in the system anymore (deleted).',
+        confirm_title_ok: 'OK',
+        editing_hint: 'Editing existing code — press Save Changes to update it.'
+    },
+    mm: {
+        brand: 'Member Quick Setup', tab_create: 'Code အသစ်ထုတ်ရန်', tab_my: 'ကိုယ့် Code များ', tab_owner: 'Owner Code များ',
+        auth_connecting: 'Firebase ကို ချိတ်ဆက်နေသည်...',
+        auth_ok: 'Firebase ချိတ်ဆက်ပြီးပါပြီ',
+        auth_error: 'Firebase အမှား: ',
+        identity_member: 'အဖွဲ့ဝင် ID',
+        identity_guest: 'ဧည့်သည် စက် — မှတ်တမ်းကို ဒီစက်ထဲမှာသာ သိမ်းဆည်းထားပါမယ်',
+        my_codes_title: 'ကိုယ့် Code မှတ်တမ်း', owner_codes_title: 'Owner ထည့်ပေးထားသော Code များ',
+        search_ph: 'အမည် သို့မဟုတ် Code ဖြင့် ရှာပါ',
+        step_platform: 'ပလက်ဖောင်း', step_name: 'အမည်', step_game: 'ဂိမ်း ရွေးပါ', step_bet: 'လောင်းကြေး ပမာဏ',
+        step_sys: 'လောင်းကြေး စနစ်', step_ability: 'Ability ဆက်တင်များ', step_code: 'Code ဆက်တင်များ',
+        setup_name: 'Code အမည်', name_err: 'အမည် ထည့်ပါ (စာလုံး ၄၀ အတွင်း)။',
+        amounts_lbl: 'ပမာဏများ (ကွက်လပ်ဖြင့် ခြားပါ)', amounts_hint: 'အနည်းဆုံး ၁၀၊ ၁၀ ဖြင့် စားရလဒ် 〇။', amounts_err: 'မမှန်ပါ။ အနည်းဆုံး ၁၀၊ ၁၀ ဖြင့် စားရလဒ် 〇 ဖြစ်ရမည်။',
+        base_amount: 'အခြေခံ ပမာဏ', percentage: 'ရာခိုင်နှုန်း (%)', multiplier: 'မြှောက်လောင်း (×)',
+        sys_type: 'စနစ် အမျိုးအစား', select_ai: 'AI Pattern ရွေးပါ', select_follow: 'Follow Bet ရွေးပါ', select_pred: 'Prediction စနစ် ရွေးပါ',
+        no_pred_a: 'ရွေးချယ်လို့ မရပါ —', no_pred_b: 'အတွက် prediction မရှိပါ',
+        expiry: 'သက်တမ်းကုန်', usage_limit: 'အသုံးပြုနိုင်စွမ်း',
+        expiry24: '၂၄ နာရီ', expiry7: '၇ ရက်', expiry30: '၃၀ ရက်', expiryNone: 'သက်တမ်း မကုန်',
+        use1: '၁ ခါ', use5: '၅ ခါ', use10: '၁၀ ခါ', use100: '၁၀၀ ခါ', useUnlimited: 'အကန့်အသတ် မရှိ',
+        generate: 'Code ထုတ်မည်', generating: 'ထုတ်နေသည်...', save_changes: 'ပြင်ဆင်ချက် သိမ်းမည်', saving: 'သိမ်းနေသည်...', cancel_edit: 'ပြင်ဆင်မှု ဖျက်သိမ်း',
+        copy: 'ကူးယူ', copied: ' ကူးယူပြီး', new_btn: 'အသစ်', edit: 'ပြင်ဆင်', delete: 'ဖျက်မည်', back: 'နောက်သို့', refresh: 'ပြန်loadရန်',
+        copy_code: 'Code ကူးယူ', copy_msg: 'Message ကူးယူ',
+        gen_label: 'ထုတ်ပြီး Code', saved_note: 'ကိုယ့် Code များထဲ သိမ်းပြီးပါပြီ — အချိန်မရွေး ပြင်ဆင်/ဖျက်နိုင်ပါတယ်။',
+        live_preview: 'ခြုံငုံသုံးသပ်ချက်', code_settings: 'Code ဆက်တင်များ',
+        preview_hint: 'Code ထည့်ပြီးပါက Bot မှ လိုက်နာမည့် ဆက်တင်များ ဖြစ်ပါသည်။',
+        my_hint: 'သင်ထုတ်တဲ့ Code တွေဟာ သင့်မှတ်တမ်းထဲမှာသာ ပါဝင်ပါမယ် — တခြား User တွေမမြင်ရပါ။',
+        owner_note: 'Owner Code များကို Owner မှ ထည့်ပေးပြီး ထိန်းချုပ်ထားပါသည်။ ကြည့်ရှု/ကူးယူသာ လုပ်နိုင်ပါသည်။',
+        empty_my: 'Code မရှိသေးပါ။ ပထမဆုံး Code တစ်ခု ထုတ်လိုက်ပါ!',
+        empty_owner: 'Owner က Code မထည့်ပေးသေးပါ။',
+        confirm_delete: 'ဒီ Code ကို ဖျက်မှာလား?\n\nစနစ်ထဲမှ ပြန်ဖျက်မည်ဖြစ်ပြီး Bot က လက်ခံမည် မဟုတ်ပါ။ ပြန်ရနိုင်မည် မဟုတ်ပါ။',
+        deleted_note: 'Code ကို ဖျက်ပြီးပါပြီ။ Bot မှ နောက်ထပ် လက်ခံမည် မဟုတ်ပါ။',
+        loading: 'Loading...',
+        load_fail: 'Load မအောင်မြင်ပါ: ',
+        load_fail_hint: 'အင်တာနက် ချိတ်ဆက်မှု စစ်ပြီး Refresh နှိပ်ပါ။',
+        codes_one: 'code', codes_many: 'code',
+        st_active: 'Active', st_expired: 'Expired', st_revoked: 'Revoked', st_deleted: 'Deleted',
+        st_limit: 'Limit',
+        fb_missing: 'ဒီစက်ထဲ သိမ်းထားသော်လည်း စနစ်ထဲမှ ပျက်သွားပါပြီ (ဖျက်ထားသည်)။',
+        confirm_title_ok: 'OK',
+        editing_hint: 'ရှိပြီးသား Code ကို ပြင်ဆင်နေပါသည် — ပြင်ဆင်ချက် သိမ်းမည် နှိပ်ပါ။'
+    }
+};
+
+let lang = 'en';
+function tr(key) { return (T[lang] && T[lang][key]) || T.en[key] || key; }
+function setLang(l, save) {
+    lang = (l === 'mm') ? 'mm' : 'en';
+    if (save) { try { localStorage.setItem('memberQSLang', lang); } catch (e) {} }
+    applyLang();
+}
+function applyLang() {
+    document.body.classList.toggle('lang-mm', lang === 'mm');
+    document.querySelectorAll('[data-t]').forEach(el => {
+        const v = T[lang][el.getAttribute('data-t')];
+        if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-t-ph]').forEach(el => {
+        const v = T[lang][el.getAttribute('data-t-ph')];
+        if (v != null) el.placeholder = v;
+    });
+    ['expirySelect'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const cur = sel.value;
+        sel.options[0].textContent = tr('expiry24');
+        sel.options[1].textContent = tr('expiry7');
+        sel.options[2].textContent = tr('expiry30');
+        sel.options[3].textContent = tr('expiryNone');
+        sel.value = cur;
+    });
+    const usel = document.getElementById('usageSelect');
+    if (usel) {
+        const cur = usel.value;
+        usel.options[0].textContent = tr('use1');
+        usel.options[1].textContent = tr('use5');
+        usel.options[2].textContent = tr('use10');
+        usel.options[3].textContent = tr('use100');
+        usel.options[4].textContent = tr('useUnlimited');
+        usel.value = cur;
+    }
+    renderIdentityBar();
+    updatePreview();
+    if (currentTab === 'my') renderMyList();
+    if (currentTab === 'owner') renderOwnerList();
+    if (myDetailCodeId) showMyDetail(myDetailCodeId);
+    if (ownerDetailCodeId) showOwnerDetail(ownerDetailCodeId);
+}
+
+/* ═══════════════════════════════════════════════════════
+   THEME (app-sync) — light / dark
+   ═══════════════════════════════════════════════════════ */
+function setTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+}
+
+/* ═══════════════════════════════════════════════════════
+   USER IDENTITY — per-user history isolation
+   Inside the app iframe (same origin) we read the app's
+   webUserData (chatId). Standalone → webDeviceId (the app's
+   device id) or our own memberQSDeviceId.
+   ═══════════════════════════════════════════════════════ */
+let USER = { uid: 'dev_unknown', chatId: null, isMember: false, label: '' };
+function initUserIdentity() {
+    let chatId = null;
+    try {
+        const raw = localStorage.getItem('webUserData');
+        if (raw) {
+            const d = JSON.parse(raw);
+            if (d && d.chatId) chatId = String(d.chatId);
+        }
+    } catch (e) {}
+    if (chatId) {
+        USER = { uid: 'u_' + chatId, chatId: chatId, isMember: true, label: chatId };
+        return;
+    }
+    let dev = null;
+    try { dev = localStorage.getItem('webDeviceId'); } catch (e) {}
+    if (!dev) {
+        try {
+            dev = localStorage.getItem('memberQSDeviceId');
+            if (!dev) {
+                dev = 'mdev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem('memberQSDeviceId', dev);
+            }
+        } catch (e) { dev = 'mdev_unknown_' + Math.random().toString(36).slice(2, 8); }
+    }
+    USER = { uid: 'dev_' + dev, chatId: null, isMember: false, label: dev.slice(-6) };
+}
+function historyKey() { return 'memberQS_history_' + USER.uid; }
+
+/* ═══════════════════════════════════════════════════════
+   ICON SYSTEM (inline SVG — emoji-free)
+   ═══════════════════════════════════════════════════════ */
+const ICONS = {
+    bolt: '<path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2z"/>',
+    clover: '<circle cx="8.5" cy="8.5" r="3.5"/><circle cx="15.5" cy="8.5" r="3.5"/><circle cx="8.5" cy="15.5" r="3.5"/><circle cx="15.5" cy="15.5" r="3.5"/>',
+    dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.2" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.1" fill="currentColor" stroke="none"/>',
+    coins: '<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M12 8v8"/>',
+    gem: '<path d="M7 3h10l4 6-9 12L3 9l4-6z"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21z"/>',
+    game: '<rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r="0.9" fill="currentColor" stroke="none"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M9 8h6M12 8v8"/>',
+    banknote: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+    percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    layers: '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    repeat: '<path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    wifi: '<path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    shieldCheck: '<path d="M12 22s8-3.5 8-10V5.5L12 2 4 5.5V12c0 6.5 8 10 8 10z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/>',
+    trendUp: '<path d="M23 6 13.5 15.5l-5-5L1 18"/><path d="M17 6h6v6"/>',
+    trendDown: '<path d="M23 18 13.5 8.5l-5 5L1 6"/><path d="M17 18h6v-6"/>',
+    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
+    xCircle: '<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+    arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    barChart: '<path d="M12 20V10M18 20V4M6 20v-5"/>',
+    key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    refresh: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+    arrowLeft: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    chart: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+    sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="currentColor" stroke="none"/>',
+    hourglass: '<path d="M6 2h12M6 22h12"/><path d="M7 2v3a5 5 0 0 0 5 5 5 5 0 0 1 5 5v7"/><path d="M17 2v3a5 5 0 0 1-5 5 5 5 0 0 0-5 5v7"/>'
+};
+function ic(name) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; }
+function injectIcons(root) {
+    (root || document).querySelectorAll('[data-ic]').forEach(el => {
+        el.classList.add('ic-slot');
+        el.innerHTML = ic(el.dataset.ic);
+    });
+}
+
+/* ═══════════════════════════════════════════════════════
+   FIREBASE INIT (anonymous auth — same as Owner page)
+   ═══════════════════════════════════════════════════════ */
+let fbApp = null, fbDb = null, fbAuth = null, fbUid = null, fbReady = false;
+
+function setAuthStatus(type, html) {
+    const el = document.getElementById('authStatus');
+    if (!el) return;
+    el.className = 'notice ' + type;
+    el.innerHTML = html;
+}
+
+function updateGenerateBtn() {
+    const btn = document.getElementById('generateBtn');
+    if (btn) btn.disabled = !fbReady;
+}
+
+async function initFirebase() {
+    try {
+        setAuthStatus('info', '<span class="spinner"></span> ' + tr('auth_connecting'));
+        fbApp = firebase.initializeApp(firebaseConfig);
+        fbDb = firebase.database();
+        fbAuth = firebase.auth();
+        await fbAuth.signInAnonymously();
+        fbUid = fbAuth.currentUser.uid;
+        fbReady = true;
+        setAuthStatus('success', ic('checkCircle') + ' ' + tr('auth_ok'));
+        updateGenerateBtn();
+        subscribeLiveCodes();
+    } catch (e) {
+        console.error('[Firebase]', e);
+        fbReady = false;
+        setAuthStatus('error', ic('xCircle') + ' ' + tr('auth_error') + escapeHtml(e.message));
+        updateGenerateBtn();
+    }
+}
+
+/* Live subscription — when the Owner uploads / edits / removes
+   a code, every member page updates itself automatically. */
+let cachedCodes = {};
+let liveSubscribed = false;
+let ckShadow = {}, shweShadow = {};
+function subscribeLiveCodes() {
+    if (!fbDb || liveSubscribed) return;
+    liveSubscribed = true;
+    const handle = () => {
+        if (currentTab === 'my') renderMyList();
+        if (currentTab === 'owner') renderOwnerList();
+        if (myDetailCodeId) showMyDetail(myDetailCodeId);
+        if (ownerDetailCodeId) showOwnerDetail(ownerDetailCodeId);
+    };
+    const err = (e) => {
+        console.error('[Firebase live]', e);
+        setAuthStatus('warn', ic('alert') + ' ' + tr('load_fail') + escapeHtml(e.message) + '<br>' + tr('load_fail_hint'));
+    };
+    fbDb.ref(QUICK_SETUP_ROOT).on('value', snap => {
+        ckShadow = snap.val() || {};
+        cachedCodes = Object.assign({}, ckShadow, shweShadow);
+        handle();
+    }, err);
+    fbDb.ref(SHWE_QUICK_SETUP_ROOT).on('value', snap => {
+        shweShadow = snap.val() || {};
+        cachedCodes = Object.assign({}, ckShadow, shweShadow);
+        handle();
+    }, err);
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREDICTION OPTIONS / NAMES — identical to the Owner page
+   ═══════════════════════════════════════════════════════ */
+const PREDICTION_KEY_ALIASES = {
+    'ck_wingo30_s1': 'wingo30_s1', 'ck_wingo30_s2': 'wingo30_s2',
+    'ck_wingo30_mini_v11': 'wingo30_mini_v11', 'ck_wingo30_mini_v12': 'wingo30_mini_v12',
+    'ck_wingo30_mini_v13': 'wingo30_mini_v13',
+    'ck_wingo1_s1': 'wingo1_s1', 'ck_wingo1_s2': 'wingo1_s2',
+    'ck_wingo1_mini_v11': 'wingo1_mini_v11', 'ck_wingo1_mini_v12': 'wingo1_mini_v12',
+    'ck_wingo1_mini_v13': 'wingo1_mini_v13',
+    'ck_trx1_s1': 'trx1_s1', 'ck_trx1_s2': 'trx1_s2',
+    'ck_trx1_mini_v11': 'trx1_mini_v11', 'ck_trx1_mini_v12': 'trx1_mini_v12',
+    'ck_trx1_mini_v13': 'trx1_mini_v13',
+    'shwe_wingo30_mini_v13': 'wingo30_mini_v13', 'shwe_wingo1_mini_v13': 'wingo1_mini_v13', 'shwe_trx1_mini_v13': 'trx1_mini_v13',
+    'bigwin_wingo30_s1': 'wingo30_s1', 'bigwin_wingo30_s2': 'wingo30_s2',
+    'bigwin_wingo30_mini_v11': 'wingo30_mini_v11', 'bigwin_wingo30_mini_v12': 'wingo30_mini_v12', 'bigwin_wingo30_mini_v13': 'wingo30_mini_v13',
+    'bigwin_wingo1_s1': 'wingo1_s1', 'bigwin_wingo1_s2': 'wingo1_s2',
+    'bigwin_wingo1_mini_v11': 'wingo1_mini_v11', 'bigwin_wingo1_mini_v12': 'wingo1_mini_v12', 'bigwin_wingo1_mini_v13': 'wingo1_mini_v13',
+    'bigwin_trx1_s1': 'trx1_s1', 'bigwin_trx1_s2': 'trx1_s2',
+    'bigwin_trx1_mini_v11': 'trx1_mini_v11', 'bigwin_trx1_mini_v12': 'trx1_mini_v12', 'bigwin_trx1_mini_v13': 'trx1_mini_v13'
+};
+function normalizePredictionKey(key) { return PREDICTION_KEY_ALIASES[key] || key; }
+
+function predOpts() {
+    return [
+        { value: 'wingo30_s1', label: 'Wingo30 S-1', icon: 'wifi' },
+        { value: 'wingo30_s2', label: 'Wingo30 S-2', icon: 'wifi' },
+        { value: 'wingo30_mini_v11', label: 'Wingo30 Mini V1.1', icon: 'grid' },
+        { value: 'wingo30_mini_v12', label: 'Wingo30 Mini V1.2', icon: 'grid' },
+        { value: 'wingo30_mini_v13', label: 'Wingo30 Mini V1.3', icon: 'grid' },
+        { value: 'wingo30_code_pred', label: 'Betting System•Wingo30 Premium Code Prediction', icon: 'cpu' },
+        { value: 'wingo1_s1', label: 'Wingo1 S-1', icon: 'wifi' },
+        { value: 'wingo1_s2', label: 'Wingo1 S-2', icon: 'wifi' },
+        { value: 'wingo1_mini_v11', label: 'Wingo1 Mini V1.1', icon: 'grid' },
+        { value: 'wingo1_mini_v12', label: 'Wingo1 Mini V1.2', icon: 'grid' },
+        { value: 'wingo1_mini_v13', label: 'Wingo1 Mini V1.3', icon: 'grid' },
+        { value: 'wingo1_code_pred', label: 'Betting System•Wingo1 Premium Code Prediction', icon: 'cpu' },
+        { value: 'trx1_s1', label: 'TRX1 S-1', icon: 'wifi' },
+        { value: 'trx1_s2', label: 'TRX1 S-2', icon: 'wifi' },
+        { value: 'trx1_mini_v11', label: 'TRX1 Mini V1.1', icon: 'grid' },
+        { value: 'trx1_mini_v12', label: 'TRX1 Mini V1.2', icon: 'grid' },
+        { value: 'trx1_mini_v13', label: 'TRX1 Mini V1.3', icon: 'grid' },
+        { value: 'trx1_hash_pred', label: 'Betting System•Trx1 Hash Value Prediction', icon: 'cpu' }
+    ];
+}
+function getPredictionOptionsFor(platform, game) {
+    const all = predOpts();
+    if (game === 'WinGo 30Sec') return all.filter(o => o.value.startsWith('wingo30'));
+    if (game === 'WinGo 1Min') return all.filter(o => o.value.startsWith('wingo1'));
+    if (game === 'TRX 1Min') return all.filter(o => o.value.startsWith('trx1'));
+    return [];
+}
+
+const PATTERN_NAMES = { pattern1: 'AI Pattern 1', pattern2: 'AI Pattern 2', pattern3: 'AI Pattern 3', pattern4: 'AI Pattern 4', pattern5: 'AI Pattern 5' };
+const FOLLOW_NAMES = { bs: 'BS Follow Bet', bb: 'BB Follow Bet', bbs: 'BBS Follow Bet', bss: 'BSS Follow Bet', bbssbb: 'BBSSBB Follow Bet', bbsbbs: 'BBSBBS Follow Bet' };
+const ABILITY_ORDER = ['opposite', 'followOpposite', 'loseSys', 'winStop', 'loseStop', 'winStreak', 'loseStreak', 'winStreakSafe', 'loseStreakSafe', 'oppositeSafe', 'winProgression', 'safeMod', 'profitMod', 'loseSkipped'];
+const ABILITY_LABELS = {
+    opposite: 'Opposite Bet', followOpposite: 'Follow Opposite', loseSys: 'Lose Betting System',
+    winStop: 'Win Stop', loseStop: 'Lose Stop',
+    winStreak: 'Win Streak Follow', loseStreak: 'Lose Streak Follow',
+    winStreakSafe: 'Win Streak Safe', loseStreakSafe: 'Lose Streak Safe', oppositeSafe: 'Opposite Safe',
+    safeMod: 'Safe Mod', profitMod: 'Profit Mod', loseSkipped: 'Lose Skipped', winProgression: 'Win Progression'
+};
+
+const PAIR_CONFIG = {
+    loseSys:     { fields: ['L', 'C'], defaults: { L: 2, C: 1 },  maxes: { L: 20, C: 18 }, labels: { L: 'L', C: 'C' } },
+    loseSkipped: { fields: ['L', 'S'], defaults: { L: 2, S: 1 },  maxes: { L: 20, S: 20 }, labels: { L: 'L', S: 'S' } }
+};
+const MAX_PAIRS = 10;
+
+const LOSE_SYS_BASE_LABELS = [
+    'Ai Pattern 1', 'Ai Pattern 2', 'Ai Pattern 3', 'Ai Pattern 4', 'Ai Pattern 5',
+    'BS Follow Bet', 'BB Follow Bet', 'BBS Follow Bet', 'BSS Follow Bet', 'BBSSBB Follow Bet', 'BBSBBS Follow Bet'
+];
+function getLoseSysOptions() {
+    const platform = getSelectedRadio('platform') || 'Ck Lottery';
+    const game = getSelectedRadio('game');
+    const opts = LOSE_SYS_BASE_LABELS.map((lbl, i) => ({ idx: i + 1, label: (i + 1) + ' - ' + lbl }));
+    const preds = getPredictionOptionsFor(platform, game) || [];
+    preds.forEach(p => {
+        const lbl = p.label.indexOf('Betting System') === 0 ? p.label : 'Betting System•' + p.label;
+        opts.push({ idx: opts.length + 1, label: (opts.length + 1) + ' - ' + lbl });
+    });
+    opts.push({ idx: opts.length + 1, label: (opts.length + 1) + ' - Disabled', disabled: true });
+    return opts;
+}
+function getLoseSysDisabledIdx() {
+    const opts = getLoseSysOptions();
+    return opts.length ? opts[opts.length - 1].idx : 12;
+}
+function refreshLoseSysSelects() {
+    const container = document.querySelector('[data-pair-list="loseSys"]');
+    if (!container) return;
+    const opts = getLoseSysOptions();
+    container.querySelectorAll('select[data-pair-field="C"]').forEach(sel => {
+        const cur = parseInt(sel.value, 10) || 1;
+        sel.innerHTML = opts.map(o => '<option value="' + o.idx + '"' + (o.disabled ? ' class="opt-disabled"' : '') + '>' + escapeHtml(o.label) + '</option>').join('');
+        sel.value = String(opts.some(o => o.idx === cur) ? cur : 1);
+    });
+}
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+let currentTab = 'create';
+let myPlatformFilter = 'all';
+let ownerPlatformFilter = 'all';
+let mySearchQuery = '';
+let ownerSearchQuery = '';
+let editingCodeId = null;
+let myDetailCodeId = null;
+let ownerDetailCodeId = null;
+let myHistory = {};   // per-user memory: { codeId: entrySnapshot }
+
+/* ═══════════════════════════════════════════════════════
+   HELPERS
+   ═══════════════════════════════════════════════════════ */
+function getSelectedRadio(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+}
+function setSelectedRadio(name, value) {
+    const el = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (el) el.checked = true;
+}
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+function generateCodeId(platform) {
+    const bytes = new Uint8Array(8);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    let hex = '';
+    for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, '0');
+    hex = hex.toUpperCase();
+    let prefix = 'CK';
+    if (platform === '6Win') prefix = '6WIN';
+    else if (platform === 'BigWin') prefix = 'BW';
+    else if (platform === 'Shwe Lottery') prefix = 'SHWE';
+    return prefix + '-' + hex.slice(0,4) + '-' + hex.slice(4,8) + '-' + hex.slice(8,12) + '-' + hex.slice(12,16);
+}
+function getPlatformDisplay(entry) {
+    if (!entry) return 'Ck Lottery';
+    if (entry.platformDisplay) return entry.platformDisplay;
+    if (entry.platform === 'ck') return 'Ck Lottery';
+    if (entry.platform === 'bigwin') return 'BigWin';
+    if (entry.platform === '6win') return '6Win';
+    if (entry.platform === 'shwe') return 'Shwe Lottery';
+    return 'Ck Lottery';
+}
+function getPlatformTag(platformDisplay) {
+    if (platformDisplay === 'BigWin') return 'bigwin';
+    if (platformDisplay === '6Win') return '6win';
+    if (platformDisplay === 'Shwe Lottery') return 'shwe';
+    return 'ck';
+}
+function fmtDate(ts) {
+    const d = new Date(ts || Date.now());
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+/* ═══════════════════════════════════════════════════════
+   PAIR HELPERS
+   ═══════════════════════════════════════════════════════ */
+function createPairRowEl(key, data) {
+    const cfg = PAIR_CONFIG[key];
+    const row = document.createElement('div');
+    row.className = 'pair-row';
+    let html = '<span class="pair-idx"></span>';
+    for (const f of cfg.fields) {
+        const v = (data && data[f] != null) ? data[f] : cfg.defaults[f];
+        if (key === 'loseSys' && f === 'C') {
+            const opts = getLoseSysOptions();
+            html += '<span class="pair-lbl">' + cfg.labels[f] + '</span><select data-pair-field="' + f + '">' +
+                opts.map(o => '<option value="' + o.idx + '"' + (o.disabled ? ' class="opt-disabled"' : '') + '>' + escapeHtml(o.label) + '</option>').join('') +
+                '</select>';
+        } else {
+            const mx = cfg.maxes[f];
+            html += '<span class="pair-lbl">' + cfg.labels[f] + '</span>' +
+                    '<input type="number" data-pair-field="' + f + '" value="' + v + '" min="1" max="' + mx + '">';
+        }
+    }
+    html += '<button type="button" class="pair-remove" title="Remove pair">×</button>';
+    row.innerHTML = html;
+    if (key === 'loseSys') {
+        const cVal = (data && data.C != null) ? data.C : cfg.defaults.C;
+        const sel = row.querySelector('select[data-pair-field="C"]');
+        if (sel) sel.value = String(cVal);
+    }
+    return row;
+}
+function updatePairRowIndexes(key) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return;
+    const rows = container.querySelectorAll('.pair-row');
+    rows.forEach((r, i) => {
+        const idxEl = r.querySelector('.pair-idx');
+        if (idxEl) idxEl.textContent = '#' + (i + 1);
+        const rmBtn = r.querySelector('.pair-remove');
+        if (rmBtn) rmBtn.disabled = (rows.length <= 1);
+    });
+    const addBtn = document.querySelector('[data-pair-add="' + key + '"]');
+    if (addBtn) addBtn.disabled = (rows.length >= MAX_PAIRS);
+}
+function addPairRow(key, data) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return;
+    if (container.querySelectorAll('.pair-row').length >= MAX_PAIRS) return;
+    container.appendChild(createPairRowEl(key, data));
+    updatePairRowIndexes(key);
+    updatePreview();
+}
+function removePairRow(key, rowEl) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return;
+    if (container.querySelectorAll('.pair-row').length <= 1) return;
+    rowEl.remove();
+    updatePairRowIndexes(key);
+    updatePreview();
+}
+function readPairsFromDOM(key) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return [];
+    const cfg = PAIR_CONFIG[key];
+    const out = [];
+    container.querySelectorAll('.pair-row').forEach(row => {
+        const obj = {};
+        for (const f of cfg.fields) {
+            const inp = row.querySelector('[data-pair-field="' + f + '"]');
+            obj[f] = parseInt(inp.value, 10) || cfg.defaults[f];
+        }
+        out.push(obj);
+    });
+    return out;
+}
+function writePairsToDOM(key, pairs) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return;
+    container.innerHTML = '';
+    const list = (Array.isArray(pairs) && pairs.length > 0) ? pairs : [ PAIR_CONFIG[key].defaults ];
+    list.slice(0, MAX_PAIRS).forEach(p => container.appendChild(createPairRowEl(key, p)));
+    updatePairRowIndexes(key);
+}
+function ensurePairsInitialized(key) {
+    const container = document.querySelector('[data-pair-list="' + key + '"]');
+    if (!container) return;
+    if (container.querySelectorAll('.pair-row').length === 0) {
+        container.appendChild(createPairRowEl(key, PAIR_CONFIG[key].defaults));
+        updatePairRowIndexes(key);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   ABILITY DATA
+   ═══════════════════════════════════════════════════════ */
+function getAbilityData(key) {
+    const row = document.querySelector('[data-ability-row="' + key + '"]');
+    if (!row) return { enabled: false };
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (!cb || !cb.checked) return { enabled: false };
+
+    if (key === 'loseSys' || key === 'loseSkipped') {
+        ensurePairsInitialized(key);
+        const pairs = readPairsFromDOM(key);
+        return { enabled: true, pairs };
+    }
+
+    const data = { enabled: true };
+    if (key === 'followOpposite') {
+        data.threshold = parseInt(row.querySelector('[data-field="followOpposite_th"]').value, 10) || 3;
+    } else if (key === 'winStreak' || key === 'loseStreak') {
+        data.threshold = parseInt(row.querySelector('[data-field="' + key + '_th"]').value, 10) || 3;
+    } else if (key === 'winStop' || key === 'loseStop') {
+        data.amount = parseInt(row.querySelector('[data-field="' + key + '_amt"]').value, 10) || 0;
+    }
+    return data;
+}
+function setAbilityData(key, data) {
+    const row = document.querySelector('[data-ability-row="' + key + '"]');
+    if (!row) return;
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+
+    if (key === 'loseSys' || key === 'loseSkipped') {
+        if (!data || !data.enabled) {
+            cb.checked = false; row.classList.remove('checked');
+            writePairsToDOM(key, []);
+            return;
+        }
+        cb.checked = true; row.classList.add('checked');
+        const pairs = Array.isArray(data.pairs) && data.pairs.length > 0 ? data.pairs : null;
+        writePairsToDOM(key, pairs);
+        return;
+    }
+
+    if (!data || !data.enabled) { cb.checked = false; row.classList.remove('checked'); return; }
+    cb.checked = true; row.classList.add('checked');
+    if (key === 'followOpposite') {
+        row.querySelector('[data-field="followOpposite_th"]').value = data.threshold || 3;
+    } else if (key === 'winStreak' || key === 'loseStreak') {
+        row.querySelector('[data-field="' + key + '_th"]').value = data.threshold || 3;
+    } else if (key === 'winStop' || key === 'loseStop') {
+        row.querySelector('[data-field="' + key + '_amt"]').value = data.amount || 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   BET AMOUNT
+   ═══════════════════════════════════════════════════════ */
+function getBetAmountData() {
+    const type = getSelectedRadio('betType');
+    if (type === 'customize') {
+        const parts = document.getElementById('betCustomizeInput').value.trim().split(/\s+/).filter(p => p);
+        return { type: 'customize', amounts: parts.map(p => parseInt(p, 10)).filter(n => !isNaN(n)) };
+    } else if (type === 'riskMgmt') {
+        return { type: 'riskMgmt', baseAmount: parseInt(document.getElementById('riskBaseInput').value, 10) || 100000, percentage: parseInt(document.getElementById('riskPctInput').value, 10) || 5 };
+    } else if (type === 'multiple') {
+        return { type: 'multiple', baseAmount: parseInt(document.getElementById('multBaseInput').value, 10) || 10, multiplier: parseInt(document.getElementById('multValInput').value, 10) || 2 };
+    }
+    return { type: 'customize', amounts: [10] };
+}
+function setBetAmountData(data) {
+    if (!data) return;
+    setSelectedRadio('betType', data.type);
+    if (data.type === 'customize') document.getElementById('betCustomizeInput').value = (data.amounts || []).join(' ');
+    else if (data.type === 'riskMgmt') {
+        document.getElementById('riskBaseInput').value = data.baseAmount || 100000;
+        document.getElementById('riskPctInput').value = data.percentage || 5;
+    } else if (data.type === 'multiple') {
+        document.getElementById('multBaseInput').value = data.baseAmount || 10;
+        document.getElementById('multValInput').value = data.multiplier || 2;
+    }
+    updateBetConditional();
+}
+function formatBetAmountDisplay(data) {
+    if (!data) return 'N/A';
+    if (data.type === 'customize') return (data.amounts || []).join(' ') || 'N/A';
+    if (data.type === 'riskMgmt') return 'Risk Management - (' + data.baseAmount + '/' + data.percentage + '%)';
+    if (data.type === 'multiple') return 'Multiple - (' + data.baseAmount + '/' + data.multiplier + '×)';
+    return 'N/A';
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREDICTION OPTIONS + CONDITIONAL SECTIONS
+   ═══════════════════════════════════════════════════════ */
+function updatePredictionOptions() {
+    const platform = getSelectedRadio('platform') || 'Ck Lottery';
+    const game = getSelectedRadio('game');
+    const container = document.getElementById('predictionOptions');
+    const opts = getPredictionOptionsFor(platform, game) || [];
+    container.innerHTML = '';
+    if (opts.length === 0) {
+        container.innerHTML = '<div style="font-size:12px;color:#8b949e;padding:8px;">' + tr('no_pred_a') + ' <b>' + escapeHtml(game) + '</b> ' + tr('no_pred_b') + ' <b>' + escapeHtml(platform) + '</b></div>';
+    } else {
+        opts.forEach((o, i) => {
+            const label = document.createElement('label');
+            label.className = 'option-item';
+            label.innerHTML = '<input type="radio" name="prediction" value="' + o.value + '"' + (i === 0 ? ' checked' : '') + '><span class="option-label">' + (o.icon ? ic(o.icon) : '') + escapeHtml(o.label) + '</span>';
+            container.appendChild(label);
+        });
+    }
+    attachOptionListeners();
+    refreshVisualState();
+    refreshLoseSysSelects();
+}
+function updateSysConditional() {
+    const t = getSelectedRadio('sysType');
+    document.getElementById('secAi').classList.toggle('active', t === 'ai');
+    document.getElementById('secFollow').classList.toggle('active', t === 'follow');
+    document.getElementById('secPrediction').classList.toggle('active', t === 'prediction');
+}
+function updateBetConditional() {
+    const t = getSelectedRadio('betType');
+    document.getElementById('secBetCustomize').classList.toggle('active', t === 'customize');
+    document.getElementById('secBetRisk').classList.toggle('active', t === 'riskMgmt');
+    document.getElementById('secBetMultiple').classList.toggle('active', t === 'multiple');
+}
+function refreshVisualState() {
+    document.querySelectorAll('.option-item').forEach(el => {
+        const inp = el.querySelector('input');
+        if (inp) el.classList.toggle('checked', inp.checked);
+    });
+    document.querySelectorAll('.ability-row').forEach(el => {
+        const inp = el.querySelector('input[type="checkbox"]');
+        if (inp) el.classList.toggle('checked', inp.checked);
+    });
+    syncSafeDimming();
+}
+function syncSafeDimming() {
+    const isOn = k => {
+        const r = document.querySelector('[data-ability-row="' + k + '"]');
+        const cb = r ? r.querySelector('input[type="checkbox"]') : null;
+        return !!(cb && cb.checked);
+    };
+    [['winStreakSafe', 'winStreak'], ['loseStreakSafe', 'loseStreak'], ['oppositeSafe', 'followOpposite']].forEach(([safe, parent]) => {
+        const r = document.querySelector('[data-ability-row="' + safe + '"]');
+        if (r) r.classList.toggle('dimmed', !isOn(parent));
+    });
+    const mrow = document.querySelector('[data-ability-row="streakSafe"]');
+    if (mrow) mrow.classList.toggle('dimmed', !(isOn('winStreak') || isOn('loseStreak') || isOn('followOpposite')));
+}
+function syncStreakSafeMaster() {
+    const isOn = k => {
+        const r = document.querySelector('[data-ability-row="' + k + '"]');
+        const cb2 = r ? r.querySelector('input[type="checkbox"]') : null;
+        return !!(cb2 && cb2.checked);
+    };
+    const on = isOn('winStreakSafe') && isOn('loseStreakSafe') && isOn('oppositeSafe');
+    const mrow = document.querySelector('[data-ability-row="streakSafe"]');
+    const mcb = mrow ? mrow.querySelector('input[type="checkbox"]') : null;
+    if (mcb) { mcb.checked = on; if (mrow) mrow.classList.toggle('checked', on); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREVIEW
+   ═══════════════════════════════════════════════════════ */
+function buildAbilityPreviewFromData(abilitiesData) {
+    let text = '';
+    for (const key of ABILITY_ORDER) {
+        const data = abilitiesData ? (abilitiesData[key] || { enabled: false }) : getAbilityData(key);
+        const label = ABILITY_LABELS[key];
+        const padded = (label + ' -').padEnd(30, ' ');
+        let valueStr = 'Disabled';
+        if (data.enabled) {
+            if (key === 'loseSys') {
+                valueStr = (data.pairs || []).map(p => 'L' + p.L + ' C' + p.C).join(' ') || 'Disabled';
+            } else if (key === 'loseSkipped') {
+                valueStr = (data.pairs || []).map(p => 'L' + p.L + ' S' + p.S).join(' ') || 'Disabled';
+            }
+            else if (key === 'followOpposite') valueStr = 'Enable - ' + data.threshold;
+            else if (key === 'winStreak' || key === 'loseStreak') valueStr = String(data.threshold);
+            else if (key === 'winStop' || key === 'loseStop') valueStr = 'K' + data.amount;
+            else valueStr = 'Enable';
+        }
+        const cls = data.enabled ? 'enabled-line' : 'disabled-line';
+        text += '<span class="' + cls + '">' + escapeHtml(padded) + escapeHtml(valueStr) + '</span>\n';
+    }
+    return text.trimEnd();
+}
+function getSystemDisplayFromData(platform, game, sysData) {
+    if (!sysData) return 'N/A';
+    if (sysData.type === 'ai') return PATTERN_NAMES[sysData.patternKey] || 'N/A';
+    if (sysData.type === 'follow') return FOLLOW_NAMES[sysData.followKey] || 'N/A';
+    if (sysData.type === 'prediction') {
+        const opts = getPredictionOptionsFor(platform, game) || [];
+        const key = normalizePredictionKey(sysData.predictionKey);
+        const found = opts.find(o => o.value === key);
+        return found ? found.label.trim() : (sysData.predictionKey || 'N/A');
+    }
+    return 'N/A';
+}
+function buildPreviewFromData(platform, game, sysData, betData, abilitiesData) {
+    return '<span class="code-highlight">System Info</span>\n\n' +
+        'Platform       - ' + escapeHtml(platform) + '\n' +
+        'Game           - ' + escapeHtml(game) + '\n' +
+        'Betting System - ' + escapeHtml(getSystemDisplayFromData(platform, game, sysData)) + '\n' +
+        'Customize      - ' + escapeHtml(formatBetAmountDisplay(betData)) + '\n\n' +
+        '<span class="code-highlight">Ability Setting</span>\n\n' + buildAbilityPreviewFromData(abilitiesData);
+}
+function getSystemFromForm() {
+    const t = getSelectedRadio('sysType');
+    const out = { type: t };
+    if (t === 'ai') out.patternKey = getSelectedRadio('aiPattern');
+    else if (t === 'follow') out.followKey = getSelectedRadio('followBet');
+    else if (t === 'prediction') out.predictionKey = getSelectedRadio('prediction');
+    return out;
+}
+function updatePreview() {
+    if (editingCodeId && !document.getElementById('previewBlock')) return;
+    const platform = getSelectedRadio('platform') || 'Ck Lottery';
+    const game = getSelectedRadio('game') || 'N/A';
+    const sysData = getSystemFromForm();
+    const betData = getBetAmountData();
+    const abilitiesData = {};
+    for (const k of ABILITY_ORDER) abilitiesData[k] = getAbilityData(k);
+    const block = document.getElementById('previewBlock');
+    if (block) block.innerHTML = buildPreviewFromData(platform, game, sysData, betData, abilitiesData);
+}
+
+/* ═══════════════════════════════════════════════════════
+   LISTENERS
+   ═══════════════════════════════════════════════════════ */
+function attachOptionListeners() {
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(inp => {
+        inp.removeEventListener('change', onInputChange);
+        inp.addEventListener('change', onInputChange);
+    });
+}
+function onInputChange(e) {
+    if (e && e.target && e.target.type === 'checkbox' && e.target.dataset.ability) {
+        const row = e.target.closest('.ability-row');
+        if (row) row.classList.toggle('checked', e.target.checked);
+        const abilityKey = e.target.dataset.ability;
+        if (abilityKey === 'loseSys' || abilityKey === 'loseSkipped') {
+            ensurePairsInitialized(abilityKey);
+        }
+        if (abilityKey === 'streakSafe') {
+            ['winStreakSafe', 'loseStreakSafe', 'oppositeSafe'].forEach(k => {
+                const r = document.querySelector('[data-ability-row="' + k + '"]');
+                const cb2 = r ? r.querySelector('input[type="checkbox"]') : null;
+                if (cb2) { cb2.checked = e.target.checked; if (r) r.classList.toggle('checked', cb2.checked); }
+            });
+        } else if (abilityKey === 'winStreakSafe' || abilityKey === 'loseStreakSafe' || abilityKey === 'oppositeSafe') {
+            syncStreakSafeMaster();
+        }
+    }
+    if (e && e.target && e.target.type === 'radio') {
+        const n = e.target.name;
+        if (n === 'game' || n === 'platform') { updatePredictionOptions(); refreshLoseSysSelects(); }
+        if (n === 'sysType') updateSysConditional();
+        if (n === 'betType') updateBetConditional();
+    }
+    refreshVisualState();
+    updatePreview();
+}
+function attachFieldListeners() {
+    document.querySelectorAll('.ability-customize input, .form-input, .form-select').forEach(el => {
+        el.removeEventListener('input', updatePreview);
+        el.addEventListener('input', updatePreview);
+        el.removeEventListener('change', updatePreview);
+        el.addEventListener('change', updatePreview);
+    });
+}
+
+/* ═══════════════════════════════════════════════════════
+   VALIDATION
+   ═══════════════════════════════════════════════════════ */
+function validateForm() {
+    let ok = true;
+    const name = document.getElementById('nameInput').value.trim();
+    const nameErr = document.getElementById('nameError');
+    if (!name || name.length > 40) { nameErr.classList.add('active'); document.getElementById('nameInput').classList.add('error'); ok = false; }
+    else { nameErr.classList.remove('active'); document.getElementById('nameInput').classList.remove('error'); }
+    const betType = getSelectedRadio('betType');
+    if (betType === 'customize') {
+        const parts = document.getElementById('betCustomizeInput').value.trim().split(/\s+/).filter(p => p);
+        const errEl = document.getElementById('betCustomizeError');
+        let betOk = parts.length > 0;
+        for (const p of parts) { const n = parseInt(p, 10); if (isNaN(n) || n < 10 || n % 10 !== 0) { betOk = false; break; } }
+        if (!betOk) { errEl.classList.add('active'); document.getElementById('betCustomizeInput').classList.add('error'); ok = false; }
+        else { errEl.classList.remove('active'); document.getElementById('betCustomizeInput').classList.remove('error'); }
+    }
+    return ok;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BUILD FIREBASE PAYLOAD — same shape as the Owner page
+   (the bots read this, the field names must not change)
+   ═══════════════════════════════════════════════════════ */
+function buildFirebasePayload() {
+    const platform = getSelectedRadio('platform');
+    const platformTag = getPlatformTag(platform);
+    const game = getSelectedRadio('game');
+    const betData = getBetAmountData();
+    const sysData = getSystemFromForm();
+
+    let betPayload;
+    if (betData.type === 'customize') betPayload = { t: 'customize', v: betData.amounts || [10] };
+    else if (betData.type === 'riskMgmt') betPayload = { t: 'riskMgmt', base: betData.baseAmount, pct: betData.percentage };
+    else betPayload = { t: 'multiple', base: betData.baseAmount, mult: betData.multiplier };
+
+    let sysPayload;
+    if (sysData.type === 'ai') sysPayload = { t: 'ai', k: sysData.patternKey };
+    else if (sysData.type === 'follow') sysPayload = { t: 'follow', k: sysData.followKey };
+    else sysPayload = { t: 'prediction', k: sysData.predictionKey };
+
+    const ab = {};
+    const a = (k) => getAbilityData(k);
+    ab.op = a('opposite').enabled ? 1 : 0;
+    ab.lfo = a('followOpposite').enabled ? a('followOpposite').threshold : 0;
+
+    const loseSysData = a('loseSys');
+    if (loseSysData.enabled && Array.isArray(loseSysData.pairs) && loseSysData.pairs.length > 0) {
+        const disabledIdx = getLoseSysDisabledIdx();
+        const validPairs = loseSysData.pairs.filter(p => p.C !== disabledIdx);
+        ab.lsys = validPairs.length > 0 ? validPairs.map(p => ({ L: p.L, C: p.C })) : 0;
+    } else {
+        ab.lsys = 0;
+    }
+
+    ab.ws = a('winStreak').enabled ? 1 : 0;
+    ab.wsTh = a('winStreak').enabled ? a('winStreak').threshold : 3;
+    ab.ls = a('loseStreak').enabled ? 1 : 0;
+    ab.lsTh = a('loseStreak').enabled ? a('loseStreak').threshold : 3;
+    ab.wss = a('winStreakSafe').enabled ? 1 : 0;
+    ab.lss = a('loseStreakSafe').enabled ? 1 : 0;
+    ab.ops = a('oppositeSafe').enabled ? 1 : 0;
+    ab.wStop = a('winStop').enabled ? a('winStop').amount : 0;
+    ab.lStop = a('loseStop').enabled ? a('loseStop').amount : 0;
+    ab.sm = a('safeMod').enabled ? 1 : 0;
+    ab.pm = a('profitMod').enabled ? 1 : 0;
+
+    const loseSkippedData = a('loseSkipped');
+    if (loseSkippedData.enabled && Array.isArray(loseSkippedData.pairs) && loseSkippedData.pairs.length > 0) {
+        ab.lsk = 1;
+        ab.lskPairs = loseSkippedData.pairs.map(p => ({ L: p.L, S: p.S }));
+    } else {
+        ab.lsk = 0;
+    }
+
+    ab.wp = a('winProgression').enabled ? 1 : 0;
+
+    return {
+        name: document.getElementById('nameInput').value.trim(),
+        platform: platformTag,
+        platformDisplay: platform,
+        game: game,
+        betAmount: betPayload,
+        bettingSystem: sysPayload,
+        abilities: ab,
+        expiry: document.getElementById('expirySelect').value,
+        usage: document.getElementById('usageSelect').value,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        active: true,
+        usageCount: 0,
+        memberCreated: true,
+        memberUploaded: false,
+        createdBy: 'member:' + USER.uid
+    };
+}
+
+/* ═══════════════════════════════════════════════════════
+   ENTRY STATUS (Active / Expired / Revoked / Limit)
+   Same rule as the bots' normalizeExpiry() — expiry is
+   relative to createdAt.
+   ═══════════════════════════════════════════════════════ */
+function computeEntryStatus(entry) {
+    if (!entry) return { key: 'deleted', label: tr('st_deleted') };
+    if (entry.active === false) return { key: 'revoked', label: tr('st_revoked') };
+    const expStr = String(entry.expiry || '').toLowerCase().trim();
+    const m = expStr.match(/^(\d+)([hdm])$/);
+    if (m) {
+        const val = parseInt(m[1], 10);
+        const ms = m[2] === 'h' ? val * 3600000 : m[2] === 'd' ? val * 86400000 : val * 60000;
+        if (Date.now() > (entry.createdAt || Date.now()) + ms) return { key: 'expired', label: tr('st_expired') };
+    }
+    const u = String(entry.usage || '').toLowerCase().trim();
+    const limit = (u && u !== 'none' && u !== '0') ? parseInt(u, 10) : 0;
+    const count = Number(entry.usageCount || 0);
+    if (limit > 0 && count >= limit) return { key: 'limit', label: tr('st_limit') + ' ' + count + '/' + limit };
+    return { key: 'active', label: tr('st_active') };
+}
+function formatEntryExpiry(entry) {
+    if (!entry) return '—';
+    const m = String(entry.expiry || '').toLowerCase().trim().match(/^(\d+)([hdm])$/);
+    if (!m) return entry.expiry || '—';
+    const val = parseInt(m[1], 10);
+    const ms = m[2] === 'h' ? val * 3600000 : m[2] === 'd' ? val * 86400000 : val * 60000;
+    const d = new Date((entry.createdAt || Date.now()) + ms);
+    return 'till ' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+/* ═══════════════════════════════════════════════════════
+   PER-USER MEMORY (localStorage, isolated by user/device)
+   ═══════════════════════════════════════════════════════ */
+function loadMyHistory() {
+    try { myHistory = JSON.parse(localStorage.getItem(historyKey()) || '{}') || {}; }
+    catch (e) { myHistory = {}; }
+}
+function saveMyHistory() {
+    try { localStorage.setItem(historyKey(), JSON.stringify(myHistory)); } catch (e) {}
+}
+function saveToMyHistory(codeId, entry) {
+    myHistory[codeId] = Object.assign({}, entry, { _savedAt: Date.now() });
+    saveMyHistory();
+}
+function removeFromMyHistory(codeId) {
+    delete myHistory[codeId];
+    saveMyHistory();
+}
+function refreshMySnapshot(codeId) {
+    if (myHistory[codeId] && cachedCodes[codeId]) {
+        myHistory[codeId] = Object.assign({}, cachedCodes[codeId], { _savedAt: myHistory[codeId]._savedAt });
+        saveMyHistory();
+    }
+}
+function renderIdentityBar() {
+    const el = document.getElementById('identityBar');
+    if (!el) return;
+    if (USER.isMember) {
+        el.innerHTML = ic('user') + ' <span>' + tr('identity_member') + ': <b>' + escapeHtml(USER.label) + '</b></span>';
+    } else {
+        el.innerHTML = ic('user') + ' <span>' + tr('identity_guest') + '</span>';
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   GENERATE / SAVE EDIT / DELETE
+   ═══════════════════════════════════════════════════════ */
+async function writeCodeToFirebase(codeId, payload) {
+    if (!fbDb) throw new Error('Firebase not ready');
+    await fbDb.ref(getFirebaseRootForCode(codeId) + '/' + codeId).set(payload);
+}
+async function updateCodeInFirebase(codeId, payload) {
+    if (!fbDb) throw new Error('Firebase not ready');
+    await fbDb.ref(getFirebaseRootForCode(codeId) + '/' + codeId).update(payload);
+}
+async function deleteCodeFromFirebase(codeId) {
+    if (!fbDb) throw new Error('Firebase not ready');
+    await fbDb.ref(getFirebaseRootForCode(codeId) + '/' + codeId).remove();
+}
+
+async function handleGenerate() {
+    if (!fbReady) { alert('Firebase not ready.'); return; }
+    if (!validateForm()) return;
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> ' + tr('generating');
+
+    try {
+        const platform = getSelectedRadio('platform');
+        const codeId = generateCodeId(platform);
+        const payload = buildFirebasePayload();
+        await writeCodeToFirebase(codeId, payload);
+        saveToMyHistory(codeId, payload);
+
+        document.getElementById('generatedCode').textContent = codeId;
+        document.getElementById('codeResultNote').textContent = tr('saved_note');
+        document.getElementById('codeResult').classList.add('active');
+    } catch (e) {
+        alert('Error: ' + e.message);
+        console.error(e);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = ic('key') + '<span data-t="generate">' + tr('generate') + '</span>';
+    }
+}
+
+async function handleSaveEdit() {
+    if (!editingCodeId) return;
+    if (!validateForm()) return;
+
+    const btn = document.getElementById('saveEditBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> ' + tr('saving');
+
+    try {
+        const payload = buildFirebasePayload();
+        delete payload.createdAt;
+        await updateCodeInFirebase(editingCodeId, payload);
+        const saved = editingCodeId;
+        // refresh the local snapshot so the history shows the new settings
+        const base = myHistory[saved] || {};
+        myHistory[saved] = Object.assign({}, base, payload, { updatedAt: payload.updatedAt });
+        saveMyHistory();
+        exitEditMode();
+        switchTab('my');
+        showMyDetail(saved);
+    } catch (e) {
+        alert('Error: ' + e.message);
+        console.error(e);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = ic('save') + '<span data-t="save_changes">' + tr('save_changes') + '</span>';
+    }
+}
+
+async function handleMyDelete() {
+    if (!myDetailCodeId) return;
+    const codeId = myDetailCodeId;
+    const entry = cachedCodes[codeId] || myHistory[codeId];
+    if (!entry) return;
+    if (!confirm(tr('confirm_delete'))) return;
+    const btn = document.getElementById('myDeleteBtn');
+    btn.disabled = true;
+    try {
+        if (cachedCodes[codeId] && fbReady) {
+            try { await deleteCodeFromFirebase(codeId); } catch (e) { console.warn('[delete fb]', e); }
+        }
+        removeFromMyHistory(codeId);
+        delete cachedCodes[codeId];
+        myDetailCodeId = null;
+        showMyList();
+        renderMyList();
+        alert(tr('deleted_note'));
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   EDIT MODE
+   ═══════════════════════════════════════════════════════ */
+function fillFormFromEntry(entry) {
+    const pd = getPlatformDisplay(entry);
+    setSelectedRadio('platform', pd);
+    document.getElementById('nameInput').value = entry.name || '';
+    setSelectedRadio('game', entry.game);
+    updatePredictionOptions();
+
+    const ba = entry.betAmount || {};
+    if (ba.t === 'customize') setBetAmountData({ type: 'customize', amounts: ba.v || [10] });
+    else if (ba.t === 'riskMgmt') setBetAmountData({ type: 'riskMgmt', baseAmount: ba.base, percentage: ba.pct });
+    else if (ba.t === 'multiple') setBetAmountData({ type: 'multiple', baseAmount: ba.base, multiplier: ba.mult });
+    else setBetAmountData({ type: 'customize', amounts: [10] });
+
+    const bs = entry.bettingSystem || {};
+    if (bs.t === 'ai') { setSelectedRadio('sysType', 'ai'); setSelectedRadio('aiPattern', bs.k); }
+    else if (bs.t === 'follow') { setSelectedRadio('sysType', 'follow'); setSelectedRadio('followBet', bs.k); }
+    else if (bs.t === 'prediction') {
+        setSelectedRadio('sysType', 'prediction');
+        const r = document.querySelector('input[name="prediction"][value="' + normalizePredictionKey(bs.k) + '"]');
+        if (r) r.checked = true;
+    }
+    updateSysConditional();
+
+    const ab = entry.abilities || {};
+    setAbilityData('opposite', { enabled: !!ab.op });
+    setAbilityData('followOpposite', { enabled: (Number(ab.lfo) || 0) > 0, threshold: Number(ab.lfo) || 3 });
+
+    let loseSysPairs = [];
+    if (Array.isArray(ab.lsys) && ab.lsys.length > 0) {
+        loseSysPairs = ab.lsys.map(p => ({ L: Number(p.L) || 2, C: Number(p.C) || 1 }));
+    } else if (ab.lsys && (ab.lsysL || ab.lsysC)) {
+        loseSysPairs = [{ L: Number(ab.lsysL) || 3, C: Number(ab.lsysC) || 12 }];
+    }
+    setAbilityData('loseSys', { enabled: loseSysPairs.length > 0, pairs: loseSysPairs });
+
+    setAbilityData('winStreak', { enabled: !!ab.ws, threshold: Number(ab.wsTh) || 3 });
+    setAbilityData('loseStreak', { enabled: !!ab.ls, threshold: Number(ab.lsTh) || 3 });
+    setAbilityData('winStop', { enabled: (Number(ab.wStop) || 0) > 0, amount: Number(ab.wStop) || 0 });
+    setAbilityData('loseStop', { enabled: (Number(ab.lStop) || 0) > 0, amount: Number(ab.lStop) || 0 });
+    setAbilityData('safeMod', { enabled: !!ab.sm });
+    setAbilityData('profitMod', { enabled: !!ab.pm });
+
+    let loseSkippedPairs = [];
+    if (Array.isArray(ab.lskPairs) && ab.lskPairs.length > 0) {
+        loseSkippedPairs = ab.lskPairs.map(p => ({ L: Number(p.L) || 2, S: Number(p.S) || 1 }));
+    } else if (ab.lsk && (ab.lskL || ab.lskS)) {
+        loseSkippedPairs = [{ L: Number(ab.lskL) || 3, S: Number(ab.lskS) || 1 }];
+    }
+    setAbilityData('loseSkipped', { enabled: loseSkippedPairs.length > 0, pairs: loseSkippedPairs });
+
+    setAbilityData('winProgression', { enabled: !!ab.wp });
+    setAbilityData('winStreakSafe', { enabled: !!ab.wss });
+    setAbilityData('loseStreakSafe', { enabled: !!ab.lss });
+    setAbilityData('oppositeSafe', { enabled: !!ab.ops });
+    syncStreakSafeMaster();
+
+    document.getElementById('expirySelect').value = entry.expiry || '24h';
+    document.getElementById('usageSelect').value = entry.usage || '5';
+    refreshVisualState();
+    updatePreview();
+}
+function resetForm() {
+    setSelectedRadio('platform', 'Ck Lottery');
+    document.getElementById('nameInput').value = '';
+    setSelectedRadio('game', 'WinGo 30Sec');
+    updatePredictionOptions();
+    setSelectedRadio('betType', 'customize');
+    updateBetConditional();
+    document.getElementById('betCustomizeInput').value = '10 20 50';
+    document.getElementById('riskBaseInput').value = '100000';
+    document.getElementById('riskPctInput').value = '5';
+    document.getElementById('multBaseInput').value = '10';
+    document.getElementById('multValInput').value = '2';
+    setSelectedRadio('sysType', 'ai');
+    updateSysConditional();
+    setSelectedRadio('aiPattern', 'pattern1');
+    for (const k of ABILITY_ORDER) setAbilityData(k, { enabled: false });
+    (function() {
+        const mrow = document.querySelector('[data-ability-row="streakSafe"]');
+        const mcb = mrow ? mrow.querySelector('input[type="checkbox"]') : null;
+        if (mcb) { mcb.checked = false; mrow.classList.remove('checked'); }
+    })();
+    document.getElementById('expirySelect').value = '24h';
+    document.getElementById('usageSelect').value = '5';
+    document.getElementById('codeResult').classList.remove('active');
+    document.getElementById('codeResultNote').textContent = '';
+    refreshVisualState();
+    updatePreview();
+}
+function enterMyEditMode(codeId) {
+    const entry = cachedCodes[codeId] || myHistory[codeId];
+    if (!entry) return;
+    editingCodeId = codeId;
+    fillFormFromEntry(entry);
+    document.getElementById('generateBtn').style.display = 'none';
+    document.getElementById('saveEditBtn').style.display = '';
+    document.getElementById('cancelEditBtn').style.display = '';
+    document.getElementById('codeResult').classList.remove('active');
+    switchTab('create');
+    document.getElementById('nameInput').focus();
+}
+function exitEditMode() {
+    editingCodeId = null;
+    document.getElementById('generateBtn').style.display = '';
+    document.getElementById('saveEditBtn').style.display = 'none';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+    resetForm();
+}
+
+/* ═══════════════════════════════════════════════════════
+   ENTRY → VIEW DATA (decodes Firebase payload for display)
+   ═══════════════════════════════════════════════════════ */
+function entryToViewData(entry) {
+    const platformDisplay = getPlatformDisplay(entry);
+    const sysData = { type: entry.bettingSystem && entry.bettingSystem.t, patternKey: null, followKey: null, predictionKey: null };
+    if (entry.bettingSystem) {
+        if (entry.bettingSystem.t === 'ai') sysData.patternKey = entry.bettingSystem.k;
+        else if (entry.bettingSystem.t === 'follow') sysData.followKey = entry.bettingSystem.k;
+        else if (entry.bettingSystem.t === 'prediction') sysData.predictionKey = entry.bettingSystem.k;
+    }
+    const ab = entry.abilities || {};
+    let loseSysPairs = [];
+    if (Array.isArray(ab.lsys) && ab.lsys.length > 0) {
+        loseSysPairs = ab.lsys.map(p => ({ L: Number(p.L) || 2, C: Number(p.C) || 1 }));
+    } else if (ab.lsys && (ab.lsysL || ab.lsysC)) {
+        loseSysPairs = [{ L: Number(ab.lsysL) || 3, C: Number(ab.lsysC) || 12 }];
+    }
+    let loseSkippedPairs = [];
+    if (Array.isArray(ab.lskPairs) && ab.lskPairs.length > 0) {
+        loseSkippedPairs = ab.lskPairs.map(p => ({ L: Number(p.L) || 2, S: Number(p.S) || 1 }));
+    } else if (ab.lsk && (ab.lskL || ab.lskS)) {
+        loseSkippedPairs = [{ L: Number(ab.lskL) || 3, S: Number(ab.lskS) || 1 }];
+    }
+    const abData = {
+        opposite: { enabled: !!ab.op },
+        followOpposite: { enabled: (Number(ab.lfo) || 0) > 0, threshold: Number(ab.lfo) || 3 },
+        loseSys: { enabled: loseSysPairs.length > 0, pairs: loseSysPairs },
+        winStop: { enabled: (Number(ab.wStop) || 0) > 0, amount: Number(ab.wStop) || 0 },
+        loseStop: { enabled: (Number(ab.lStop) || 0) > 0, amount: Number(ab.lStop) || 0 },
+        winStreak: { enabled: !!ab.ws, threshold: Number(ab.wsTh) || 3 },
+        loseStreak: { enabled: !!ab.ls, threshold: Number(ab.lsTh) || 3 },
+        winStreakSafe: { enabled: !!ab.wss },
+        loseStreakSafe: { enabled: !!ab.lss },
+        oppositeSafe: { enabled: !!ab.ops },
+        winProgression: { enabled: !!ab.wp },
+        safeMod: { enabled: !!ab.sm },
+        profitMod: { enabled: !!ab.pm },
+        loseSkipped: { enabled: loseSkippedPairs.length > 0, pairs: loseSkippedPairs }
+    };
+    let betData = { type: 'customize', amounts: [10] };
+    const ba = entry.betAmount || {};
+    if (ba.t === 'customize') betData = { type: 'customize', amounts: ba.v || [] };
+    else if (ba.t === 'riskMgmt') betData = { type: 'riskMgmt', baseAmount: ba.base, percentage: ba.pct };
+    else if (ba.t === 'multiple') betData = { type: 'multiple', baseAmount: ba.base, multiplier: ba.mult };
+    return { platformDisplay, sysData, abData, betData };
+}
+function htmlToText(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    return div.textContent || '';
+}
+function buildCustomerMessage(entry, codeId) {
+    const view = entryToViewData(entry);
+    const previewText = htmlToText(buildPreviewFromData(view.platformDisplay, entry.game, view.sysData, view.betData, view.abData));
+    const st = computeEntryStatus(entry);
+    return '⚡ Quick Setup Code\n\n' +
+        'Name     - ' + (entry.name || '(Untitled)') + '\n' +
+        'Code     - ' + codeId + '\n' +
+        'Platform - ' + view.platformDisplay + '\n' +
+        'Status   - ' + st.label + '\n' +
+        'Expires  - ' + formatEntryExpiry(entry) + '\n' +
+        'Usage    - ' + (entry.usage || 'Unlimited') + ' (' + Number(entry.usageCount || 0) + ' used)\n\n' +
+        previewText;
+}
+function buildSettingsText(entry, codeId, fromOwner) {
+    const view = entryToViewData(entry);
+    const st = computeEntryStatus(entry);
+    const created = new Date(entry.createdAt || Date.now()).toLocaleString();
+    const updated = entry.updatedAt ? new Date(entry.updatedAt).toLocaleString() : '—';
+    let text =
+        '<span class="code-highlight">' + tr('code_settings') + '</span>\n\n' +
+        'Name      - ' + escapeHtml(entry.name || 'N/A') + '\n' +
+        'Platform  - ' + escapeHtml(view.platformDisplay) + '\n' +
+        'Game      - ' + escapeHtml(entry.game || 'N/A') + '\n' +
+        'Expiry    - ' + escapeHtml(formatEntryExpiry(entry)) + '\n' +
+        'Usage     - ' + escapeHtml(entry.usage || 'Unlimited') + ' (' + (entry.usageCount || 0) + ' used)\n' +
+        'Status    - ' + escapeHtml(st.label) + '\n' +
+        'Active    - ' + (entry.active !== false ? 'Yes' : 'No') + '\n';
+    if (fromOwner) {
+        text += 'Uploaded  - ' + (entry.memberUploadedAt ? escapeHtml(fmtDate(entry.memberUploadedAt)) : '—') + '\n';
+    } else {
+        text += 'Owner Up. - ' + (entry.memberUploaded ? 'Yes' : 'No') + '\n';
+    }
+    text +=
+        'Created   - ' + escapeHtml(created) + '\n' +
+        'Updated   - ' + escapeHtml(updated);
+    return text;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MY CODES LIST + DETAIL
+   ═══════════════════════════════════════════════════════ */
+function renderMyList() {
+    Object.keys(myHistory).forEach(refreshMySnapshot);
+    const ids = Object.keys(myHistory).filter(cid => {
+        const e = cachedCodes[cid] || myHistory[cid];
+        if (!e) return false;
+        if (myPlatformFilter !== 'all' && (e.platform || getPlatformTag(getPlatformDisplay(e))) !== myPlatformFilter) return false;
+        const q = mySearchQuery.trim().toLowerCase();
+        if (!q) return true;
+        return (e.name || '').toLowerCase().includes(q) || String(cid).toLowerCase().includes(q);
+    }).sort((a, b) => ((cachedCodes[b] || myHistory[b]).createdAt || 0) - ((cachedCodes[a] || myHistory[a]).createdAt || 0));
+
+    const all = Object.keys(myHistory).map(cid => cachedCodes[cid] || myHistory[cid]);
+    const cnt = tag => all.filter(e => (e.platform || getPlatformTag(getPlatformDisplay(e))) === tag).length;
+    document.getElementById('myTabCountAll').textContent = all.length;
+    document.getElementById('myTabCountCk').textContent = cnt('ck');
+    document.getElementById('myTabCount6win').textContent = cnt('6win');
+    document.getElementById('myTabCountBigwin').textContent = cnt('bigwin');
+    document.getElementById('myTabCountShwe').textContent = cnt('shwe');
+    document.getElementById('myCount').textContent = ids.length + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
+
+    const listEl = document.getElementById('myList');
+    const emptyEl = document.getElementById('myEmpty');
+    if (ids.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+    }
+    emptyEl.style.display = 'none';
+    listEl.innerHTML = ids.map(cid => {
+        const e = cachedCodes[cid] || myHistory[cid];
+        const inFb = !!cachedCodes[cid];
+        const st = inFb ? computeEntryStatus(e) : { key: 'expired', label: tr('st_deleted') };
+        return '<div class="history-item" data-my-code="' + escapeHtml(cid) + '">' +
+            '<div class="item-name">' + escapeHtml(e.name || '(Untitled)') + '</div>' +
+            '<div class="item-code">' + escapeHtml(cid) + '</div>' +
+            '<div class="item-status s-' + st.key + '">' + escapeHtml(st.label) + '</div>' +
+            (e.memberUploaded ? '<div class="item-status s-member">Owner</div>' : '') +
+            '<div class="item-meta">' + ic('clock') + ' ' + fmtDate(e.createdAt) + '<br>' + ic('hourglass') + ' ' + escapeHtml(formatEntryExpiry(e)) + ' · ' + ic('target') + ' ' + escapeHtml(e.usage || '—') + ' · ' + ic('checkCircle') + ' ' + Number(e.usageCount || 0) + '</div>' +
+        '</div>';
+    }).join('');
+    listEl.querySelectorAll('.history-item').forEach(item => {
+        item.addEventListener('click', () => showMyDetail(item.dataset.myCode));
+    });
+}
+function showMyList() {
+    document.getElementById('myListView').style.display = 'block';
+    document.getElementById('myDetailView').classList.remove('active');
+}
+function showMyDetail(codeId) {
+    const e = cachedCodes[codeId] || myHistory[codeId];
+    if (!e) { showMyList(); renderMyList(); return; }
+    myDetailCodeId = codeId;
+    document.getElementById('myListView').style.display = 'none';
+    document.getElementById('myDetailView').classList.add('active');
+
+    const view = entryToViewData(e);
+    const platEl = document.getElementById('myDetailPlatform');
+    platEl.textContent = view.platformDisplay;
+    let badgeClass = 'p-ck';
+    const tag = e.platform || getPlatformTag(view.platformDisplay);
+    if (tag === 'bigwin') badgeClass = 'p-bigwin';
+    else if (tag === '6win') badgeClass = 'p-6win';
+    else if (tag === 'shwe') badgeClass = 'p-shwe';
+    platEl.className = 'platform-badge ' + badgeClass;
+
+    document.getElementById('myDetailName').textContent = e.name || '(Untitled)';
+    document.getElementById('myDetailCode').textContent = codeId;
+    document.getElementById('myDetailSettings').innerHTML = buildSettingsText(e, codeId, false) +
+        (cachedCodes[codeId] ? '' : '\n\n⚠ ' + escapeHtml(tr('fb_missing')));
+    document.getElementById('myDetailPreview').innerHTML = buildPreviewFromData(view.platformDisplay, e.game, view.sysData, view.betData, view.abData);
+}
+
+/* ═══════════════════════════════════════════════════════
+   OWNER CODES LIST + DETAIL
+   ═══════════════════════════════════════════════════════ */
+function ownerUploadedIds() {
+    return Object.keys(cachedCodes)
+        .filter(cid => cachedCodes[cid] && cachedCodes[cid].memberUploaded === true)
+        .sort((a, b) => (cachedCodes[b].memberUploadedAt || cachedCodes[b].createdAt || 0) - (cachedCodes[a].memberUploadedAt || cachedCodes[a].createdAt || 0));
+}
+function renderOwnerList() {
+    const ids = ownerUploadedIds().filter(cid => {
+        const e = cachedCodes[cid];
+        if (ownerPlatformFilter !== 'all' && (e.platform || getPlatformTag(getPlatformDisplay(e))) !== ownerPlatformFilter) return false;
+        const q = ownerSearchQuery.trim().toLowerCase();
+        if (!q) return true;
+        return (e.name || '').toLowerCase().includes(q) || String(cid).toLowerCase().includes(q);
+    });
+
+    const all = ownerUploadedIds();
+    const cnt = tag => all.filter(cid => (cachedCodes[cid].platform || getPlatformTag(getPlatformDisplay(cachedCodes[cid]))) === tag).length;
+    document.getElementById('ownerTabCountAll').textContent = all.length;
+    document.getElementById('ownerTabCountCk').textContent = cnt('ck');
+    document.getElementById('ownerTabCount6win').textContent = cnt('6win');
+    document.getElementById('ownerTabCountBigwin').textContent = cnt('bigwin');
+    document.getElementById('ownerTabCountShwe').textContent = cnt('shwe');
+    document.getElementById('ownerCount').textContent = ids.length + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
+
+    const listEl = document.getElementById('ownerList');
+    const emptyEl = document.getElementById('ownerEmpty');
+    if (ids.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+    }
+    emptyEl.style.display = 'none';
+    listEl.innerHTML = ids.map(cid => {
+        const e = cachedCodes[cid];
+        const st = computeEntryStatus(e);
+        return '<div class="history-item" data-owner-code="' + escapeHtml(cid) + '">' +
+            '<div class="item-name">' + escapeHtml(e.name || '(Untitled)') + '</div>' +
+            '<div class="item-code">' + escapeHtml(cid) + '</div>' +
+            '<div class="item-status s-' + st.key + '">' + escapeHtml(st.label) + '</div>' +
+            '<div class="item-status s-member">Owner</div>' +
+            '<div class="item-meta">' + ic('clock') + ' ' + fmtDate(e.createdAt) + '<br>' + ic('hourglass') + ' ' + escapeHtml(formatEntryExpiry(e)) + ' · ' + ic('target') + ' ' + escapeHtml(e.usage || '—') + ' · ' + ic('checkCircle') + ' ' + Number(e.usageCount || 0) + '</div>' +
+        '</div>';
+    }).join('');
+    listEl.querySelectorAll('.history-item').forEach(item => {
+        item.addEventListener('click', () => showOwnerDetail(item.dataset.ownerCode));
+    });
+}
+function showOwnerList() {
+    document.getElementById('ownerListView').style.display = 'block';
+    document.getElementById('ownerDetailView').classList.remove('active');
+}
+function showOwnerDetail(codeId) {
+    const e = cachedCodes[codeId];
+    if (!e || e.memberUploaded !== true) { showOwnerList(); renderOwnerList(); return; }
+    ownerDetailCodeId = codeId;
+    document.getElementById('ownerListView').style.display = 'none';
+    document.getElementById('ownerDetailView').classList.add('active');
+
+    const view = entryToViewData(e);
+    const platEl = document.getElementById('ownerDetailPlatform');
+    platEl.textContent = view.platformDisplay;
+    let badgeClass = 'p-ck';
+    const tag = e.platform || getPlatformTag(view.platformDisplay);
+    if (tag === 'bigwin') badgeClass = 'p-bigwin';
+    else if (tag === '6win') badgeClass = 'p-6win';
+    else if (tag === 'shwe') badgeClass = 'p-shwe';
+    platEl.className = 'platform-badge ' + badgeClass;
+
+    document.getElementById('ownerDetailName').textContent = e.name || '(Untitled)';
+    document.getElementById('ownerDetailCode').textContent = codeId;
+    document.getElementById('ownerDetailSettings').innerHTML = buildSettingsText(e, codeId, true);
+    document.getElementById('ownerDetailPreview').innerHTML = buildPreviewFromData(view.platformDisplay, e.game, view.sysData, view.betData, view.abData);
+}
+
+/* ═══════════════════════════════════════════════════════
+   TABS
+   ═══════════════════════════════════════════════════════ */
+function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    if (tab === 'create') {
+        document.getElementById('pageCreate').classList.add('active');
+    } else if (tab === 'my') {
+        document.getElementById('pageMy').classList.add('active');
+        showMyList();
+        renderMyList();
+    } else {
+        document.getElementById('pageOwner').classList.add('active');
+        showOwnerList();
+        renderOwnerList();
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   COPY
+   ═══════════════════════════════════════════════════════ */
+function flashBtn(btn, html) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = html;
+    setTimeout(() => { btn.innerHTML = orig; }, 1500);
+}
+function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+}
+function copyTextToClipboard(text, btn) {
+    const done = () => { if (btn) flashBtn(btn, ic('checkCircle') + '<span>' + tr('copied') + '</span>'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => { legacyCopy(text); done(); });
+    } else {
+        legacyCopy(text);
+        done();
+    }
+}
+function handleCopyNew() {
+    const code = document.getElementById('generatedCode').textContent;
+    if (!code || code === '—') return;
+    copyTextToClipboard(code, document.getElementById('copyBtn'));
+}
+function handleReset() {
+    document.getElementById('codeResult').classList.remove('active');
+    document.getElementById('codeResultNote').textContent = '';
+    document.getElementById('generatedCode').textContent = '—';
+    resetForm();
+}
+
+/* ═══════════════════════════════════════════════════════
+   APP-SYNC (theme + language from the app, iframe mode)
+   ═══════════════════════════════════════════════════════ */
+window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (!d || d.type !== 'app-sync') return;
+    if (d.theme) setTheme(d.theme);
+    if (d.language) setLang(d.language, true);
+});
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+    injectIcons();
+    initUserIdentity();
+    loadMyHistory();
+
+    // language: our saved choice -> the app's language -> english
+    let startLang = 'en';
+    try { startLang = localStorage.getItem('memberQSLang') || localStorage.getItem('appLang') || 'en'; } catch (e) {}
+    lang = (startLang === 'mm') ? 'mm' : 'en';
+
+    document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    document.querySelectorAll('#myPlatformTabs .sub-tab').forEach(t => {
+        t.addEventListener('click', () => {
+            document.querySelectorAll('#myPlatformTabs .sub-tab').forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+            myPlatformFilter = t.dataset.myTab;
+            renderMyList();
+        });
+    });
+    document.querySelectorAll('#ownerPlatformTabs .sub-tab').forEach(t => {
+        t.addEventListener('click', () => {
+            document.querySelectorAll('#ownerPlatformTabs .sub-tab').forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+            ownerPlatformFilter = t.dataset.ownerTab;
+            renderOwnerList();
+        });
+    });
+
+    document.querySelectorAll('input[name="platform"], input[name="game"]').forEach(r => {
+        r.addEventListener('change', () => { updatePredictionOptions(); updatePreview(); });
+    });
+    document.querySelectorAll('input[name="sysType"]').forEach(r => {
+        r.addEventListener('change', () => { updateSysConditional(); updatePreview(); });
+    });
+    document.querySelectorAll('input[name="betType"]').forEach(r => {
+        r.addEventListener('change', () => { updateBetConditional(); updatePreview(); });
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', handleGenerate);
+    document.getElementById('saveEditBtn').addEventListener('click', handleSaveEdit);
+    document.getElementById('cancelEditBtn').addEventListener('click', () => exitEditMode());
+    document.getElementById('copyBtn').addEventListener('click', handleCopyNew);
+    document.getElementById('resetBtn').addEventListener('click', handleReset);
+
+    document.getElementById('myBackBtn').addEventListener('click', () => { myDetailCodeId = null; showMyList(); renderMyList(); });
+    document.getElementById('myEditBtn').addEventListener('click', () => { if (myDetailCodeId) enterMyEditMode(myDetailCodeId); });
+    document.getElementById('myDeleteBtn').addEventListener('click', handleMyDelete);
+    document.getElementById('myCopyBtn').addEventListener('click', () => { if (myDetailCodeId) copyTextToClipboard(myDetailCodeId, document.getElementById('myCopyBtn')); });
+    document.getElementById('myCopyMsgBtn').addEventListener('click', () => {
+        if (!myDetailCodeId) return;
+        const e = cachedCodes[myDetailCodeId] || myHistory[myDetailCodeId];
+        if (e) copyTextToClipboard(buildCustomerMessage(e, myDetailCodeId), document.getElementById('myCopyMsgBtn'));
+    });
+    document.getElementById('myRefreshBtn').addEventListener('click', () => { loadMyHistory(); renderMyList(); });
+    const mySearchEl = document.getElementById('mySearch');
+    mySearchEl.addEventListener('input', (e) => { mySearchQuery = e.target.value; renderMyList(); });
+
+    document.getElementById('ownerBackBtn').addEventListener('click', () => { ownerDetailCodeId = null; showOwnerList(); renderOwnerList(); });
+    document.getElementById('ownerCopyBtn').addEventListener('click', () => { if (ownerDetailCodeId) copyTextToClipboard(ownerDetailCodeId, document.getElementById('ownerCopyBtn')); });
+    document.getElementById('ownerCopyMsgBtn').addEventListener('click', () => {
+        if (!ownerDetailCodeId || !cachedCodes[ownerDetailCodeId]) return;
+        copyTextToClipboard(buildCustomerMessage(cachedCodes[ownerDetailCodeId], ownerDetailCodeId), document.getElementById('ownerCopyMsgBtn'));
+    });
+    document.getElementById('ownerRefreshBtn').addEventListener('click', renderOwnerList);
+    const ownerSearchEl = document.getElementById('ownerSearch');
+    ownerSearchEl.addEventListener('input', (e) => { ownerSearchQuery = e.target.value; renderOwnerList(); });
+
+    document.querySelectorAll('[data-pair-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const key = btn.dataset.pairAdd;
+            addPairRow(key);
+            ensurePairsInitialized(key);
+        });
+    });
+    document.querySelectorAll('[data-pair-list]').forEach(list => {
+        list.addEventListener('click', (e) => {
+            const rm = e.target.closest('.pair-remove');
+            if (!rm) return;
+            const key = list.dataset.pairList;
+            removePairRow(key, rm.closest('.pair-row'));
+        });
+        list.addEventListener('input', () => updatePreview());
+        list.addEventListener('change', () => updatePreview());
+    });
+
+    ensurePairsInitialized('loseSys');
+    ensurePairsInitialized('loseSkipped');
+    updatePredictionOptions();
+    updateSysConditional();
+    updateBetConditional();
+    attachOptionListeners();
+    attachFieldListeners();
+    refreshVisualState();
+    applyLang();
+    updatePreview();
+
+    initFirebase();
+});
+
+</script>
+
+</body>
+</html>

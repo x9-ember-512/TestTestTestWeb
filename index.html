@@ -1466,6 +1466,11 @@
             <div class="tool-card-body"><div class="tool-card-title" data-t="auto_bet_history_btn">Automatic Betting History</div></div>
             <i class="fa-solid fa-chevron-right tool-card-arrow"></i>
           </button>
+          <button class="tool-card" onclick="openQuickSetUpCode()" style="animation-delay: 200ms;">
+            <div class="tool-card-icon"><i class="fa-solid fa-key"></i></div>
+            <div class="tool-card-body"><div class="tool-card-title" data-t="quick_setup_code_btn">Quick SetUp Code Generate</div></div>
+            <i class="fa-solid fa-chevron-right tool-card-arrow"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -1705,6 +1710,7 @@
       fixing_in_progress: 'Fixing in progress... Please wait',
       loading_game: 'Loading Game...', loading_history: 'Loading History...',
       auto_bet_history_btn: 'Automatic Betting History', loading_auto_history: 'Loading Automatic Betting History...',
+      quick_setup_code_btn: 'Quick SetUp Code Generate', loading_qs_code: 'Loading Quick SetUp Code...',
       telegram_title: 'Telegram',
       auto_bot_title: 'Automatic Prediction Bot',
       tg_ch1_title: 'Telegram Channel 1', tg_ch2_title: 'Telegram Channel 2',
@@ -1749,6 +1755,7 @@
       fixing_in_progress: 'ပြင်ဆင်နေသည်... ခဏစောင့်ပါ',
       loading_game: 'ဂိမ်း တင်နေသည်...', loading_history: 'မှတ်တမ်း တင်နေသည်...',
       auto_bet_history_btn: 'Automatic Betting မှတ်တမ်း', loading_auto_history: 'Automatic Betting မှတ်တမ်း တင်နေသည်...',
+      quick_setup_code_btn: 'Quick SetUp Code ထုတ်ရန်', loading_qs_code: 'Quick SetUp Code တင်နေသည်...',
       telegram_title: 'Telegram', auto_bot_title: 'အလိုအလျောက် ခန့်မှန်းချက် Bot',
       tg_ch1_title: 'Telegram Channel 1', tg_ch2_title: 'Telegram Channel 2',
       tg_prem_title: 'Telegram Premium Bot', tg_group_title: 'Telegram Group',
@@ -2374,7 +2381,7 @@
     if (fixingText) fixingText.textContent = T[lang].fixing_in_progress || 'Fixing in progress...';
     if (currentSub) {
       if (currentSub.brand === 'tools' && currentSub.action === 'betsize') renderBetSizePage(true);
-      else if (currentSub.brand === 'tools' && currentSub.action === 'autobethistory') { /* iframe syncs itself via app-sync */ }
+      else if (currentSub.brand === 'tools' && (currentSub.action === 'autobethistory' || currentSub.action === 'qscode')) { /* iframe syncs itself via app-sync */ }
       else if (currentSub.brand === 'settings') renderSettingsPage(true);
       else if (currentSub.brand === 'prediction') { renderPredictionPlatformDetail(); updateVersionWinRateDisplays(); }
       else if (currentSub.brand !== 'history') renderSubPage(currentSub.brand, currentSub.action, true);
@@ -2530,6 +2537,27 @@
     iframe.id = 'autoBetHistoryIframe';
     iframe.src = 'Tools/Automatic_Betting_%20HistoryViwe.Html';
     iframe.title = currentLang === 'mm' ? 'Automatic Betting မှတ်တမ်း' : 'Automatic Betting History';
+    iframe.addEventListener('load', () => { pushStateToIframe(iframe); hideIframeLoading(loadingEl); });
+    subBody.appendChild(iframe);
+    subScreen.classList.add('active');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    document.getElementById('floatingBackBtn').classList.add('visible');
+    setTimeout(() => hideIframeLoading(loadingEl), 8000);
+  }
+  function openQuickSetUpCode() {
+    if (currentSub) closeSub();
+    hideExtensionForSubscreen();
+    currentSub = { brand: 'tools', action: 'qscode' };
+    const subScreen = document.getElementById('subScreen');
+    const subBody = document.getElementById('subBody');
+    subBody.classList.add('sub-screen-body--iframe');
+    subBody.innerHTML = '';
+    const loadingEl = createIframeLoading(null, T[currentLang].loading_qs_code);
+    subBody.appendChild(loadingEl);
+    const iframe = document.createElement('iframe');
+    iframe.id = 'quickSetUpCodeIframe';
+    iframe.src = 'Member_QuickSetUp_Code.html';
+    iframe.title = currentLang === 'mm' ? 'Quick SetUp Code ထုတ်ရန်' : 'Quick SetUp Code Generate';
     iframe.addEventListener('load', () => { pushStateToIframe(iframe); hideIframeLoading(loadingEl); });
     subBody.appendChild(iframe);
     subScreen.classList.add('active');
@@ -2771,7 +2799,7 @@
     const subBody = document.getElementById('subBody');
     const wasHistory = currentSub && currentSub.brand === 'history';
     const wasPrediction = currentSub && currentSub.brand === 'prediction';
-    const wasAutoBet = currentSub && currentSub.brand === 'tools' && currentSub.action === 'autobethistory';
+    const wasAutoBet = currentSub && currentSub.brand === 'tools' && (currentSub.action === 'autobethistory' || currentSub.action === 'qscode');
     subBody.classList.remove('sub-screen-body--iframe');
     if (wasHistory || wasAutoBet) subBody.innerHTML = '';
     document.getElementById('subScreen').classList.remove('active');
