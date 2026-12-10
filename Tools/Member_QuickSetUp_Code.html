@@ -1040,6 +1040,27 @@ function csClose() {
     if (CS_STATE.openSel && CS_STATE.openSel._csTrigger) CS_STATE.openSel._csTrigger.closest('.cs').classList.remove('open');
     CS_STATE.openSel = null;
 }
+/* position the menu at the trigger — below it, flipped above when the
+   space below runs out, always clamped inside the viewport */
+function csPlace(sel, m) {
+    const trig = sel._csTrigger;
+    if (!trig) return;
+    const rect = trig.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    const mw = parseFloat(m.style.width) || Math.max(rect.width, 268);
+    const mh = m.offsetHeight || (Math.min(m.scrollHeight, 264) + 12);
+    let left = rect.left;
+    if (left + mw > vw - 8) left = vw - 8 - mw;
+    if (left < 8) left = 8;
+    let top = rect.bottom + 6;
+    if (top + mh > vh - 8) top = Math.max(8, rect.top - mh - 6);
+    m.style.left = left + 'px';
+    m.style.top = top + 'px';
+}
+/* page scroll / resize does NOT close the menu — it follows the trigger */
+function csReposition() {
+    if (CS_STATE.openSel && CS_STATE.menu && CS_STATE.menu.classList.contains('open')) csPlace(CS_STATE.openSel, CS_STATE.menu);
+}
 function csOpen(sel) {
     const m = csEnsureMenu();
     const trig = sel._csTrigger;
@@ -1061,20 +1082,11 @@ function csOpen(sel) {
         });
         m.appendChild(b);
     });
-    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
-    const mw = Math.max(rect.width, 268);
-    m.style.width = mw + 'px';
+    m.style.width = Math.max(rect.width, 268) + 'px';
     m.style.maxHeight = '264px';
     m.style.visibility = 'hidden';
     m.style.display = 'block';
-    const mh = Math.min(m.scrollHeight, 264);
-    let left = rect.left;
-    if (left + mw > vw - 8) left = vw - 8 - mw;
-    if (left < 8) left = 8;
-    let top = rect.bottom + 6;
-    if (top + mh > vh - 8) top = Math.max(8, rect.top - mh - 6);
-    m.style.left = left + 'px';
-    m.style.top = top + 'px';
+    csPlace(sel, m);
     m.style.visibility = '';
     m.classList.add('open');
     trig.closest('.cs').classList.add('open');
@@ -1107,8 +1119,8 @@ function enhanceSelect(sel, mode) {
 document.addEventListener('pointerdown', e => {
     if (CS_STATE.openSel && !e.target.closest('.cs-menu') && !e.target.closest('.cs-trigger')) csClose();
 });
-window.addEventListener('scroll', () => csClose(), true);
-window.addEventListener('resize', csClose);
+window.addEventListener('scroll', csReposition, true);
+window.addEventListener('resize', csReposition);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') csClose(); });
 
 /* ═══════════════════════════════════════════════════════
