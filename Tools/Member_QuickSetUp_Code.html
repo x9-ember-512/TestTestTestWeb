@@ -2,643 +2,749 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Member Quick Setup Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Quick SetUp Code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', 'Padauk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #1a1a1a; font-size: 14px; line-height: 1.5; min-height: 100vh; }
-body.lang-mm { font-family: 'Padauk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-/* ═══════════ DARK THEME ═══════════ */
-body.dark { background: #0d1117; color: #e6edf3; }
-body.dark .top-nav { background: #161b22; border-bottom-color: #30363d; box-shadow: none; }
-body.dark .top-nav .brand { color: #e6edf3; }
-body.dark .nav-tab { color: #8b949e; }
-body.dark .nav-tab:hover, body.dark .nav-tab.active { color: #58a6ff; }
-body.dark .card, body.dark .preview-panel, body.dark .history-header, body.dark .detail-header, body.dark .history-item, body.dark .empty-history { background: #161b22; border-color: #30363d; }
-body.dark .card-title { color: #e6edf3; border-bottom-color: #21262d; }
-body.dark .form-label { color: #c9d1d9; }
-body.dark .form-hint { color: #8b949e; }
-body.dark .form-input, body.dark .form-select { background: #0d1117; border-color: #30363d; color: #e6edf3; }
-body.dark .form-input:focus, body.dark .form-select:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,0.15); }
-body.dark .option-item { background: #21262d; border-color: #30363d; color: #c9d1d9; }
-body.dark .option-item:hover { background: #293039; }
-body.dark .option-item.checked { background: #122d42; border-color: #58a6ff; }
-body.dark .option-item.checked .option-label { color: #58a6ff; }
-body.dark .conditional-section { background: #161b22; border-color: #30363d; }
-body.dark .ability-row { background: #21262d; border-color: #30363d; }
-body.dark .ability-row.checked { background: #122d42; border-color: #58a6ff; }
-body.dark .ability-row.checked .ability-check span { color: #58a6ff; }
-body.dark .ability-customize input { background: #0d1117; border-color: #30363d; color: #e6edf3; }
-body.dark .ability-customize .suffix, body.dark .ability-customize .sep { color: #8b949e; }
-body.dark .pair-row { background: #21262d; border-color: #30363d; }
-body.dark .pair-row .pair-idx, body.dark .pair-row .pair-lbl { color: #8b949e; }
-body.dark .pair-row input[type="number"] { background: #0d1117; border-color: #30363d; color: #e6edf3; }
-body.dark .pair-row select { background: #0d1117; border-color: #30363d; color: #e6edf3; }
-body.dark .pair-remove { background: #21262d; border-color: #30363d; }
-body.dark .ability-pairs-box { background: #0d1117; border-color: #30363d; }
-body.dark .btn-secondary { background: #21262d; color: #c9d1d9; border-color: #30363d; }
-body.dark .btn-secondary:hover { background: #293039; }
-body.dark .preview-block { background: #0d1117; border-color: #30363d; color: #c9d1d9; }
-body.dark .preview-block .code-highlight { background: #122d42; color: #58a6ff; }
-body.dark .code-result { background: rgba(46,160,67,0.15); border-color: #238636; }
-body.dark .code-result-label { color: #3fb950; }
-body.dark .code-result-value { background: #0d1117; border-color: #238636; color: #e6edf3; }
-body.dark .sub-tabs { background: #21262d; border-color: #30363d; }
-body.dark .sub-tab { color: #8b949e; }
-body.dark .sub-tab:hover { background: #293039; color: #58a6ff; }
-body.dark .sub-tab.active { background: #0d1117; color: #58a6ff; box-shadow: none; }
-body.dark .sub-tab .tab-count { background: #122d42; color: #58a6ff; }
-body.dark .sub-tab.active .tab-count { background: #1f6feb; color: #fff; }
-body.dark .history-header h2, body.dark .detail-header .name { color: #e6edf3; }
-body.dark .history-header .count { color: #8b949e; }
-body.dark .item-status.s-active { background: rgba(46,160,67,0.2); color: #3fb950; }
-body.dark .item-status.s-expired { background: rgba(248,81,73,0.2); color: #f85149; }
-body.dark .item-status.s-revoked { background: #21262d; color: #8b949e; }
-body.dark .item-status.s-limit { background: rgba(187,128,9,0.25); color: #d29922; }
-body.dark .item-status.s-member { background: rgba(88,166,255,0.2); color: #58a6ff; }
-body.dark .notice.info { background: #122d42; border-color: #1f6feb; color: #58a6ff; }
-body.dark .notice.warn { background: rgba(187,128,9,0.15); border-color: #9e6a03; color: #d29922; }
-body.dark .notice.error { background: rgba(248,81,73,0.15); border-color: #f85149; color: #f85149; }
-body.dark .notice.success { background: rgba(46,160,67,0.15); border-color: #238636; color: #3fb950; }
-body.dark .identity-chip { background: #161b22; border-color: #30363d; color: #8b949e; }
-body.dark .identity-chip b { color: #c9d1d9; }
-body.dark .history-item .item-code { background: #122d42; color: #58a6ff; }
-body.dark .detail-header .code-badge { background: #122d42; color: #58a6ff; }
-body.dark .platform-badge.p-ck { background: rgba(187,128,9,0.25); color: #d29922; }
-body.dark .platform-badge.p-6win { background: rgba(88,166,255,0.2); color: #58a6ff; }
-body.dark .platform-badge.p-bigwin { background: rgba(46,160,67,0.2); color: #3fb950; }
-body.dark .platform-badge.p-shwe { background: rgba(163,113,247,0.25); color: #bc8cff; }
-body.dark .footer { color: #8b949e; }
+  :root {
+    --ck-1: #818cf8; --ck-2: #4f46e5; --ck-bg: #eef2ff; --ck-text: #4338ca;
+    --bigwin-1: #34d399; --bigwin-2: #16a34a; --bigwin-bg: #f0fdf4; --bigwin-text: #15803d;
+    --sixwin-1: #f87171; --sixwin-2: #dc2626; --sixwin-bg: #fef2f2; --sixwin-text: #b91c1c;
+    --shwe-1: #fb923c; --shwe-2: #ea580c; --shwe-bg: #fff7ed; --shwe-text: #c2410c;
+    --bg-page: #f8fafc; --bg-card: #ffffff;
+    --text: #0f172a; --text-muted: #64748b; --text-subtle: #94a3b8;
+    --border: #e2e8f0;
+    --tile-bg: rgba(100, 116, 139, 0.055); --tile-border: rgba(100, 116, 139, 0.14);
+    --topbar-bg: rgba(255, 255, 255, 0.92);
+    --r-card: 16px; --r-btn: 14px;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --acc-bg: rgba(79, 70, 229, 0.10); --acc-text: #4f46e5;
+    --ok-bg: rgba(34, 197, 94, 0.12); --ok-text: #15803d;
+    --bad-bg: rgba(239, 68, 68, 0.12); --bad-text: #b91c1c;
+    --demo-bg: rgba(245, 158, 11, 0.14); --demo-text: #b45309;
+    --neutral-bg: rgba(100, 116, 139, 0.12); --neutral-text: #64748b;
+  }
+  body.dark {
+    --ck-bg: rgba(99, 102, 241, 0.14); --ck-text: #a5b4fc;
+    --bigwin-bg: rgba(34, 197, 94, 0.14); --bigwin-text: #86efac;
+    --sixwin-bg: rgba(239, 68, 68, 0.14); --sixwin-text: #fca5a5;
+    --shwe-bg: rgba(249, 115, 22, 0.14); --shwe-text: #fdba74;
+    --bg-page: #0f172a; --bg-card: #1e293b;
+    --text: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b;
+    --border: #334155;
+    --tile-bg: rgba(148, 163, 184, 0.07); --tile-border: rgba(148, 163, 184, 0.16);
+    --topbar-bg: rgba(15, 23, 42, 0.92);
+    --acc-bg: rgba(129, 140, 248, 0.15); --acc-text: #a5b4fc;
+    --ok-bg: rgba(52, 211, 153, 0.15); --ok-text: #86efac;
+    --bad-bg: rgba(239, 68, 68, 0.15); --bad-text: #fca5a5;
+    --demo-bg: rgba(251, 191, 36, 0.15); --demo-text: #fcd34d;
+    --neutral-bg: rgba(148, 163, 184, 0.12); --neutral-text: #94a3b8;
+  }
+  body.theme-switching *, body.theme-switching *::before, body.theme-switching *::after {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+  }
 
-/* ═══════════ LAYOUT ═══════════ */
-.top-nav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid #d0d7de; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-.top-nav .brand { font-size: 15px; font-weight: 700; color: #0d1117; padding: 14px 0; display: inline-flex; align-items: center; gap: 7px; }
-.top-nav .nav-tabs { display: flex; gap: 2px; flex-wrap: wrap; }
-.nav-tab { padding: 14px 14px; font-size: 13px; font-weight: 600; font-family: inherit; color: #57606a; background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; }
-.nav-tab:hover { color: #0969da; }
-.nav-tab.active { color: #0969da; border-bottom-color: #0969da; }
-.page { display: none; padding: 16px; }
-.page.active { display: block; }
-.container { max-width: 1100px; margin: 0 auto; }
-.main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
-@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+  html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; background: var(--bg-page); overscroll-behavior: none; }
+  body { font-family: 'Inter', 'Padauk', system-ui, -apple-system, sans-serif; color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.5; }
+  body.lang-mm { font-family: 'Padauk', 'Inter', system-ui, sans-serif; }
+  * { -webkit-user-select: none; user-select: none; }
+  input, textarea, select { -webkit-user-select: text; user-select: text; }
 
-/* ═══════════ FORM ═══════════ */
-.card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
-.card:last-child { margin-bottom: 0; }
-.card-title { font-size: 15px; font-weight: 600; color: #0d1117; padding-bottom: 12px; border-bottom: 1px solid #eaeef2; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-.card-title .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: #0969da; color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.card-title .required { color: #cf222e; font-size: 13px; }
-.form-group { margin-bottom: 16px; }
-.form-group:last-child { margin-bottom: 0; }
-.form-label { display: block; font-size: 13px; font-weight: 600; color: #24292f; margin-bottom: 6px; }
-.form-hint { display: block; font-size: 12px; color: #57606a; margin-top: 4px; }
-.form-input, .form-select { width: 100%; padding: 9px 12px; font-size: 14px; font-family: inherit; color: #1a1a1a; background: #fff; border: 1px solid #d0d7de; border-radius: 5px; outline: none; }
-.form-input:focus, .form-select:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,0.1); }
-.form-input.error { border-color: #cf222e; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-error { display: none; font-size: 12px; color: #cf222e; margin-top: 4px; }
-.form-error.active { display: block; }
-.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
-.option-item { position: relative; display: flex; align-items: center; padding: 9px 11px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; cursor: pointer; font-size: 13px; user-select: none; }
-.option-item:hover { background: #eef1f4; }
-.option-item input { margin-right: 8px; cursor: pointer; accent-color: #0969da; flex-shrink: 0; }
-.option-item.checked { background: #ddf4ff; border-color: #0969da; }
-.option-item.checked .option-label { font-weight: 600; color: #0969da; }
-.option-label { flex: 1; display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
-.conditional-section { display: none; padding: 12px; background: #f6f8fa; border: 1px dashed #d0d7de; border-radius: 5px; margin-top: 8px; }
-.conditional-section.active { display: block; }
+  @keyframes stepFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-/* ═══════════ ABILITY ═══════════ */
-.ability-list { display: flex; flex-direction: column; gap: 6px; }
-.ability-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; font-size: 13px; }
-.ability-row.checked { background: #ddf4ff; border-color: #0969da; }
-.ability-row:hover { background: #eef1f4; }
-.ability-row.checked:hover { background: #ddf4ff; }
-.ability-check { display: flex; align-items: center; flex: 1; cursor: pointer; user-select: none; }
-.ability-check input { margin-right: 8px; cursor: pointer; accent-color: #0969da; }
-.ability-row.checked .ability-check span { font-weight: 600; color: #0550ae; }
-.ability-row.dimmed { opacity: 0.55; }
-.ability-row.dimmed .ability-check span::after { content: " (feature above is off)"; font-size: 10px; color: #8b949e; font-weight: 400; }
-.ability-customize { display: none; align-items: center; gap: 4px; }
-.ability-row.checked .ability-customize { display: flex; }
-.ability-customize input { width: 58px; padding: 4px 6px; font-size: 12px; font-family: inherit; text-align: center; border: 1px solid #d0d7de; border-radius: 4px; outline: none; }
-.ability-customize input:focus { border-color: #0969da; }
-.ability-customize .sep { font-size: 11px; font-weight: 600; color: #57606a; }
-.ability-customize .suffix { font-size: 11px; color: #57606a; font-weight: 600; }
-.ability-row.with-pairs { flex-wrap: wrap; }
-.ability-row.with-pairs .ability-check { flex: 1 1 auto; }
-.ability-pairs-box { flex-basis: 100%; margin-top: 10px; padding: 10px; background: #fff; border: 1px solid #d0d7de; border-radius: 4px; }
-.ability-row:not(.checked) .ability-pairs-box { display: none; }
-.pair-list { display: flex; flex-direction: column; gap: 6px; }
-.pair-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f6f8fa; border: 1px solid #eaeef2; border-radius: 3px; }
-.pair-row .pair-idx { min-width: 22px; font-size: 11px; font-weight: 700; color: #57606a; text-align: center; }
-.pair-row .pair-lbl { font-size: 11px; font-weight: 700; color: #57606a; }
-.pair-row input[type="number"] { width: 54px; padding: 3px 6px; font-size: 12px; font-family: inherit; text-align: center; border: 1px solid #d0d7de; border-radius: 3px; outline: none; }
-.pair-row input[type="number"]:focus { border-color: #0969da; box-shadow: 0 0 0 2px rgba(9,105,218,0.1); }
-.pair-row select { padding: 3px 6px; font-size: 12px; font-family: inherit; border: 1px solid #d0d7de; border-radius: 3px; outline: none; background: #fff; color: #1a1a1a; max-width: 300px; }
-.pair-row select:focus { border-color: #0969da; box-shadow: 0 0 0 2px rgba(9,105,218,0.1); }
-.pair-row select .opt-disabled { color: #cf222e; font-weight: 700; }
-.pair-row .pair-remove { width: 22px; height: 22px; padding: 0; margin-left: auto; font-size: 14px; font-weight: 700; line-height: 1; color: #cf222e; background: #fff; border: 1px solid #d0d7de; border-radius: 3px; cursor: pointer; }
-.pair-row .pair-remove:hover { background: #ffebe9; border-color: #cf222e; }
-.pair-row .pair-remove:disabled { opacity: 0.4; cursor: not-allowed; }
-.pair-add { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 5px 12px; font-size: 12px; font-weight: 600; font-family: inherit; color: #0969da; background: #ddf4ff; border: 1px solid #0969da; border-radius: 3px; cursor: pointer; }
-.pair-add:hover { background: #c8e7ff; }
-.pair-add:disabled { opacity: 0.45; cursor: not-allowed; }
-.pair-hint { display: block; margin-top: 6px; font-size: 11px; color: #57606a; line-height: 1.5; }
-.pair-hint code { background: #eaeef2; padding: 1px 5px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; color: #0550ae; font-size: 10px; }
+  /* ============ TOP BAR ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: var(--topbar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32);
+  }
+  .brand-txt { flex: 1; min-width: 0; }
+  .brand-title { font-size: 0.875rem; font-weight: 800; color: var(--text); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { display: flex; align-items: center; gap: 5px; font-size: 0.625rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+  .dot.on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
+  .brand-sub .ver { color: var(--text-subtle); opacity: 0.85; letter-spacing: 0.04em; }
 
-/* ═══════════ BUTTONS ═══════════ */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; font-size: 14px; font-weight: 600; font-family: inherit; border: 1px solid transparent; border-radius: 5px; cursor: pointer; }
-.btn-primary { background: #1f883d; color: #fff; border-color: #1f883d; }
-.btn-primary:hover { background: #1a7f37; }
-.btn-secondary { background: #f6f8fa; color: #24292f; border-color: #d0d7de; }
-.btn-secondary:hover { background: #eef1f4; }
-.btn-danger { background: #cf222e; color: #fff; border-color: #cf222e; }
-.btn-danger:hover { background: #b91d29; }
-.btn-warning { background: #bf8700; color: #fff; border-color: #bf8700; }
-.btn-warning:hover { background: #a97d00; }
-.btn-full { width: 100%; }
-.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn-sm { padding: 6px 12px; font-size: 13px; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  /* ============ LAYOUT ============ */
+  .wrap { max-width: 640px; margin: 0 auto; padding: 10px 12px 34px; }
+  .page { display: none; }
+  .page.active { display: block; }
 
-/* ═══════════ PREVIEW / RESULT ═══════════ */
-.preview-panel { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 18px 20px; position: sticky; top: 76px; }
-.preview-title { font-size: 13px; font-weight: 600; color: #57606a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
-.preview-block { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; padding: 14px; font-family: 'SF Mono', Consolas, Menlo, monospace; font-size: 12px; line-height: 1.8; color: #24292f; white-space: pre-wrap; word-break: break-word; }
-.preview-block .code-highlight { background: #ddf4ff; color: #0550ae; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
-.preview-block .disabled-line { color: #8b949e; }
-.preview-block .enabled-line { color: #1a7f37; font-weight: 600; }
-.code-result { display: none; margin-top: 16px; padding: 16px; background: #dafbe1; border: 1px solid #1f883d; border-radius: 5px; text-align: center; }
-.code-result.active { display: block; }
-.code-result-label { font-size: 12px; font-weight: 600; color: #1a7f37; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-.code-result-value { font-family: 'SF Mono', Consolas, monospace; font-size: 15px; font-weight: 700; color: #0d1117; letter-spacing: 1px; padding: 12px; background: #fff; border: 1px dashed #1f883d; border-radius: 4px; margin-bottom: 10px; word-break: break-all; line-height: 1.6; }
-.code-result-note { font-size: 12px; color: #1a7f37; margin-bottom: 10px; }
+  /* ============ MAIN TABS ============ */
+  .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .ptabs button {
+    padding: 9px 4px; border: 1px solid var(--border); border-radius: 11px;
+    background: var(--bg-card); color: var(--text-muted);
+    font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.25s var(--spring), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .ptabs button:active { transform: scale(0.94); }
+  .ptabs button.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #818cf8, #4f46e5); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
 
-/* ═══════════ HISTORY LISTS ═══════════ */
-.history-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 14px 18px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; gap: 10px; flex-wrap: wrap; }
-.history-header h2 { font-size: 17px; font-weight: 700; color: #0d1117; display: inline-flex; align-items: center; gap: 8px; }
-.history-header .count { font-size: 13px; color: #57606a; }
-.history-header .header-search { flex: 1 1 180px; max-width: 280px; }
-.sub-tabs { display: flex; gap: 4px; padding: 4px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-.sub-tab { flex: 1; min-width: 110px; padding: 9px 12px; font-size: 13px; font-weight: 600; font-family: inherit; color: #57606a; background: transparent; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.sub-tab:hover { background: #eef1f4; color: #0969da; }
-.sub-tab.active { background: #fff; color: #0969da; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-.sub-tab .tab-count { font-size: 11px; background: #ddf4ff; color: #0550ae; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
-.sub-tab.active .tab-count { background: #0969da; color: #fff; }
-.history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-@media (max-width: 560px) { .history-list { grid-template-columns: 1fr; } }
-.history-item { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; cursor: pointer; }
-.history-item:hover { border-color: #0969da; box-shadow: 0 2px 8px rgba(9,105,218,0.1); transform: translateY(-1px); }
-.history-item .item-name { font-size: 14px; font-weight: 700; color: #0d1117; margin-bottom: 6px; word-break: break-word; }
-.history-item .item-code { font-family: 'SF Mono', Consolas, monospace; font-size: 10px; color: #0969da; background: #ddf4ff; padding: 3px 8px; border-radius: 3px; display: block; margin-bottom: 8px; word-break: break-all; line-height: 1.4; }
-.history-item .item-meta { font-size: 11px; color: #57606a; line-height: 1.6; }
-.item-status { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; margin-right: 4px; }
-.item-status.s-active { background: #dafbe1; color: #1a7f37; }
-.item-status.s-expired { background: #ffebe9; color: #cf222e; }
-.item-status.s-revoked { background: #eaeef2; color: #57606a; }
-.item-status.s-limit { background: #fff8c5; color: #7d4e00; }
-.item-status.s-member { background: #ddf4ff; color: #0550ae; }
-.item-status.s-mine { background: #fbefff; color: #8250df; }
-.empty-history { text-align: center; padding: 46px 20px; color: #57606a; background: #fff; border: 1px dashed #d0d7de; border-radius: 6px; }
-.empty-history .icon { font-size: 40px; margin-bottom: 12px; display: block; }
-.empty-history .sub { font-size: 12px; margin-top: 6px; color: #8b949e; }
+  /* ============ CARDS ============ */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--r-card); padding: 13px 14px 14px; margin-bottom: 10px;
+    animation: stepFadeUp 0.5s var(--spring) both;
+  }
+  .card:nth-child(1) { animation-delay: 40ms; } .card:nth-child(2) { animation-delay: 80ms; }
+  .card:nth-child(3) { animation-delay: 120ms; } .card:nth-child(4) { animation-delay: 160ms; }
+  .card:nth-child(5) { animation-delay: 200ms; } .card:nth-child(6) { animation-delay: 240ms; }
+  .card:nth-child(7) { animation-delay: 280ms; }
+  .card-title { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .card-title .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 21px; height: 21px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff;
+    font-size: 0.66rem; font-weight: 800;
+  }
+  .card-title .ct-label { font-size: 0.8rem; font-weight: 800; color: var(--text); letter-spacing: 0.01em; }
+  .card-title .required { color: var(--bad-text); font-size: 0.8rem; font-weight: 800; }
+  .card-title .fa-solid { color: var(--text-subtle); font-size: 0.8rem; }
 
-/* ═══════════ DETAIL VIEW ═══════════ */
-.detail-view { display: none; }
-.detail-view.active { display: block; }
-.detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; padding: 14px 18px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; gap: 10px; flex-wrap: wrap; }
-.detail-header .info { flex: 1; min-width: 200px; }
-.detail-header .name { font-size: 17px; font-weight: 700; color: #0d1117; margin-bottom: 4px; }
-.detail-header .platform-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; }
-.platform-badge.p-6win { background: #ddf4ff; color: #0550ae; }
-.platform-badge.p-ck { background: #fff8c5; color: #7d4e00; }
-.platform-badge.p-bigwin { background: #dafbe1; color: #1a7f37; }
-.platform-badge.p-shwe { background: #f0e6ff; color: #6f42c1; }
-.detail-header .code-badge { font-family: 'SF Mono', Consolas, monospace; font-size: 11px; font-weight: 700; color: #0550ae; background: #ddf4ff; padding: 4px 10px; border-radius: 4px; display: inline-block; word-break: break-all; max-width: 100%; line-height: 1.5; }
-.detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* ============ OPTION TILES ============ */
+  .opt-grid { display: grid; gap: 7px; }
+  .opt-grid.c2 { grid-template-columns: 1fr 1fr; }
+  .opt-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+  .opt-grid.c5 { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .opt { position: relative; display: flex; align-items: center; gap: 7px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--tile-border); background: var(--tile-bg); cursor: pointer; font-size: 0.75rem; font-weight: 700; color: var(--text); min-width: 0; transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  .opt:active { transform: scale(0.96); }
+  .opt .fa-solid { font-size: 0.8rem; color: var(--text-subtle); flex-shrink: 0; transition: color 0.2s ease; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt span.lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .opt.checked { background: var(--acc-bg); border-color: rgba(79, 70, 229, 0.35); color: var(--acc-text); }
+  .opt.checked .fa-solid { color: var(--acc-text); }
+  .opt.pf.checked[data-pf="ck"]     { background: linear-gradient(135deg, var(--ck-1), var(--ck-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+  .opt.pf.checked[data-pf="6win"]   { background: linear-gradient(135deg, var(--sixwin-1), var(--sixwin-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); }
+  .opt.pf.checked[data-pf="bigwin"] { background: linear-gradient(135deg, var(--bigwin-1), var(--bigwin-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28); }
+  .opt.pf.checked[data-pf="shwe"]   { background: linear-gradient(135deg, var(--shwe-1), var(--shwe-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28); }
+  .opt.pf.checked .fa-solid { color: #fff; }
 
-/* ═══════════ NOTICE / MISC ═══════════ */
-.notice { padding: 10px 14px; margin-bottom: 14px; border-radius: 5px; font-size: 13px; line-height: 1.6; }
-.notice.info { background: #ddf4ff; border: 1px solid #54aeff; color: #0550ae; }
-.notice.warn { background: #fff8c5; border: 1px solid #d4a72c; color: #7d4e00; }
-.notice.error { background: #ffebe9; border: 1px solid #ff8182; color: #82071e; }
-.notice.success { background: #dafbe1; border: 1px solid #1f883d; color: #1a7f37; }
-.identity-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #57606a; padding: 8px 14px; margin-bottom: 14px; background: #fff; border: 1px solid #d0d7de; border-radius: 5px; }
-.identity-chip b { color: #0d1117; }
-.footer { text-align: center; font-size: 12px; color: #57606a; padding: 20px 0; }
-.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: -2px; }
-@keyframes spin { to { transform: rotate(360deg); } }
+  /* ============ FORM ============ */
+  .form-group { margin-bottom: 10px; }
+  .form-group:last-child { margin-bottom: 0; }
+  .form-label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; letter-spacing: 0.02em; }
+  .form-input, .form-select {
+    width: 100%; padding: 9px 12px; font-size: 0.8rem; font-family: inherit;
+    color: var(--text); background: var(--bg-page); border: 1px solid var(--border);
+    border-radius: 11px; outline: none; font-weight: 600;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--ck-2); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13); }
+  body.dark .form-input:focus, body.dark .form-select:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15); }
+  .form-input.error { border-color: var(--bad-text); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form-hint { display: flex; align-items: center; gap: 5px; font-size: 0.66rem; font-weight: 700; color: var(--text-subtle); margin-top: 5px; }
+  .form-error { display: none; font-size: 0.66rem; font-weight: 700; color: var(--bad-text); margin-top: 5px; }
+  .form-error.active { display: block; }
+  .min-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--acc-bg); color: var(--acc-text);
+    font-size: 0.64rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .conditional-section { display: none; padding: 10px; background: var(--bg-page); border: 1px dashed var(--border); border-radius: 12px; margin-top: 8px; }
+  .conditional-section.active { display: block; animation: stepFadeUp 0.3s var(--ease) both; }
 
-/* ═══════════ ICONS ═══════════ */
-.ic { width: 1em; height: 1em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.14em; flex-shrink: 0; }
-.ic-slot { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
-.ic-slot .ic { width: 1em; height: 1em; }
-.top-nav .brand { display: inline-flex; align-items: center; gap: 7px; }
-.history-header h2 { display: inline-flex; align-items: center; gap: 8px; }
-.preview-title { display: flex; align-items: center; gap: 7px; }
-.option-label { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
-.ability-check span { display: inline-flex; align-items: center; gap: 7px; }
-.history-item .item-meta .ic { width: 12px; height: 12px; }
+  /* ============ ABILITY ROWS ============ */
+  .ability-list { display: flex; flex-direction: column; gap: 6px; }
+  .ability-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 11px; border-radius: 12px;
+    background: var(--tile-bg); border: 1px solid var(--tile-border);
+    font-size: 0.75rem; flex-wrap: wrap;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .ability-row.checked { background: var(--acc-bg); border-color: rgba(79, 70, 229, 0.30); }
+  .ability-row.dimmed { opacity: 0.55; }
+  .ab-name { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-weight: 700; color: var(--text); }
+  .ab-name .fa-solid { font-size: 0.78rem; color: var(--text-subtle); flex-shrink: 0; }
+  .ability-row.checked .ab-name .fa-solid { color: var(--acc-text); }
+  .ab-name span.lbl { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .switch-slider { position: absolute; inset: 0; background: var(--border); border-radius: 12px; cursor: pointer; transition: background 0.3s ease; }
+  .switch-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.3s var(--spring); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
+  body.dark .switch-slider::before { background: #f1f5f9; }
+  .switch input:checked + .switch-slider { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+  .switch input:checked + .switch-slider::before { transform: translateX(18px); }
+  .ability-customize { display: none; align-items: center; gap: 5px; }
+  .ability-row.checked .ability-customize { display: flex; }
+  .ability-customize input {
+    width: 62px; padding: 4px 6px; font-size: 0.7rem; font-family: inherit; text-align: center;
+    font-weight: 700; color: var(--text); background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 8px; outline: none;
+  }
+  .ability-customize input:focus { border-color: var(--ck-2); }
+  .ability-customize .suffix { font-size: 0.64rem; font-weight: 800; color: var(--text-subtle); }
+  .ability-row.with-pairs { flex-direction: column; align-items: stretch; }
+  .ability-row.with-pairs .ab-top { display: flex; align-items: center; gap: 9px; }
+  .ability-pairs-box { margin-top: 8px; padding: 9px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; }
+  .ability-row:not(.checked) .ability-pairs-box { display: none; }
+  .pair-list { display: flex; flex-direction: column; gap: 6px; }
+  .pair-row { display: flex; align-items: center; gap: 6px; padding: 5px 7px; background: var(--tile-bg); border: 1px solid var(--tile-border); border-radius: 9px; }
+  .pair-row .pair-idx { min-width: 26px; font-size: 0.64rem; font-weight: 800; color: var(--text-subtle); text-align: center; }
+  .pair-row .pair-lbl { font-size: 0.64rem; font-weight: 800; color: var(--text-muted); }
+  .pair-row input[type="number"], .pair-row select {
+    padding: 4px 6px; font-size: 0.7rem; font-family: inherit; text-align: center;
+    font-weight: 700; color: var(--text); background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 8px; outline: none;
+  }
+  .pair-row select { text-align: left; max-width: 100%; flex: 1; min-width: 0; }
+  .pair-row input:focus, .pair-row select:focus { border-color: var(--ck-2); }
+  .pair-row select .opt-disabled { color: var(--bad-text); font-weight: 700; }
+  .pair-row .pair-remove {
+    width: 24px; height: 24px; padding: 0; margin-left: auto; flex-shrink: 0;
+    font-size: 0.72rem; font-weight: 800; line-height: 1; color: var(--bad-text);
+    background: var(--bad-bg); border: none; border-radius: 8px; cursor: pointer;
+    transition: transform 0.2s var(--spring);
+  }
+  .pair-row .pair-remove:active { transform: scale(0.88); }
+  .pair-row .pair-remove:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pair-add {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
+    padding: 6px 12px; font-size: 0.68rem; font-weight: 800; font-family: inherit;
+    color: var(--acc-text); background: var(--acc-bg); border: none; border-radius: 9px; cursor: pointer;
+    transition: transform 0.2s var(--spring);
+  }
+  .pair-add:active { transform: scale(0.95); }
+  .pair-add:disabled { opacity: 0.45; cursor: not-allowed; }
+  .pair-hint { display: block; margin-top: 6px; font-size: 0.62rem; font-weight: 600; color: var(--text-subtle); line-height: 1.55; }
+  .pair-hint code { background: var(--tile-bg); padding: 1px 5px; border-radius: 4px; font-family: 'SF Mono', Consolas, monospace; color: var(--acc-text); font-size: 0.62rem; }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 11px 18px; font-size: 0.8rem; font-weight: 800; font-family: inherit;
+    border: none; border-radius: var(--r-btn); cursor: pointer;
+    transition: transform 0.25s var(--spring), box-shadow 0.25s ease, opacity 0.2s ease;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.32); }
+  .btn-danger { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28); }
+  .btn-ghost { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+  .btn-warn { background: linear-gradient(135deg, #fb923c, #ea580c); color: #fff; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28); }
+  .btn-sm { padding: 7px 12px; font-size: 0.7rem; border-radius: 10px; }
+  .btn-full { width: 100%; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; }
+
+  /* ============ RESULT / PREVIEW ============ */
+  .code-result { display: none; margin-top: 12px; padding: 14px; background: var(--ok-bg); border: 1px solid rgba(34, 197, 94, 0.4); border-radius: var(--r-card); text-align: center; animation: stepFadeUp 0.4s var(--spring) both; }
+  .code-result.active { display: block; }
+  .code-result-label { font-size: 0.66rem; font-weight: 800; color: var(--ok-text); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; }
+  .code-result-value { font-family: 'SF Mono', Consolas, Menlo, monospace; font-size: 0.86rem; font-weight: 800; color: var(--text); letter-spacing: 0.06em; padding: 11px; background: var(--bg-card); border: 1px dashed rgba(34, 197, 94, 0.55); border-radius: 11px; margin-bottom: 10px; word-break: break-all; line-height: 1.6; }
+  .code-result-note { font-size: 0.68rem; font-weight: 700; color: var(--ok-text); margin-bottom: 10px; }
+  .preview-block {
+    background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; font-family: 'SF Mono', Consolas, Menlo, monospace;
+    font-size: 0.68rem; line-height: 1.9; color: var(--text);
+    white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text;
+  }
+  .preview-block .code-highlight { background: var(--acc-bg); color: var(--acc-text); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+  .preview-block .disabled-line { color: var(--text-subtle); }
+  .preview-block .enabled-line { color: var(--ok-text); font-weight: 700; }
+
+  /* ============ LIST PAGES ============ */
+  .list-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; animation: stepFadeUp 0.5s var(--spring) 60ms both; }
+  .list-header h2 { font-size: 0.95rem; font-weight: 800; color: var(--text); display: inline-flex; align-items: center; gap: 8px; flex: 1 1 100%; }
+  .list-header h2 .fa-solid { color: var(--acc-text); font-size: 0.85rem; }
+  .list-header .count-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--acc-bg); color: var(--acc-text);
+    font-size: 0.66rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .search-box { position: relative; flex: 1 1 150px; min-width: 140px; }
+  .search-box .fa-magnifying-glass { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; color: var(--text-subtle); }
+  .search-box input {
+    width: 100%; padding: 8px 12px 8px 30px; font-size: 0.72rem; font-family: inherit;
+    font-weight: 600; color: var(--text); background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 999px; outline: none;
+  }
+  .search-box input:focus { border-color: var(--ck-2); }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 3px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; width: 100%; animation: stepFadeUp 0.5s var(--spring) 100ms both; }
+  .seg button {
+    flex: 1; min-width: 56px; padding: 7px 6px; border: none; border-radius: 999px; background: transparent;
+    color: var(--text-muted); font-family: inherit; font-size: 0.66rem; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .seg button.active { background: var(--acc-bg); color: var(--acc-text); }
+  .seg .tab-count { font-size: 0.6rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--tile-bg); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .seg button.active .tab-count { background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff; }
+
+  .qs-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  @media (min-width: 560px) { .qs-list { grid-template-columns: 1fr 1fr; } }
+  .qs-item {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-card);
+    padding: 12px 13px; cursor: pointer;
+    animation: stepFadeUp 0.45s var(--spring) both;
+    transition: transform 0.2s var(--spring), border-color 0.2s ease;
+  }
+  .qs-item:active { transform: scale(0.97); }
+  .qs-item .item-name { font-size: 0.82rem; font-weight: 800; color: var(--text); margin-bottom: 6px; word-break: break-word; }
+  .qs-item .item-code { font-family: 'SF Mono', Consolas, monospace; font-size: 0.62rem; font-weight: 700; color: var(--acc-text); background: var(--acc-bg); padding: 3px 8px; border-radius: 7px; display: inline-block; margin-bottom: 8px; word-break: break-all; line-height: 1.4; }
+  .qs-item .item-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+  .qs-item .item-meta { font-size: 0.64rem; font-weight: 700; color: var(--text-subtle); line-height: 1.7; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+  .qs-item .item-meta .fa-solid { font-size: 0.62rem; margin-right: 3px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+  .chip.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .chip.bad { background: var(--bad-bg); color: var(--bad-text); }
+  .chip.demo { background: var(--demo-bg); color: var(--demo-text); }
+  .chip.acc { background: var(--acc-bg); color: var(--acc-text); }
+  .chip.neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+  .plat-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; }
+  .plat-badge.p-ck { background: var(--ck-bg); color: var(--ck-text); }
+  .plat-badge.p-6win { background: var(--sixwin-bg); color: var(--sixwin-text); }
+  .plat-badge.p-bigwin { background: var(--bigwin-bg); color: var(--bigwin-text); }
+  .plat-badge.p-shwe { background: var(--shwe-bg); color: var(--shwe-text); }
+  .empty {
+    text-align: center; padding: 40px 16px; color: var(--text-subtle);
+    font-size: 0.75rem; font-weight: 700;
+    background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--r-card);
+    animation: stepFadeUp 0.5s var(--spring) 150ms both;
+  }
+  .empty i { font-size: 24px; margin-bottom: 10px; display: block; opacity: 0.5; }
+  .empty .sub { font-size: 0.66rem; margin-top: 5px; opacity: 0.8; }
+
+  /* ============ DETAIL ============ */
+  .detail-view { display: none; }
+  .detail-view.active { display: block; }
+  .detail-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; animation: stepFadeUp 0.5s var(--spring) 60ms both; }
+  .detail-head .info { flex: 1; min-width: 0; }
+  .detail-head .name { font-size: 0.95rem; font-weight: 800; color: var(--text); margin: 5px 0 6px; word-break: break-word; }
+  .detail-head .code-badge { font-family: 'SF Mono', Consolas, monospace; font-size: 0.64rem; font-weight: 700; color: var(--acc-text); background: var(--acc-bg); padding: 4px 10px; border-radius: 8px; display: inline-block; word-break: break-all; max-width: 100%; line-height: 1.5; }
+  .detail-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; animation: stepFadeUp 0.5s var(--spring) 100ms both; }
+
+  /* ============ SHEET (confirm) ============ */
+  .sheet-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .sheet-overlay.active { opacity: 1; pointer-events: auto; }
+  .bottom-sheet {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 901;
+    background: var(--bg-card); border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(105%); transition: transform 0.4s var(--ease);
+    max-width: 480px; margin: 0 auto;
+  }
+  .bottom-sheet.active { transform: translateY(0); }
+  .sheet-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .sheet-title .fa-solid { color: var(--bad-text); }
+  .sheet-msg { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; white-space: pre-line; }
+  .sheet-actions { display: flex; gap: 8px; }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed; top: 14px; left: 50%; z-index: 950;
+    transform: translate(-50%, 0);
+    display: flex; align-items: center; gap: 8px;
+    max-width: min(92vw, 420px);
+    padding: 9px 14px; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    font-size: 0.72rem; font-weight: 700; color: var(--text);
+    animation: toastIn 0.3s var(--spring) both;
+    pointer-events: none;
+  }
+  .toast.error { border-color: rgba(239, 68, 68, 0.4); color: var(--bad-text); }
+  .toast.success { border-color: rgba(34, 197, 94, 0.4); color: var(--ok-text); }
+
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<div class="top-nav">
-    <div class="brand"><span data-ic="bolt"></span><span data-t="brand">Member Quick Setup</span></div>
-    <div class="nav-tabs">
-        <button class="nav-tab active" data-tab="create" data-t="tab_create">Create Code</button>
-        <button class="nav-tab" data-tab="my" data-t="tab_my">My Codes</button>
-        <button class="nav-tab" data-tab="owner" data-t="tab_owner">Owner Codes</button>
+<header class="topbar">
+  <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+  <div class="brand-txt">
+    <div class="brand-title" id="appTitle">Quick SetUp Code</div>
+    <div class="brand-sub"><span class="dot" id="connDot"></span><span id="connTxt">Connected</span><span class="ver">v4</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="ptabs" id="mainTabs">
+    <button data-tab="create" class="active" data-t="tab_create">Create Code</button>
+    <button data-tab="my" data-t="tab_my">My Codes</button>
+    <button data-tab="owner" data-t="tab_owner">Premium Codes</button>
+  </nav>
+
+  <!-- ═══════════ PAGE: CREATE ═══════════ -->
+  <section class="page active" id="pageCreate">
+
+    <div class="card">
+      <div class="card-title"><span class="step-num">1</span><span class="ct-label" data-t="step_platform">Platform</span><span class="required">*</span></div>
+      <div class="opt-grid c2">
+        <label class="opt pf" data-pf="ck"><input type="radio" name="platform" value="Ck Lottery" checked><i class="fa-solid fa-star"></i><span class="lbl">Ck Lottery</span></label>
+        <label class="opt pf" data-pf="6win"><input type="radio" name="platform" value="6Win"><i class="fa-solid fa-dice"></i><span class="lbl">6Win</span></label>
+        <label class="opt pf" data-pf="bigwin"><input type="radio" name="platform" value="BigWin"><i class="fa-solid fa-coins"></i><span class="lbl">BigWin</span></label>
+        <label class="opt pf" data-pf="shwe"><input type="radio" name="platform" value="Shwe Lottery"><i class="fa-solid fa-gem"></i><span class="lbl">Shwe Lottery</span></label>
+      </div>
     </div>
-</div>
 
-<!-- ═══════════ PAGE: CREATE ═══════════ -->
-<div class="page active" id="pageCreate">
-    <div class="container">
-        <div id="authStatus" class="notice info">Connecting to Firebase...</div>
-        <div id="identityBar" class="identity-chip"></div>
-
-        <div class="main-grid">
-            <div class="form-column">
-                <div class="card">
-                    <div class="card-title"><span class="step-num">1</span><span><span data-t="step_platform">Platform</span> <span class="required">*</span></span></div>
-                    <div class="option-grid">
-                        <label class="option-item">
-                            <input type="radio" name="platform" value="Ck Lottery" checked>
-                            <span class="option-label"><span data-ic="clover"></span>Ck Lottery</span>
-                        </label>
-                        <label class="option-item">
-                            <input type="radio" name="platform" value="6Win">
-                            <span class="option-label"><span data-ic="dice"></span>6Win</span>
-                        </label>
-                        <label class="option-item">
-                            <input type="radio" name="platform" value="BigWin">
-                            <span class="option-label"><span data-ic="coins"></span>BigWin</span>
-                        </label>
-                        <label class="option-item">
-                            <input type="radio" name="platform" value="Shwe Lottery">
-                            <span class="option-label"><span data-ic="gem"></span>Shwe Lottery</span>
-                        </label>
-                    </div>
-                    <div class="form-hint" style="margin-top:8px;display:flex;align-items:flex-start;gap:6px;"><span data-ic="alert" style="margin-top:2px;"></span><span>Code prefix is picked automatically: CK- &middot; 6WIN- &middot; BW- &middot; SHWE- (each bot only accepts its own platform code).</span></div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">2</span><span><span data-t="step_name">Name</span> <span class="required">*</span></span></div>
-                    <div class="form-group">
-                        <label class="form-label" data-t="setup_name">Setup Name</label>
-                        <input type="text" class="form-input" id="nameInput" placeholder="e.g., Wingo30 S-1 Basic" maxlength="40">
-                        <span class="form-hint"></span>
-                        <div class="form-error" id="nameError">Please enter a name (max 40 chars).</div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">3</span><span data-t="step_game">Select Game</span></div>
-                    <div class="option-grid">
-                        <label class="option-item"><input type="radio" name="game" value="WinGo 30Sec" checked><span class="option-label"><span data-ic="game"></span>WinGo 30Sec</span></label>
-                        <label class="option-item"><input type="radio" name="game" value="WinGo 1Min"><span class="option-label"><span data-ic="game"></span>WinGo 1Min</span></label>
-                        <label class="option-item"><input type="radio" name="game" value="WinGo 3Min"><span class="option-label"><span data-ic="game"></span>WinGo 3Min</span></label>
-                        <label class="option-item"><input type="radio" name="game" value="WinGo 5Min"><span class="option-label"><span data-ic="game"></span>WinGo 5Min</span></label>
-                        <label class="option-item"><input type="radio" name="game" value="TRX 1Min"><span class="option-label"><span data-ic="coin"></span>TRX 1Min</span></label>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">4</span><span data-t="step_bet">Bet Amount</span></div>
-                    <div class="option-grid" style="margin-bottom:12px;">
-                        <label class="option-item"><input type="radio" name="betType" value="customize" checked><span class="option-label"><span data-ic="banknote"></span>Customize</span></label>
-                        <label class="option-item"><input type="radio" name="betType" value="riskMgmt"><span class="option-label"><span data-ic="percent"></span>Risk Mgmt</span></label>
-                        <label class="option-item"><input type="radio" name="betType" value="multiple"><span class="option-label"><span data-ic="layers"></span>Multiple</span></label>
-                    </div>
-                    <div class="conditional-section active" id="secBetCustomize">
-                        <div class="form-group">
-                            <label class="form-label" data-t="amounts_lbl">Amounts (space-separated)</label>
-                            <input type="text" class="form-input" id="betCustomizeInput" placeholder="10 20 50 100" value="10 20 50">
-                            <span class="form-hint" data-t="amounts_hint">Min 10, multiple of 10</span>
-                            <div class="form-error" id="betCustomizeError">Invalid. Min 10, multiple of 10.</div>
-                        </div>
-                    </div>
-                    <div class="conditional-section" id="secBetRisk">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" data-t="base_amount">Base Amount</label>
-                                <input type="number" class="form-input" id="riskBaseInput" value="100000" min="10000" step="10000">
-                                <span class="form-hint">Min 10,000</span>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" data-t="percentage">Percentage (%)</label>
-                                <input type="number" class="form-input" id="riskPctInput" value="5" min="1">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="conditional-section" id="secBetMultiple">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" data-t="base_amount">Base Amount</label>
-                                <input type="number" class="form-input" id="multBaseInput" value="10" min="10" step="10">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" data-t="multiplier">Multiplier (×)</label>
-                                <input type="number" class="form-input" id="multValInput" value="2" min="2">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">5</span><span data-t="step_sys">Betting System</span></div>
-                    <div class="form-group">
-                        <label class="form-label" data-t="sys_type">System Type</label>
-                        <div class="option-grid">
-                            <label class="option-item"><input type="radio" name="sysType" value="ai" checked><span class="option-label"><span data-ic="cpu"></span>AI Pattern</span></label>
-                            <label class="option-item"><input type="radio" name="sysType" value="follow"><span class="option-label"><span data-ic="repeat"></span>Follow Bet</span></label>
-                            <label class="option-item"><input type="radio" name="sysType" value="prediction"><span class="option-label"><span data-ic="wifi"></span>Prediction</span></label>
-                        </div>
-                    </div>
-                    <div class="conditional-section active" id="secAi">
-                        <div class="form-label" style="margin-bottom:8px;" data-t="select_ai">Select AI Pattern</div>
-                        <div class="option-grid">
-                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern1" checked><span class="option-label">Pattern 1</span></label>
-                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern2"><span class="option-label">Pattern 2</span></label>
-                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern3"><span class="option-label">Pattern 3</span></label>
-                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern4"><span class="option-label">Pattern 4</span></label>
-                            <label class="option-item"><input type="radio" name="aiPattern" value="pattern5"><span class="option-label">Pattern 5</span></label>
-                        </div>
-                    </div>
-                    <div class="conditional-section" id="secFollow">
-                        <div class="form-label" style="margin-bottom:8px;" data-t="select_follow">Select Follow Bet</div>
-                        <div class="option-grid">
-                            <label class="option-item"><input type="radio" name="followBet" value="bs" checked><span class="option-label">BS Follow</span></label>
-                            <label class="option-item"><input type="radio" name="followBet" value="bb"><span class="option-label">BB Follow</span></label>
-                            <label class="option-item"><input type="radio" name="followBet" value="bbs"><span class="option-label">BBS Follow</span></label>
-                            <label class="option-item"><input type="radio" name="followBet" value="bss"><span class="option-label">BSS Follow</span></label>
-                            <label class="option-item"><input type="radio" name="followBet" value="bbssbb"><span class="option-label">BBSSBB</span></label>
-                            <label class="option-item"><input type="radio" name="followBet" value="bbsbbs"><span class="option-label">BBSBBS</span></label>
-                        </div>
-                    </div>
-                    <div class="conditional-section" id="secPrediction">
-                        <div class="form-label" style="margin-bottom:8px;" data-t="select_pred">Select Prediction System</div>
-                        <div class="option-grid" id="predictionOptions"></div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">6</span><span data-t="step_ability">Ability Settings</span></div>
-                    <div class="ability-list" id="abilityList">
-                        <div class="ability-row" data-ability-row="opposite">
-                            <label class="ability-check"><input type="checkbox" data-ability="opposite"><span><span data-ic="wifi"></span>Opposite Bet</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="followOpposite">
-                            <label class="ability-check"><input type="checkbox" data-ability="followOpposite"><span><span data-ic="repeat"></span>Follow Opposite Bet</span></label>
-                            <div class="ability-customize"><input type="number" data-field="followOpposite_th" value="3" min="1" max="10"><span class="suffix">losses</span></div>
-                        </div>
-                        <div class="ability-row with-pairs" data-ability-row="loseSys">
-                            <label class="ability-check"><input type="checkbox" data-ability="loseSys"><span><span data-ic="repeat"></span>Lose Betting System</span></label>
-                            <div class="ability-pairs-box">
-                                <div class="pair-list" data-pair-list="loseSys"></div>
-                                <button type="button" class="pair-add" data-pair-add="loseSys">+ Add Pair</button>
-                                <span class="pair-hint">Format: <code>L2 C1 L3 C2</code> — Up to 10 pairs.<br>L = loss count (1-20) · C = system index from the list (1-18)<br>E.g - <code>L2 C1</code> = after 2 losses → switch to system #1 (Ai Pattern 1)</span>
-                            </div>
-                        </div>
-                        <div class="ability-row" data-ability-row="winStop">
-                            <label class="ability-check"><input type="checkbox" data-ability="winStop"><span><span data-ic="checkCircle"></span>Win Stop</span></label>
-                            <div class="ability-customize"><input type="number" data-field="winStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="loseStop">
-                            <label class="ability-check"><input type="checkbox" data-ability="loseStop"><span><span data-ic="xCircle"></span>Lose Stop</span></label>
-                            <div class="ability-customize"><input type="number" data-field="loseStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="winStreak">
-                            <label class="ability-check"><input type="checkbox" data-ability="winStreak"><span><span data-ic="trendUp"></span>Win Streak Follow</span></label>
-                            <div class="ability-customize"><input type="number" data-field="winStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="loseStreak">
-                            <label class="ability-check"><input type="checkbox" data-ability="loseStreak"><span><span data-ic="trendDown"></span>Lose Streak Follow</span></label>
-                            <div class="ability-customize"><input type="number" data-field="loseStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="streakSafe">
-                            <label class="ability-check"><input type="checkbox" data-ability="streakSafe"><span><span data-ic="shieldCheck"></span>Streak - Opposite Safe (All)</span></label>
-                            <div class="ability-customize"><span class="suffix">Master switch</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="winStreakSafe">
-                            <label class="ability-check"><input type="checkbox" data-ability="winStreakSafe"><span><span data-ic="shieldCheck"></span>Win Streak Safe</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="loseStreakSafe">
-                            <label class="ability-check"><input type="checkbox" data-ability="loseStreakSafe"><span><span data-ic="shieldCheck"></span>Lose Streak Safe</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="oppositeSafe">
-                            <label class="ability-check"><input type="checkbox" data-ability="oppositeSafe"><span><span data-ic="shieldCheck"></span>Opposite Safe</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="winProgression">
-                            <label class="ability-check"><input type="checkbox" data-ability="winProgression"><span><span data-ic="arrowUpRight"></span>Win Progression</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="safeMod">
-                            <label class="ability-check"><input type="checkbox" data-ability="safeMod"><span><span data-ic="shieldCheck"></span>Safe Mod</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row" data-ability-row="profitMod">
-                            <label class="ability-check"><input type="checkbox" data-ability="profitMod"><span><span data-ic="barChart"></span>Profit Mod</span></label>
-                            <div class="ability-customize"><span class="suffix">Enable / Disable</span></div>
-                        </div>
-                        <div class="ability-row with-pairs" data-ability-row="loseSkipped">
-                            <label class="ability-check"><input type="checkbox" data-ability="loseSkipped"><span><span data-ic="ban"></span>Lose Skipped</span></label>
-                            <div class="ability-pairs-box">
-                                <div class="pair-list" data-pair-list="loseSkipped"></div>
-                                <button type="button" class="pair-add" data-pair-add="loseSkipped">+ Add Pair</button>
-                                <span class="pair-hint">Format: <code>L2 S1 L3 S3</code> — Up to 10 pairs.<br>L = loss count (1-20) · S = skip count (1-20)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><span class="step-num">7</span><span data-t="step_code">Code Settings</span></div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-t="expiry">Expiry</label>
-                            <select class="form-select" id="expirySelect">
-                                <option value="24h" selected>24 Hours</option>
-                                <option value="7d">7 Days</option>
-                                <option value="30d">30 Days</option>
-                                <option value="none">No Expiry</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-t="usage_limit">Usage Limit</label>
-                            <select class="form-select" id="usageSelect">
-                                <option value="1">1 time</option>
-                                <option value="5" selected>5 times</option>
-                                <option value="10">10 times</option>
-                                <option value="100">100 times</option>
-                                <option value="none">Unlimited</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="btn-group">
-                    <button class="btn btn-primary btn-full" id="generateBtn" disabled><span data-ic="key"></span><span data-t="generate">Generate Code</span></button>
-                    <button class="btn btn-warning btn-full" id="saveEditBtn" style="display:none;"><span data-ic="save"></span><span data-t="save_changes">Save Changes</span></button>
-                    <button class="btn btn-secondary btn-full" id="cancelEditBtn" style="display:none;"><span data-ic="x"></span><span data-t="cancel_edit">Cancel Edit</span></button>
-                </div>
-
-                <div class="code-result" id="codeResult">
-                    <div class="code-result-label" data-t="gen_label">Generated Code</div>
-                    <div class="code-result-value" id="generatedCode">—</div>
-                    <div class="code-result-note" id="codeResultNote"></div>
-                    <div class="btn-group" style="justify-content:center;">
-                        <button class="btn btn-secondary" id="copyBtn"><span data-ic="copy"></span><span data-t="copy">Copy</span></button>
-                        <button class="btn btn-secondary" id="resetBtn"><span data-ic="refresh"></span><span data-t="new_btn">New</span></button>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="preview-column">
-                <div class="preview-panel">
-                    <div class="preview-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
-                    <div class="preview-block" id="previewBlock">Loading preview...</div>
-                    <span class="form-hint" style="display:block;margin-top:12px;" data-t="preview_hint">This is what the bot will apply after entering the code.</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+    <div class="card">
+      <div class="card-title"><span class="step-num">2</span><span class="ct-label" data-t="step_name">Name</span><span class="required">*</span></div>
+      <div class="form-group">
+        <input type="text" class="form-input" id="nameInput" placeholder="e.g., Wingo30 S-1 Basic" maxlength="40" data-t-ph="name_ph">
+        <div class="form-error" id="nameError" data-t="name_err">Please enter a name (max 40 chars).</div>
+      </div>
     </div>
-</div>
 
-<!-- ═══════════ PAGE: MY CODES ═══════════ -->
-<div class="page" id="pageMy">
-    <div class="container">
-        <div id="myListView">
-            <div class="history-header">
-                <h2><span data-ic="clock"></span><span data-t="my_codes_title">My Code History</span></h2>
-                <input type="text" class="form-input header-search" id="mySearch" placeholder="Search name or code" data-t-ph="search_ph">
-                <div class="count" id="myCount">0 codes</div>
-                <button class="btn btn-secondary btn-sm" id="myRefreshBtn"><span data-ic="refresh"></span><span data-t="refresh">Refresh</span></button>
-            </div>
-            <div class="notice info" data-t="my_hint">Codes you create are saved to YOUR history only — other users cannot see them.</div>
-            <div class="sub-tabs" id="myPlatformTabs">
-                <button class="sub-tab active" data-my-tab="all"><span data-ic="grid"></span>All <span class="tab-count" id="myTabCountAll">0</span></button>
-                <button class="sub-tab" data-my-tab="ck"><span data-ic="clover"></span>Ck <span class="tab-count" id="myTabCountCk">0</span></button>
-                <button class="sub-tab" data-my-tab="6win"><span data-ic="dice"></span>6Win <span class="tab-count" id="myTabCount6win">0</span></button>
-                <button class="sub-tab" data-my-tab="bigwin"><span data-ic="coins"></span>BigWin <span class="tab-count" id="myTabCountBigwin">0</span></button>
-                <button class="sub-tab" data-my-tab="shwe"><span data-ic="gem"></span>Shwe <span class="tab-count" id="myTabCountShwe">0</span></button>
-            </div>
-            <div class="history-list" id="myList"></div>
-            <div class="empty-history" id="myEmpty">
-                <span class="icon"><span data-ic="inbox"></span></span>
-                <div data-t="empty_my">No codes yet. Create your first code!</div>
-            </div>
-        </div>
-
-        <div class="detail-view" id="myDetailView">
-            <div class="detail-header">
-                <button class="btn btn-secondary btn-sm" id="myBackBtn"><span data-ic="arrowLeft"></span><span data-t="back">Back</span></button>
-                <div class="info">
-                    <div class="platform-badge" id="myDetailPlatform">CK</div>
-                    <div class="name" id="myDetailName">—</div>
-                    <div class="code-badge" id="myDetailCode">—</div>
-                </div>
-                <div class="detail-actions">
-                    <button class="btn btn-warning btn-sm" id="myEditBtn"><span data-ic="edit"></span><span data-t="edit">Edit</span></button>
-                    <button class="btn btn-secondary btn-sm" id="myCopyMsgBtn"><span data-ic="key"></span><span data-t="copy_msg">Copy Message</span></button>
-                    <button class="btn btn-secondary btn-sm" id="myCopyBtn"><span data-ic="copy"></span><span data-t="copy_code">Copy Code</span></button>
-                    <button class="btn btn-danger btn-sm" id="myDeleteBtn"><span data-ic="trash"></span><span data-t="delete">Delete</span></button>
-                </div>
-            </div>
-            <div class="main-grid">
-                <div>
-                    <div class="card">
-                        <div class="card-title"><span data-ic="sliders"></span><span data-t="code_settings">Code Settings</span></div>
-                        <div id="myDetailSettings" class="preview-block"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="card">
-                        <div class="card-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
-                        <div class="preview-block" id="myDetailPreview"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+    <div class="card">
+      <div class="card-title"><span class="step-num">3</span><span class="ct-label" data-t="step_game">Select Game</span></div>
+      <div class="opt-grid c2">
+        <label class="opt"><input type="radio" name="game" value="WinGo 30Sec" checked><i class="fa-solid fa-gamepad"></i><span class="lbl">WinGo 30Sec</span></label>
+        <label class="opt"><input type="radio" name="game" value="WinGo 1Min"><i class="fa-solid fa-gamepad"></i><span class="lbl">WinGo 1Min</span></label>
+        <label class="opt"><input type="radio" name="game" value="WinGo 3Min"><i class="fa-solid fa-gamepad"></i><span class="lbl">WinGo 3Min</span></label>
+        <label class="opt"><input type="radio" name="game" value="WinGo 5Min"><i class="fa-solid fa-gamepad"></i><span class="lbl">WinGo 5Min</span></label>
+        <label class="opt"><input type="radio" name="game" value="TRX 1Min"><i class="fa-solid fa-cube"></i><span class="lbl">TRX 1Min</span></label>
+      </div>
     </div>
-</div>
 
-<!-- ═══════════ PAGE: OWNER CODES ═══════════ -->
-<div class="page" id="pageOwner">
-    <div class="container">
-        <div id="ownerListView">
-            <div class="history-header">
-                <h2><span data-ic="bolt"></span><span data-t="owner_codes_title">Owner Uploaded Codes</span></h2>
-                <input type="text" class="form-input header-search" id="ownerSearch" placeholder="Search name or code" data-t-ph="search_ph">
-                <div class="count" id="ownerCount">0 codes</div>
-                <button class="btn btn-secondary btn-sm" id="ownerRefreshBtn"><span data-ic="refresh"></span><span data-t="refresh">Refresh</span></button>
-            </div>
-            <div class="notice warn" data-t="owner_note">Owner Codes are uploaded and controlled by the Owner. You can view and copy only.</div>
-            <div class="sub-tabs" id="ownerPlatformTabs">
-                <button class="sub-tab active" data-owner-tab="all"><span data-ic="grid"></span>All <span class="tab-count" id="ownerTabCountAll">0</span></button>
-                <button class="sub-tab" data-owner-tab="ck"><span data-ic="clover"></span>Ck <span class="tab-count" id="ownerTabCountCk">0</span></button>
-                <button class="sub-tab" data-owner-tab="6win"><span data-ic="dice"></span>6Win <span class="tab-count" id="ownerTabCount6win">0</span></button>
-                <button class="sub-tab" data-owner-tab="bigwin"><span data-ic="coins"></span>BigWin <span class="tab-count" id="ownerTabCountBigwin">0</span></button>
-                <button class="sub-tab" data-owner-tab="shwe"><span data-ic="gem"></span>Shwe <span class="tab-count" id="ownerTabCountShwe">0</span></button>
-            </div>
-            <div class="history-list" id="ownerList"></div>
-            <div class="empty-history" id="ownerEmpty">
-                <span class="icon"><span data-ic="inbox"></span></span>
-                <div data-t="empty_owner">No codes uploaded yet. The Owner has not shared any codes here.</div>
-            </div>
+    <div class="card">
+      <div class="card-title"><span class="step-num">4</span><span class="ct-label" data-t="step_bet">Bet Amount</span></div>
+      <div class="opt-grid c3" style="margin-bottom:4px;">
+        <label class="opt"><input type="radio" name="betType" value="customize" checked><i class="fa-solid fa-sliders"></i><span class="lbl" data-t="bet_customize">Customize</span></label>
+        <label class="opt"><input type="radio" name="betType" value="riskMgmt"><i class="fa-solid fa-percent"></i><span class="lbl" data-t="bet_risk">Risk Mgmt</span></label>
+        <label class="opt"><input type="radio" name="betType" value="multiple"><i class="fa-solid fa-layer-group"></i><span class="lbl" data-t="bet_multiple">Multiple</span></label>
+      </div>
+      <div class="conditional-section active" id="secBetCustomize">
+        <div class="form-group">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <label class="form-label" style="margin-bottom:0;" data-t="amounts_lbl">Amounts (space-separated)</label>
+            <span class="min-chip" id="minChipCustomize"><i class="fa-solid fa-circle-info"></i><span></span></span>
+          </div>
+          <input type="text" class="form-input" id="betCustomizeInput" placeholder="10000 20000 50000" value="10000 20000 50000" inputmode="numeric">
+          <div class="form-error" id="betCustomizeError"></div>
         </div>
-
-        <div class="detail-view" id="ownerDetailView">
-            <div class="detail-header">
-                <button class="btn btn-secondary btn-sm" id="ownerBackBtn"><span data-ic="arrowLeft"></span><span data-t="back">Back</span></button>
-                <div class="info">
-                    <div class="platform-badge" id="ownerDetailPlatform">CK</div>
-                    <div class="name" id="ownerDetailName">—</div>
-                    <div class="code-badge" id="ownerDetailCode">—</div>
-                </div>
-                <div class="detail-actions">
-                    <button class="btn btn-secondary btn-sm" id="ownerCopyMsgBtn"><span data-ic="key"></span><span data-t="copy_msg">Copy Message</span></button>
-                    <button class="btn btn-secondary btn-sm" id="ownerCopyBtn"><span data-ic="copy"></span><span data-t="copy_code">Copy Code</span></button>
-                </div>
-            </div>
-            <div class="main-grid">
-                <div>
-                    <div class="card">
-                        <div class="card-title"><span data-ic="sliders"></span><span data-t="code_settings">Code Settings</span></div>
-                        <div id="ownerDetailSettings" class="preview-block"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="card">
-                        <div class="card-title"><span data-ic="chart"></span><span data-t="live_preview">Live Preview</span></div>
-                        <div class="preview-block" id="ownerDetailPreview"></div>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="conditional-section" id="secBetRisk">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-t="base_amount">Base Amount</span> · <span id="riskMinInline"></span></label>
+            <input type="number" class="form-input" id="riskBaseInput" value="10000" min="10000" step="1000" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-t="percentage">Percentage (%)</label>
+            <input type="number" class="form-input" id="riskPctInput" value="5" min="1" max="100" inputmode="numeric">
+            <div class="form-error" id="riskBaseError"></div>
+          </div>
         </div>
-        <div class="footer" data-t="footer_member">Member Quick Setup Code</div>
+        <span class="min-chip" id="minChipRisk"><i class="fa-solid fa-circle-info"></i><span></span></span>
+      </div>
+      <div class="conditional-section" id="secBetMultiple">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-t="base_amount">Base Amount</span> · <span id="multMinInline"></span></label>
+            <input type="number" class="form-input" id="multBaseInput" value="10000" min="10000" step="1000" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-t="multiplier">Multiplier (×)</label>
+            <input type="number" class="form-input" id="multValInput" value="2" min="2" inputmode="numeric">
+            <div class="form-error" id="multBaseError"></div>
+          </div>
+        </div>
+        <span class="min-chip" id="minChipMultiple"><i class="fa-solid fa-circle-info"></i><span></span></span>
+      </div>
     </div>
-</div>
 
-<!-- ═══════════ FIREBASE SDK (Compat) ═══════════ -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <div class="card">
+      <div class="card-title"><span class="step-num">5</span><span class="ct-label" data-t="step_sys">Betting System</span></div>
+      <div class="opt-grid c3" style="margin-bottom:4px;">
+        <label class="opt"><input type="radio" name="sysType" value="ai" checked><i class="fa-solid fa-microchip"></i><span class="lbl" data-t="sys_ai">AI Pattern</span></label>
+        <label class="opt"><input type="radio" name="sysType" value="follow"><i class="fa-solid fa-repeat"></i><span class="lbl" data-t="sys_follow">Follow Bet</span></label>
+        <label class="opt"><input type="radio" name="sysType" value="prediction"><i class="fa-solid fa-tower-broadcast"></i><span class="lbl" data-t="sys_pred">Prediction</span></label>
+      </div>
+      <div class="conditional-section active" id="secAi">
+        <div class="form-label" style="margin-bottom:7px;" data-t="select_ai">Select AI Pattern</div>
+        <div class="opt-grid c3">
+          <label class="opt"><input type="radio" name="aiPattern" value="pattern1" checked><span class="lbl">Pattern 1</span></label>
+          <label class="opt"><input type="radio" name="aiPattern" value="pattern2"><span class="lbl">Pattern 2</span></label>
+          <label class="opt"><input type="radio" name="aiPattern" value="pattern3"><span class="lbl">Pattern 3</span></label>
+          <label class="opt"><input type="radio" name="aiPattern" value="pattern4"><span class="lbl">Pattern 4</span></label>
+          <label class="opt"><input type="radio" name="aiPattern" value="pattern5"><span class="lbl">Pattern 5</span></label>
+        </div>
+      </div>
+      <div class="conditional-section" id="secFollow">
+        <div class="form-label" style="margin-bottom:7px;" data-t="select_follow">Select Follow Bet</div>
+        <div class="opt-grid c3">
+          <label class="opt"><input type="radio" name="followBet" value="bs" checked><span class="lbl">BS</span></label>
+          <label class="opt"><input type="radio" name="followBet" value="bb"><span class="lbl">BB</span></label>
+          <label class="opt"><input type="radio" name="followBet" value="bbs"><span class="lbl">BBS</span></label>
+          <label class="opt"><input type="radio" name="followBet" value="bss"><span class="lbl">BSS</span></label>
+          <label class="opt"><input type="radio" name="followBet" value="bbssbb"><span class="lbl">BBSSBB</span></label>
+          <label class="opt"><input type="radio" name="followBet" value="bbsbbs"><span class="lbl">BBSBBS</span></label>
+        </div>
+      </div>
+      <div class="conditional-section" id="secPrediction">
+        <div class="form-label" style="margin-bottom:7px;" data-t="select_pred">Select Prediction System</div>
+        <div class="opt-grid c2" id="predictionOptions"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="step-num">6</span><span class="ct-label" data-t="step_ability">Ability Settings</span></div>
+      <div class="ability-list" id="abilityList">
+        <div class="ability-row" data-ability-row="opposite">
+          <div class="ab-name"><i class="fa-solid fa-right-left"></i><span class="lbl">Opposite Bet</span></div>
+          <label class="switch"><input type="checkbox" data-ability="opposite"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="followOpposite">
+          <div class="ab-name"><i class="fa-solid fa-repeat"></i><span class="lbl">Follow Opposite Bet</span></div>
+          <div class="ability-customize"><input type="number" data-field="followOpposite_th" value="3" min="1" max="10"><span class="suffix" data-t="suffix_losses">losses</span></div>
+          <label class="switch"><input type="checkbox" data-ability="followOpposite"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row with-pairs" data-ability-row="loseSys">
+          <div class="ab-top">
+            <div class="ab-name"><i class="fa-solid fa-repeat"></i><span class="lbl">Lose Betting System</span></div>
+            <label class="switch"><input type="checkbox" data-ability="loseSys"><span class="switch-slider"></span></label>
+          </div>
+          <div class="ability-pairs-box">
+            <div class="pair-list" data-pair-list="loseSys"></div>
+            <button type="button" class="pair-add" data-pair-add="loseSys"><i class="fa-solid fa-plus"></i><span data-t="add_pair">Add Pair</span></button>
+            <span class="pair-hint">Format: <code>L2 C1 L3 C2</code> — Up to 10 pairs.<br>L = loss count (1-20) · C = system index from the list (1-18)<br>E.g - <code>L2 C1</code> = after 2 losses → switch to system #1 (Ai Pattern 1)</span>
+          </div>
+        </div>
+        <div class="ability-row" data-ability-row="winStop">
+          <div class="ab-name"><i class="fa-solid fa-circle-check"></i><span class="lbl">Win Stop</span></div>
+          <div class="ability-customize"><input type="number" data-field="winStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
+          <label class="switch"><input type="checkbox" data-ability="winStop"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="loseStop">
+          <div class="ab-name"><i class="fa-solid fa-circle-xmark"></i><span class="lbl">Lose Stop</span></div>
+          <div class="ability-customize"><input type="number" data-field="loseStop_amt" value="5000" min="0" step="100"><span class="suffix">K</span></div>
+          <label class="switch"><input type="checkbox" data-ability="loseStop"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="winStreak">
+          <div class="ab-name"><i class="fa-solid fa-arrow-trend-up"></i><span class="lbl">Win Streak Follow</span></div>
+          <div class="ability-customize"><input type="number" data-field="winStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
+          <label class="switch"><input type="checkbox" data-ability="winStreak"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="loseStreak">
+          <div class="ab-name"><i class="fa-solid fa-arrow-trend-down"></i><span class="lbl">Lose Streak Follow</span></div>
+          <div class="ability-customize"><input type="number" data-field="loseStreak_th" value="3" min="1" max="5"><span class="suffix">Th</span></div>
+          <label class="switch"><input type="checkbox" data-ability="loseStreak"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="streakSafe">
+          <div class="ab-name"><i class="fa-solid fa-shield-halved"></i><span class="lbl">Streak - Opposite Safe (All)</span></div>
+          <label class="switch"><input type="checkbox" data-ability="streakSafe"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="winStreakSafe">
+          <div class="ab-name"><i class="fa-solid fa-shield-halved"></i><span class="lbl">Win Streak Safe</span></div>
+          <label class="switch"><input type="checkbox" data-ability="winStreakSafe"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="loseStreakSafe">
+          <div class="ab-name"><i class="fa-solid fa-shield-halved"></i><span class="lbl">Lose Streak Safe</span></div>
+          <label class="switch"><input type="checkbox" data-ability="loseStreakSafe"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="oppositeSafe">
+          <div class="ab-name"><i class="fa-solid fa-shield-halved"></i><span class="lbl">Opposite Safe</span></div>
+          <label class="switch"><input type="checkbox" data-ability="oppositeSafe"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="winProgression">
+          <div class="ab-name"><i class="fa-solid fa-chart-line"></i><span class="lbl">Win Progression</span></div>
+          <label class="switch"><input type="checkbox" data-ability="winProgression"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="safeMod">
+          <div class="ab-name"><i class="fa-solid fa-lock"></i><span class="lbl">Safe Mod</span></div>
+          <label class="switch"><input type="checkbox" data-ability="safeMod"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row" data-ability-row="profitMod">
+          <div class="ab-name"><i class="fa-solid fa-sack-dollar"></i><span class="lbl">Profit Mod</span></div>
+          <label class="switch"><input type="checkbox" data-ability="profitMod"><span class="switch-slider"></span></label>
+        </div>
+        <div class="ability-row with-pairs" data-ability-row="loseSkipped">
+          <div class="ab-top">
+            <div class="ab-name"><i class="fa-solid fa-forward"></i><span class="lbl">Lose Skipped</span></div>
+            <label class="switch"><input type="checkbox" data-ability="loseSkipped"><span class="switch-slider"></span></label>
+          </div>
+          <div class="ability-pairs-box">
+            <div class="pair-list" data-pair-list="loseSkipped"></div>
+            <button type="button" class="pair-add" data-pair-add="loseSkipped"><i class="fa-solid fa-plus"></i><span data-t="add_pair">Add Pair</span></button>
+            <span class="pair-hint">Format: <code>L2 S1 L3 S3</code> — Up to 10 pairs.<br>L = loss count (1-20) · S = skip count (1-20)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="step-num">7</span><span class="ct-label" data-t="step_code">Code Settings</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" data-t="expiry">Expiry</label>
+          <select class="form-select" id="expirySelect">
+            <option value="24h" selected>24 Hours</option>
+            <option value="7d">7 Days</option>
+            <option value="30d">30 Days</option>
+            <option value="none">No Expiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-t="usage_limit">Usage Limit</label>
+          <select class="form-select" id="usageSelect">
+            <option value="1">1 time</option>
+            <option value="5" selected>5 times</option>
+            <option value="10">10 times</option>
+            <option value="100">100 times</option>
+            <option value="none">Unlimited</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-chart-line"></i><span class="ct-label" data-t="live_preview">Live Preview</span></div>
+      <div class="preview-block" id="previewBlock">Loading preview...</div>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="generateBtn" disabled style="margin-top:2px;"><i class="fa-solid fa-key"></i><span data-t="generate">Generate Code</span></button>
+    <button class="btn btn-warn btn-full hidden" id="saveEditBtn" style="margin-top:8px;"><i class="fa-solid fa-floppy-disk"></i><span data-t="save_changes">Save Changes</span></button>
+    <button class="btn btn-ghost btn-full hidden" id="cancelEditBtn" style="margin-top:8px;"><i class="fa-solid fa-xmark"></i><span data-t="cancel_edit">Cancel Edit</span></button>
+    <div id="editingNote" class="form-hint hidden" style="justify-content:center;margin-top:8px;"><i class="fa-solid fa-pen"></i><span data-t="editing_hint">Editing existing code — press Save Changes to update it.</span></div>
+
+    <div class="code-result" id="codeResult">
+      <div class="code-result-label" data-t="gen_label">Generated Code</div>
+      <div class="code-result-value" id="generatedCode">—</div>
+      <div class="code-result-note" id="codeResultNote"></div>
+      <div class="btn-group" style="justify-content:center;">
+        <button class="btn btn-ghost btn-sm" id="copyBtn"><i class="fa-solid fa-copy"></i><span data-t="copy">Copy</span></button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn"><i class="fa-solid fa-rotate-right"></i><span data-t="new_btn">New</span></button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════ PAGE: MY CODES ═══════════ -->
+  <section class="page" id="pageMy">
+    <div id="myListView">
+      <div class="list-header">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i><span data-t="my_codes_title">My Code History</span></h2>
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="mySearch" placeholder="Search name or code" data-t-ph="search_ph"></div>
+        <span class="count-chip" id="myCount">0</span>
+        <button class="btn btn-ghost btn-sm" id="myRefreshBtn"><i class="fa-solid fa-rotate-right"></i><span data-t="refresh">Refresh</span></button>
+      </div>
+      <div class="seg" id="myPlatformTabs">
+        <button class="active" data-my-tab="all"><i class="fa-solid fa-table-cells"></i><span data-t="f_all">All</span><span class="tab-count" id="myTabCountAll">0</span></button>
+        <button data-my-tab="ck"><span>Ck</span><span class="tab-count" id="myTabCountCk">0</span></button>
+        <button data-my-tab="6win"><span>6Win</span><span class="tab-count" id="myTabCount6win">0</span></button>
+        <button data-my-tab="bigwin"><span>BigWin</span><span class="tab-count" id="myTabCountBigwin">0</span></button>
+        <button data-my-tab="shwe"><span>Shwe</span><span class="tab-count" id="myTabCountShwe">0</span></button>
+      </div>
+      <div class="qs-list" id="myList"></div>
+      <div class="empty" id="myEmpty">
+        <i class="fa-solid fa-inbox"></i>
+        <div data-t="empty_my">No codes yet. Create your first code!</div>
+      </div>
+    </div>
+
+    <div class="detail-view" id="myDetailView">
+      <div class="detail-head">
+        <button class="btn btn-ghost btn-sm" id="myBackBtn"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="info">
+          <span class="plat-badge p-ck" id="myDetailPlatform">CK</span>
+          <div class="name" id="myDetailName">—</div>
+          <div class="code-badge" id="myDetailCode">—</div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-warn btn-sm" id="myEditBtn"><i class="fa-solid fa-pen"></i><span data-t="edit">Edit</span></button>
+        <button class="btn btn-ghost btn-sm" id="myCopyMsgBtn"><i class="fa-solid fa-key"></i><span data-t="copy_msg">Copy Message</span></button>
+        <button class="btn btn-ghost btn-sm" id="myCopyBtn"><i class="fa-solid fa-copy"></i><span data-t="copy_code">Copy Code</span></button>
+        <button class="btn btn-danger btn-sm" id="myDeleteBtn"><i class="fa-solid fa-trash"></i><span data-t="delete">Delete</span></button>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-sliders"></i><span class="ct-label" data-t="code_settings">Code Settings</span></div>
+        <div id="myDetailSettings" class="preview-block"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-chart-line"></i><span class="ct-label" data-t="live_preview">Live Preview</span></div>
+        <div class="preview-block" id="myDetailPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PAGE: PREMIUM CODES ═══════════ -->
+  <section class="page" id="pageOwner">
+    <div id="ownerListView">
+      <div class="list-header">
+        <h2><i class="fa-solid fa-crown"></i><span data-t="owner_codes_title">Premium Codes</span></h2>
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="ownerSearch" placeholder="Search name or code" data-t-ph="search_ph"></div>
+        <span class="count-chip" id="ownerCount">0</span>
+        <button class="btn btn-ghost btn-sm" id="ownerRefreshBtn"><i class="fa-solid fa-rotate-right"></i><span data-t="refresh">Refresh</span></button>
+      </div>
+      <div class="seg" id="ownerPlatformTabs">
+        <button class="active" data-owner-tab="all"><i class="fa-solid fa-table-cells"></i><span data-t="f_all">All</span><span class="tab-count" id="ownerTabCountAll">0</span></button>
+        <button data-owner-tab="ck"><span>Ck</span><span class="tab-count" id="ownerTabCountCk">0</span></button>
+        <button data-owner-tab="6win"><span>6Win</span><span class="tab-count" id="ownerTabCount6win">0</span></button>
+        <button data-owner-tab="bigwin"><span>BigWin</span><span class="tab-count" id="ownerTabCountBigwin">0</span></button>
+        <button data-owner-tab="shwe"><span>Shwe</span><span class="tab-count" id="ownerTabCountShwe">0</span></button>
+      </div>
+      <div class="qs-list" id="ownerList"></div>
+      <div class="empty" id="ownerEmpty">
+        <i class="fa-solid fa-crown"></i>
+        <div data-t="empty_owner">No premium codes yet.</div>
+      </div>
+    </div>
+
+    <div class="detail-view" id="ownerDetailView">
+      <div class="detail-head">
+        <button class="btn btn-ghost btn-sm" id="ownerBackBtn"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="info">
+          <span class="plat-badge p-ck" id="ownerDetailPlatform">CK</span>
+          <div class="name" id="ownerDetailName">—</div>
+          <div class="code-badge" id="ownerDetailCode">—</div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-ghost btn-sm" id="ownerCopyMsgBtn"><i class="fa-solid fa-key"></i><span data-t="copy_msg">Copy Message</span></button>
+        <button class="btn btn-ghost btn-sm" id="ownerCopyBtn"><i class="fa-solid fa-copy"></i><span data-t="copy_code">Copy Code</span></button>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-sliders"></i><span class="ct-label" data-t="code_settings">Code Settings</span></div>
+        <div id="ownerDetailSettings" class="preview-block"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-chart-line"></i><span class="ct-label" data-t="live_preview">Live Preview</span></div>
+        <div class="preview-block" id="ownerDetailPreview"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- confirm sheet + toast -->
+<div class="sheet-overlay" id="sheetOverlay"></div>
+<div class="bottom-sheet" id="confirmSheet">
+  <div class="sheet-title"><i class="fa-solid fa-triangle-exclamation"></i><span id="sheetTitle">Delete</span></div>
+  <div class="sheet-msg" id="sheetMsg"></div>
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" id="sheetCancel" style="flex:1;" data-t="sheet_cancel">Cancel</button>
+    <button class="btn btn-danger" id="sheetOk" style="flex:1;" data-t="delete">Delete</button>
+  </div>
+</div>
 
 <script>
 /* ═══════════════════════════════════════════════════════
@@ -664,27 +770,51 @@ function getFirebaseRootForCode(codeId) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   LANGUAGE — EN / MM (synced with the app via app-sync)
-   Preview texts and bot messages stay in English, exactly
-   like the Owner generator (the bots show English text).
+   BET AMOUNT MINIMUMS — per platform / game
+   Ck Lottery : WinGo 10,000 / TRX 100,000
+   6Win       : WinGo 100,000 / TRX 100,000
+   BigWin     : WinGo 10,000 / TRX 10,000
+   Shwe       : WinGo 10,000 / TRX 10,000
+   ═══════════════════════════════════════════════════════ */
+const BET_MIN = {
+    'Ck Lottery':   { wingo: 10000,  trx: 100000 },
+    '6Win':         { wingo: 100000, trx: 100000 },
+    'BigWin':       { wingo: 10000,  trx: 10000 },
+    'Shwe Lottery': { wingo: 10000,  trx: 10000 }
+};
+function isTrxGame(game) { return String(game || '').toUpperCase().indexOf('TRX') === 0; }
+function getBetMin(platform, game) {
+    const m = BET_MIN[platform] || BET_MIN['Ck Lottery'];
+    return isTrxGame(game) ? m.trx : m.wingo;
+}
+function fmtGroup(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+/* ═══════════════════════════════════════════════════════
+   LANGUAGE — EN / MM (follows the app: app-sync + appLang)
+   Preview texts and bot messages stay in English (the bots
+   show English text). UI numbers use Myanmar digits in mm.
    ═══════════════════════════════════════════════════════ */
 const T = {
     en: {
-        brand: 'Member Quick Setup', tab_create: 'Create Code', tab_my: 'My Codes', tab_owner: 'Owner Codes',
-        auth_connecting: 'Connecting to Firebase...',
-        auth_ok: 'Connected to Firebase',
-        auth_error: 'Firebase error: ',
+        app_title: 'Quick SetUp Code', conn_on: 'Connected', conn_off: 'Offline',
+        tab_create: 'Create Code', tab_my: 'My Codes', tab_owner: 'Premium Codes',
         identity_member: 'Member ID',
-        identity_guest: 'Guest device — history is stored only on this device',
-        my_codes_title: 'My Code History', owner_codes_title: 'Owner Uploaded Codes',
-        search_ph: 'Search name or code',
+        my_codes_title: 'My Code History', owner_codes_title: 'Premium Codes',
+        search_ph: 'Search name or code', f_all: 'All',
+        name_ph: 'e.g., Wingo30 S-1 Basic',
         step_platform: 'Platform', step_name: 'Name', step_game: 'Select Game', step_bet: 'Bet Amount',
         step_sys: 'Betting System', step_ability: 'Ability Settings', step_code: 'Code Settings',
-        setup_name: 'Setup Name', name_err: 'Please enter a name (max 40 chars).',
-        amounts_lbl: 'Amounts (space-separated)', amounts_hint: 'Min 10, multiple of 10', amounts_err: 'Invalid. Min 10, multiple of 10.',
+        bet_customize: 'Customize', bet_risk: 'Risk Mgmt', bet_multiple: 'Multiple',
+        sys_ai: 'AI Pattern', sys_follow: 'Follow Bet', sys_pred: 'Prediction',
+        name_err: 'Please enter a name (max 40 chars).',
+        amounts_lbl: 'Amounts (space-separated)',
+        min_lbl: 'Min', game_lbl: 'Game',
+        err_customize_a: 'Every amount must be at least', err_customize_b: '(multiples of 10).',
+        err_base_a: 'Base Amount must be at least',
         base_amount: 'Base Amount', percentage: 'Percentage (%)', multiplier: 'Multiplier (×)',
-        sys_type: 'System Type', select_ai: 'Select AI Pattern', select_follow: 'Select Follow Bet', select_pred: 'Select Prediction System',
+        select_ai: 'Select AI Pattern', select_follow: 'Select Follow Bet', select_pred: 'Select Prediction System',
         no_pred_a: 'No prediction available for', no_pred_b: 'on',
+        suffix_losses: 'losses', add_pair: 'Add Pair',
         expiry: 'Expiry', usage_limit: 'Usage Limit',
         expiry24: '24 Hours', expiry7: '7 Days', expiry30: '30 Days', expiryNone: 'No Expiry',
         use1: '1 time', use5: '5 times', use10: '10 times', use100: '100 times', useUnlimited: 'Unlimited',
@@ -693,39 +823,42 @@ const T = {
         copy_code: 'Copy Code', copy_msg: 'Copy Message',
         gen_label: 'Generated Code', saved_note: 'Saved to My Codes — you can edit or delete it anytime.',
         live_preview: 'Live Preview', code_settings: 'Code Settings',
-        preview_hint: 'This is what the bot will apply after entering the code.',
-        my_hint: 'Codes you create are saved to YOUR history only — other users cannot see them.',
-        owner_note: 'Owner Codes are uploaded and controlled by the Owner. You can view and copy only.',
         empty_my: 'No codes yet. Create your first code!',
-        empty_owner: 'No codes uploaded yet. The Owner has not shared any codes here.',
+        empty_owner: 'No premium codes yet.',
+        confirm_title: 'Delete Code',
         confirm_delete: 'Delete this code?\n\nThis removes it from the system and the bot will reject it. Cannot be undone.',
         deleted_note: 'The code has been removed. The bot will no longer accept it.',
-        loading: 'Loading...',
         load_fail: 'Failed to load: ',
         load_fail_hint: 'Check your internet connection and press Refresh.',
         codes_one: 'code', codes_many: 'codes',
         st_active: 'Active', st_expired: 'Expired', st_revoked: 'Revoked', st_deleted: 'Deleted',
-        st_limit: 'Limit',
+        st_limit: 'Limit', premium_tag: 'Premium',
         fb_missing: 'Saved locally, but not found in the system anymore (deleted).',
-        confirm_title_ok: 'OK',
-        editing_hint: 'Editing existing code — press Save Changes to update it.'
+        sheet_cancel: 'Cancel',
+        editing_hint: 'Editing existing code — press Save Changes to update it.',
+        fb_not_ready: 'Firebase is not connected yet.',
+        err_generic: 'Error: '
     },
     mm: {
-        brand: 'Member Quick Setup', tab_create: 'Code အသစ်ထုတ်ရန်', tab_my: 'ကိုယ့် Code များ', tab_owner: 'Owner Code များ',
-        auth_connecting: 'Firebase ကို ချိတ်ဆက်နေသည်...',
-        auth_ok: 'Firebase ချိတ်ဆက်ပြီးပါပြီ',
-        auth_error: 'Firebase အမှား: ',
+        app_title: 'Quick SetUp Code ထုတ်ရန်', conn_on: 'ချိတ်ဆက်ပြီး', conn_off: 'ချိတ်ဆက်မှု မရှိ',
+        tab_create: 'Code အသစ်ထုတ်ရန်', tab_my: 'ကိုယ့် Code များ', tab_owner: 'Premium Code များ',
         identity_member: 'အဖွဲ့ဝင် ID',
-        identity_guest: 'ဧည့်သည် စက် — မှတ်တမ်းကို ဒီစက်ထဲမှာသာ သိမ်းဆည်းထားပါမယ်',
-        my_codes_title: 'ကိုယ့် Code မှတ်တမ်း', owner_codes_title: 'Owner ထည့်ပေးထားသော Code များ',
-        search_ph: 'အမည် သို့မဟုတ် Code ဖြင့် ရှာပါ',
+        my_codes_title: 'ကိုယ့် Code မှတ်တမ်း', owner_codes_title: 'Premium Code များ',
+        search_ph: 'အမည် သို့မဟုတ် Code ဖြင့် ရှာပါ', f_all: 'အားလုံး',
+        name_ph: 'ဥပမာ - Wingo30 S-1 Basic',
         step_platform: 'ပလက်ဖောင်း', step_name: 'အမည်', step_game: 'ဂိမ်း ရွေးပါ', step_bet: 'လောင်းကြေး ပမာဏ',
         step_sys: 'လောင်းကြေး စနစ်', step_ability: 'Ability ဆက်တင်များ', step_code: 'Code ဆက်တင်များ',
-        setup_name: 'Code အမည်', name_err: 'အမည် ထည့်ပါ (စာလုံး ၄၀ အတွင်း)။',
-        amounts_lbl: 'ပမာဏများ (ကွက်လပ်ဖြင့် ခြားပါ)', amounts_hint: 'အနည်းဆုံး ၁၀၊ ၁၀ ဖြင့် စားရလဒ် 〇။', amounts_err: 'မမှန်ပါ။ အနည်းဆုံး ၁၀၊ ၁၀ ဖြင့် စားရလဒ် 〇 ဖြစ်ရမည်။',
+        bet_customize: 'စိတ်ကြိုက်', bet_risk: 'Risk Mgmt', bet_multiple: 'မြှောက်လောင်း',
+        sys_ai: 'AI Pattern', sys_follow: 'Follow Bet', sys_pred: 'Prediction',
+        name_err: 'အမည် ထည့်ပါ (စာလုံး ၄၀ အတွင်း)။',
+        amounts_lbl: 'ပမာဏများ (ကွက်လပ်ဖြင့် ခြားပါ)',
+        min_lbl: 'အနည်းဆုံး', game_lbl: 'ဂိမ်း',
+        err_customize_a: 'ပမာဏတိုင်း အနည်းဆုံး', err_customize_b: '(၁၀ စုံ) ဖြစ်ရမည်။',
+        err_base_a: 'အခြေခံ ပမာဏသည် အနည်းဆုံး',
         base_amount: 'အခြေခံ ပမာဏ', percentage: 'ရာခိုင်နှုန်း (%)', multiplier: 'မြှောက်လောင်း (×)',
-        sys_type: 'စနစ် အမျိုးအစား', select_ai: 'AI Pattern ရွေးပါ', select_follow: 'Follow Bet ရွေးပါ', select_pred: 'Prediction စနစ် ရွေးပါ',
+        select_ai: 'AI Pattern ရွေးပါ', select_follow: 'Follow Bet ရွေးပါ', select_pred: 'Prediction စနစ် ရွေးပါ',
         no_pred_a: 'ရွေးချယ်လို့ မရပါ —', no_pred_b: 'အတွက် prediction မရှိပါ',
+        suffix_losses: 'ရှုံး', add_pair: 'Pair ထည့်ရန်',
         expiry: 'သက်တမ်းကုန်', usage_limit: 'အသုံးပြုနိုင်စွမ်း',
         expiry24: '၂၄ နာရီ', expiry7: '၇ ရက်', expiry30: '၃၀ ရက်', expiryNone: 'သက်တမ်း မကုန်',
         use1: '၁ ခါ', use5: '၅ ခါ', use10: '၁၀ ခါ', use100: '၁၀၀ ခါ', useUnlimited: 'အကန့်အသတ် မရှိ',
@@ -734,34 +867,39 @@ const T = {
         copy_code: 'Code ကူးယူ', copy_msg: 'Message ကူးယူ',
         gen_label: 'ထုတ်ပြီး Code', saved_note: 'ကိုယ့် Code များထဲ သိမ်းပြီးပါပြီ — အချိန်မရွေး ပြင်ဆင်/ဖျက်နိုင်ပါတယ်။',
         live_preview: 'ခြုံငုံသုံးသပ်ချက်', code_settings: 'Code ဆက်တင်များ',
-        preview_hint: 'Code ထည့်ပြီးပါက Bot မှ လိုက်နာမည့် ဆက်တင်များ ဖြစ်ပါသည်။',
-        my_hint: 'သင်ထုတ်တဲ့ Code တွေဟာ သင့်မှတ်တမ်းထဲမှာသာ ပါဝင်ပါမယ် — တခြား User တွေမမြင်ရပါ။',
-        owner_note: 'Owner Code များကို Owner မှ ထည့်ပေးပြီး ထိန်းချုပ်ထားပါသည်။ ကြည့်ရှု/ကူးယူသာ လုပ်နိုင်ပါသည်။',
         empty_my: 'Code မရှိသေးပါ။ ပထမဆုံး Code တစ်ခု ထုတ်လိုက်ပါ!',
-        empty_owner: 'Owner က Code မထည့်ပေးသေးပါ။',
+        empty_owner: 'Premium Code မရှိသေးပါ။',
+        confirm_title: 'Code ဖျက်မည်',
         confirm_delete: 'ဒီ Code ကို ဖျက်မှာလား?\n\nစနစ်ထဲမှ ပြန်ဖျက်မည်ဖြစ်ပြီး Bot က လက်ခံမည် မဟုတ်ပါ။ ပြန်ရနိုင်မည် မဟုတ်ပါ။',
         deleted_note: 'Code ကို ဖျက်ပြီးပါပြီ။ Bot မှ နောက်ထပ် လက်ခံမည် မဟုတ်ပါ။',
-        loading: 'Loading...',
         load_fail: 'Load မအောင်မြင်ပါ: ',
         load_fail_hint: 'အင်တာနက် ချိတ်ဆက်မှု စစ်ပြီး Refresh နှိပ်ပါ။',
         codes_one: 'code', codes_many: 'code',
         st_active: 'Active', st_expired: 'Expired', st_revoked: 'Revoked', st_deleted: 'Deleted',
-        st_limit: 'Limit',
+        st_limit: 'Limit', premium_tag: 'Premium',
         fb_missing: 'ဒီစက်ထဲ သိမ်းထားသော်လည်း စနစ်ထဲမှ ပျက်သွားပါပြီ (ဖျက်ထားသည်)။',
-        confirm_title_ok: 'OK',
-        editing_hint: 'ရှိပြီးသား Code ကို ပြင်ဆင်နေပါသည် — ပြင်ဆင်ချက် သိမ်းမည် နှိပ်ပါ။'
+        sheet_cancel: 'ပယ်ဖျက်',
+        editing_hint: 'ရှိပြီးသား Code ကို ပြင်ဆင်နေပါသည် — ပြင်ဆင်ချက် သိမ်းမည် နှိပ်ပါ။',
+        fb_not_ready: 'Firebase ချိတ်ဆက်မှု မရှိသေးပါ။',
+        err_generic: 'အမှား - '
     }
 };
 
+const MM_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+function toMmNum(str) { return String(str).replace(/[0-9]/g, d => MM_DIGITS[+d]); }
+function num(s) { return lang === 'mm' ? toMmNum(s) : String(s); }
 let lang = 'en';
-function tr(key) { return (T[lang] && T[lang][key]) || T.en[key] || key; }
-function setLang(l, save) {
+function tr(key) { return (T[lang] && T[lang][key] !== undefined) ? T[lang][key] : (T.en[key] || key); }
+function setLang(l) {
     lang = (l === 'mm') ? 'mm' : 'en';
-    if (save) { try { localStorage.setItem('memberQSLang', lang); } catch (e) {} }
     applyLang();
 }
 function applyLang() {
     document.body.classList.toggle('lang-mm', lang === 'mm');
+    document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
+    document.title = tr('app_title');
+    const tEl = document.getElementById('appTitle');
+    if (tEl) tEl.textContent = tr('app_title');
     document.querySelectorAll('[data-t]').forEach(el => {
         const v = T[lang][el.getAttribute('data-t')];
         if (v != null) el.textContent = v;
@@ -770,16 +908,15 @@ function applyLang() {
         const v = T[lang][el.getAttribute('data-t-ph')];
         if (v != null) el.placeholder = v;
     });
-    ['expirySelect'].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        const cur = sel.value;
-        sel.options[0].textContent = tr('expiry24');
-        sel.options[1].textContent = tr('expiry7');
-        sel.options[2].textContent = tr('expiry30');
-        sel.options[3].textContent = tr('expiryNone');
-        sel.value = cur;
-    });
+    const esel = document.getElementById('expirySelect');
+    if (esel) {
+        const cur = esel.value;
+        esel.options[0].textContent = tr('expiry24');
+        esel.options[1].textContent = tr('expiry7');
+        esel.options[2].textContent = tr('expiry30');
+        esel.options[3].textContent = tr('expiryNone');
+        esel.value = cur;
+    }
     const usel = document.getElementById('usageSelect');
     if (usel) {
         const cur = usel.value;
@@ -790,20 +927,47 @@ function applyLang() {
         usel.options[4].textContent = tr('useUnlimited');
         usel.value = cur;
     }
-    renderIdentityBar();
+    renderConn();
+    updateBetMins();
+    updatePredictionOptions();
+    refreshLoseSysSelects();
     updatePreview();
     if (currentTab === 'my') renderMyList();
     if (currentTab === 'owner') renderOwnerList();
     if (myDetailCodeId) showMyDetail(myDetailCodeId);
     if (ownerDetailCodeId) showOwnerDetail(ownerDetailCodeId);
 }
+function renderConn() {
+    const dot = document.getElementById('connDot');
+    const txt = document.getElementById('connTxt');
+    if (!dot || !txt) return;
+    dot.classList.toggle('on', fbReady);
+    txt.textContent = fbReady ? tr('conn_on') : tr('conn_off');
+}
 
 /* ═══════════════════════════════════════════════════════
-   THEME (app-sync) — light / dark
+   THEME + SYNC (index.html connected)
    ═══════════════════════════════════════════════════════ */
-function setTheme(theme) {
-    document.body.classList.toggle('dark', theme === 'dark');
+function setTheme(th) {
+    document.body.classList.add('theme-switching');
+    document.body.classList.toggle('dark', th === 'dark');
+    setTimeout(() => document.body.classList.remove('theme-switching'), 400);
 }
+// index.html broadcasts { type: 'app-sync', theme, language } to every iframe
+window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'app-sync') {
+        if (d.theme) setTheme(String(d.theme));
+        if (d.language) setLang(String(d.language));
+    }
+});
+// standalone (direct open): follow localStorage changes too
+window.addEventListener('storage', e => {
+    if (e.key === 'appTheme' && e.newValue) setTheme(e.newValue);
+    if (e.key === 'appLang' && e.newValue) setLang(e.newValue);
+});
+setTheme(localStorage.getItem('appTheme') === 'dark' ? 'dark' : 'light');
+lang = localStorage.getItem('appLang') === 'mm' ? 'mm' : 'en';
 
 /* ═══════════════════════════════════════════════════════
    USER IDENTITY — per-user history isolation
@@ -841,90 +1005,31 @@ function initUserIdentity() {
 function historyKey() { return 'memberQS_history_' + USER.uid; }
 
 /* ═══════════════════════════════════════════════════════
-   ICON SYSTEM (inline SVG — emoji-free)
-   ═══════════════════════════════════════════════════════ */
-const ICONS = {
-    bolt: '<path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2z"/>',
-    clover: '<circle cx="8.5" cy="8.5" r="3.5"/><circle cx="15.5" cy="8.5" r="3.5"/><circle cx="8.5" cy="15.5" r="3.5"/><circle cx="15.5" cy="15.5" r="3.5"/>',
-    dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.2" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.1" fill="currentColor" stroke="none"/>',
-    coins: '<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M12 8v8"/>',
-    gem: '<path d="M7 3h10l4 6-9 12L3 9l4-6z"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21z"/>',
-    game: '<rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r="0.9" fill="currentColor" stroke="none"/>',
-    coin: '<circle cx="12" cy="12" r="9"/><path d="M9 8h6M12 8v8"/>',
-    banknote: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
-    percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
-    layers: '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
-    cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
-    repeat: '<path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-    wifi: '<path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
-    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-    shieldCheck: '<path d="M12 22s8-3.5 8-10V5.5L12 2 4 5.5V12c0 6.5 8 10 8 10z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/>',
-    trendUp: '<path d="M23 6 13.5 15.5l-5-5L1 18"/><path d="M17 6h6v6"/>',
-    trendDown: '<path d="M23 18 13.5 8.5l-5 5L1 6"/><path d="M17 18h6v-6"/>',
-    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
-    xCircle: '<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
-    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
-    arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
-    barChart: '<path d="M12 20V10M18 20V4M6 20v-5"/>',
-    key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
-    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-    refresh: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
-    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
-    x: '<path d="M18 6 6 18M6 6l12 12"/>',
-    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
-    trash: '<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
-    arrowLeft: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
-    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-    chart: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
-    sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/>',
-    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
-    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="currentColor" stroke="none"/>',
-    hourglass: '<path d="M6 2h12M6 22h12"/><path d="M7 2v3a5 5 0 0 0 5 5 5 5 0 0 1 5 5v7"/><path d="M17 2v3a5 5 0 0 1-5 5 5 5 0 0 0-5 5v7"/>'
-};
-function ic(name) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; }
-function injectIcons(root) {
-    (root || document).querySelectorAll('[data-ic]').forEach(el => {
-        el.classList.add('ic-slot');
-        el.innerHTML = ic(el.dataset.ic);
-    });
-}
-
-/* ═══════════════════════════════════════════════════════
    FIREBASE INIT (anonymous auth — same as Owner page)
    ═══════════════════════════════════════════════════════ */
 let fbApp = null, fbDb = null, fbAuth = null, fbUid = null, fbReady = false;
 
-function setAuthStatus(type, html) {
-    const el = document.getElementById('authStatus');
-    if (!el) return;
-    el.className = 'notice ' + type;
-    el.innerHTML = html;
-}
-
 function updateGenerateBtn() {
     const btn = document.getElementById('generateBtn');
     if (btn) btn.disabled = !fbReady;
+    renderConn();
 }
 
 async function initFirebase() {
     try {
-        setAuthStatus('info', '<span class="spinner"></span> ' + tr('auth_connecting'));
         fbApp = firebase.initializeApp(firebaseConfig);
         fbDb = firebase.database();
         fbAuth = firebase.auth();
         await fbAuth.signInAnonymously();
         fbUid = fbAuth.currentUser.uid;
         fbReady = true;
-        setAuthStatus('success', ic('checkCircle') + ' ' + tr('auth_ok'));
         updateGenerateBtn();
         subscribeLiveCodes();
     } catch (e) {
         console.error('[Firebase]', e);
         fbReady = false;
-        setAuthStatus('error', ic('xCircle') + ' ' + tr('auth_error') + escapeHtml(e.message));
         updateGenerateBtn();
+        showToast(tr('load_fail') + e.message, 'error');
     }
 }
 
@@ -944,7 +1049,7 @@ function subscribeLiveCodes() {
     };
     const err = (e) => {
         console.error('[Firebase live]', e);
-        setAuthStatus('warn', ic('alert') + ' ' + tr('load_fail') + escapeHtml(e.message) + '<br>' + tr('load_fail_hint'));
+        showToast(tr('load_fail') + (e && e.message ? e.message : '') + ' — ' + tr('load_fail_hint'), 'error');
     };
     fbDb.ref(QUICK_SETUP_ROOT).on('value', snap => {
         ckShadow = snap.val() || {};
@@ -983,24 +1088,24 @@ function normalizePredictionKey(key) { return PREDICTION_KEY_ALIASES[key] || key
 
 function predOpts() {
     return [
-        { value: 'wingo30_s1', label: 'Wingo30 S-1', icon: 'wifi' },
-        { value: 'wingo30_s2', label: 'Wingo30 S-2', icon: 'wifi' },
-        { value: 'wingo30_mini_v11', label: 'Wingo30 Mini V1.1', icon: 'grid' },
-        { value: 'wingo30_mini_v12', label: 'Wingo30 Mini V1.2', icon: 'grid' },
-        { value: 'wingo30_mini_v13', label: 'Wingo30 Mini V1.3', icon: 'grid' },
-        { value: 'wingo30_code_pred', label: 'Betting System•Wingo30 Premium Code Prediction', icon: 'cpu' },
-        { value: 'wingo1_s1', label: 'Wingo1 S-1', icon: 'wifi' },
-        { value: 'wingo1_s2', label: 'Wingo1 S-2', icon: 'wifi' },
-        { value: 'wingo1_mini_v11', label: 'Wingo1 Mini V1.1', icon: 'grid' },
-        { value: 'wingo1_mini_v12', label: 'Wingo1 Mini V1.2', icon: 'grid' },
-        { value: 'wingo1_mini_v13', label: 'Wingo1 Mini V1.3', icon: 'grid' },
-        { value: 'wingo1_code_pred', label: 'Betting System•Wingo1 Premium Code Prediction', icon: 'cpu' },
-        { value: 'trx1_s1', label: 'TRX1 S-1', icon: 'wifi' },
-        { value: 'trx1_s2', label: 'TRX1 S-2', icon: 'wifi' },
-        { value: 'trx1_mini_v11', label: 'TRX1 Mini V1.1', icon: 'grid' },
-        { value: 'trx1_mini_v12', label: 'TRX1 Mini V1.2', icon: 'grid' },
-        { value: 'trx1_mini_v13', label: 'TRX1 Mini V1.3', icon: 'grid' },
-        { value: 'trx1_hash_pred', label: 'Betting System•Trx1 Hash Value Prediction', icon: 'cpu' }
+        { value: 'wingo30_s1', label: 'Wingo30 S-1', icon: 'fa-tower-broadcast' },
+        { value: 'wingo30_s2', label: 'Wingo30 S-2', icon: 'fa-tower-broadcast' },
+        { value: 'wingo30_mini_v11', label: 'Wingo30 Mini V1.1', icon: 'fa-table-cells' },
+        { value: 'wingo30_mini_v12', label: 'Wingo30 Mini V1.2', icon: 'fa-table-cells' },
+        { value: 'wingo30_mini_v13', label: 'Wingo30 Mini V1.3', icon: 'fa-table-cells' },
+        { value: 'wingo30_code_pred', label: 'Betting System•Wingo30 Premium Code Prediction', icon: 'fa-microchip' },
+        { value: 'wingo1_s1', label: 'Wingo1 S-1', icon: 'fa-tower-broadcast' },
+        { value: 'wingo1_s2', label: 'Wingo1 S-2', icon: 'fa-tower-broadcast' },
+        { value: 'wingo1_mini_v11', label: 'Wingo1 Mini V1.1', icon: 'fa-table-cells' },
+        { value: 'wingo1_mini_v12', label: 'Wingo1 Mini V1.2', icon: 'fa-table-cells' },
+        { value: 'wingo1_mini_v13', label: 'Wingo1 Mini V1.3', icon: 'fa-table-cells' },
+        { value: 'wingo1_code_pred', label: 'Betting System•Wingo1 Premium Code Prediction', icon: 'fa-microchip' },
+        { value: 'trx1_s1', label: 'TRX1 S-1', icon: 'fa-tower-broadcast' },
+        { value: 'trx1_s2', label: 'TRX1 S-2', icon: 'fa-tower-broadcast' },
+        { value: 'trx1_mini_v11', label: 'TRX1 Mini V1.1', icon: 'fa-table-cells' },
+        { value: 'trx1_mini_v12', label: 'TRX1 Mini V1.2', icon: 'fa-table-cells' },
+        { value: 'trx1_mini_v13', label: 'TRX1 Mini V1.3', icon: 'fa-table-cells' },
+        { value: 'trx1_hash_pred', label: 'Betting System•Trx1 Hash Value Prediction', icon: 'fa-microchip' }
     ];
 }
 function getPredictionOptionsFor(platform, game) {
@@ -1142,7 +1247,7 @@ function createPairRowEl(key, data) {
                     '<input type="number" data-pair-field="' + f + '" value="' + v + '" min="1" max="' + mx + '">';
         }
     }
-    html += '<button type="button" class="pair-remove" title="Remove pair">×</button>';
+    html += '<button type="button" class="pair-remove" title="Remove pair"><i class="fa-solid fa-xmark"></i></button>';
     row.innerHTML = html;
     if (key === 'loseSys') {
         const cVal = (data && data.C != null) ? data.C : cfg.defaults.C;
@@ -1157,7 +1262,7 @@ function updatePairRowIndexes(key) {
     const rows = container.querySelectorAll('.pair-row');
     rows.forEach((r, i) => {
         const idxEl = r.querySelector('.pair-idx');
-        if (idxEl) idxEl.textContent = '#' + (i + 1);
+        if (idxEl) idxEl.textContent = '#' + num(i + 1);
         const rmBtn = r.querySelector('.pair-remove');
         if (rmBtn) rmBtn.disabled = (rows.length <= 1);
     });
@@ -1267,29 +1372,30 @@ function setAbilityData(key, data) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   BET AMOUNT
+   BET AMOUNT (+ per platform / game minimums)
    ═══════════════════════════════════════════════════════ */
+function currentBetMin() { return getBetMin(getSelectedRadio('platform') || 'Ck Lottery', getSelectedRadio('game')); }
 function getBetAmountData() {
     const type = getSelectedRadio('betType');
     if (type === 'customize') {
         const parts = document.getElementById('betCustomizeInput').value.trim().split(/\s+/).filter(p => p);
         return { type: 'customize', amounts: parts.map(p => parseInt(p, 10)).filter(n => !isNaN(n)) };
     } else if (type === 'riskMgmt') {
-        return { type: 'riskMgmt', baseAmount: parseInt(document.getElementById('riskBaseInput').value, 10) || 100000, percentage: parseInt(document.getElementById('riskPctInput').value, 10) || 5 };
+        return { type: 'riskMgmt', baseAmount: parseInt(document.getElementById('riskBaseInput').value, 10) || currentBetMin(), percentage: parseInt(document.getElementById('riskPctInput').value, 10) || 5 };
     } else if (type === 'multiple') {
-        return { type: 'multiple', baseAmount: parseInt(document.getElementById('multBaseInput').value, 10) || 10, multiplier: parseInt(document.getElementById('multValInput').value, 10) || 2 };
+        return { type: 'multiple', baseAmount: parseInt(document.getElementById('multBaseInput').value, 10) || currentBetMin(), multiplier: parseInt(document.getElementById('multValInput').value, 10) || 2 };
     }
-    return { type: 'customize', amounts: [10] };
+    return { type: 'customize', amounts: [currentBetMin()] };
 }
 function setBetAmountData(data) {
     if (!data) return;
     setSelectedRadio('betType', data.type);
     if (data.type === 'customize') document.getElementById('betCustomizeInput').value = (data.amounts || []).join(' ');
     else if (data.type === 'riskMgmt') {
-        document.getElementById('riskBaseInput').value = data.baseAmount || 100000;
+        document.getElementById('riskBaseInput').value = data.baseAmount || currentBetMin();
         document.getElementById('riskPctInput').value = data.percentage || 5;
     } else if (data.type === 'multiple') {
-        document.getElementById('multBaseInput').value = data.baseAmount || 10;
+        document.getElementById('multBaseInput').value = data.baseAmount || currentBetMin();
         document.getElementById('multValInput').value = data.multiplier || 2;
     }
     updateBetConditional();
@@ -1300,6 +1406,36 @@ function formatBetAmountDisplay(data) {
     if (data.type === 'riskMgmt') return 'Risk Management - (' + data.baseAmount + '/' + data.percentage + '%)';
     if (data.type === 'multiple') return 'Multiple - (' + data.baseAmount + '/' + data.multiplier + '×)';
     return 'N/A';
+}
+/* min chips + hints + placeholders + min attrs, refreshed on
+   platform / game / language change */
+function updateBetMins() {
+    const min = currentBetMin();
+    const minTxt = num(fmtGroup(min)) + ' Ks';
+    const gameLbl = getSelectedRadio('game') || 'WinGo 30Sec';
+    const setChip = (id) => {
+        const chip = document.getElementById(id);
+        if (chip) chip.querySelector('span').textContent = tr('min_lbl') + ' ' + minTxt + ' · ' + gameLbl;
+    };
+    setChip('minChipCustomize');
+    setChip('minChipRisk');
+    setChip('minChipMultiple');
+    const rInl = document.getElementById('riskMinInline');
+    const mInl = document.getElementById('multMinInline');
+    if (rInl) rInl.textContent = tr('min_lbl') + ' ' + minTxt;
+    if (mInl) mInl.textContent = tr('min_lbl') + ' ' + minTxt;
+    const cIn = document.getElementById('betCustomizeInput');
+    if (cIn) cIn.placeholder = fmtGroup(min) + ' ' + fmtGroup(min * 2) + ' ' + fmtGroup(min * 5);
+    const rB = document.getElementById('riskBaseInput');
+    if (rB) rB.min = min;
+    const mB = document.getElementById('multBaseInput');
+    if (mB) mB.min = min;
+    const cErr = document.getElementById('betCustomizeError');
+    if (cErr) cErr.textContent = tr('err_customize_a') + ' ' + minTxt + ' ' + tr('err_customize_b');
+    const rErr = document.getElementById('riskBaseError');
+    if (rErr) rErr.textContent = tr('err_base_a') + ' ' + minTxt;
+    const mErr = document.getElementById('multBaseError');
+    if (mErr) mErr.textContent = tr('err_base_a') + ' ' + minTxt;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -1312,12 +1448,12 @@ function updatePredictionOptions() {
     const opts = getPredictionOptionsFor(platform, game) || [];
     container.innerHTML = '';
     if (opts.length === 0) {
-        container.innerHTML = '<div style="font-size:12px;color:#8b949e;padding:8px;">' + tr('no_pred_a') + ' <b>' + escapeHtml(game) + '</b> ' + tr('no_pred_b') + ' <b>' + escapeHtml(platform) + '</b></div>';
+        container.innerHTML = '<div style="font-size:0.7rem;font-weight:700;color:var(--text-subtle);padding:8px;grid-column:1/-1;">' + tr('no_pred_a') + ' <b>' + escapeHtml(game) + '</b> ' + tr('no_pred_b') + ' <b>' + escapeHtml(platform) + '</b></div>';
     } else {
         opts.forEach((o, i) => {
             const label = document.createElement('label');
-            label.className = 'option-item';
-            label.innerHTML = '<input type="radio" name="prediction" value="' + o.value + '"' + (i === 0 ? ' checked' : '') + '><span class="option-label">' + (o.icon ? ic(o.icon) : '') + escapeHtml(o.label) + '</span>';
+            label.className = 'opt';
+            label.innerHTML = '<input type="radio" name="prediction" value="' + o.value + '"' + (i === 0 ? ' checked' : '') + '><i class="fa-solid ' + (o.icon || 'fa-tower-broadcast') + '"></i><span class="lbl">' + escapeHtml(o.label) + '</span>';
             container.appendChild(label);
         });
     }
@@ -1338,7 +1474,7 @@ function updateBetConditional() {
     document.getElementById('secBetMultiple').classList.toggle('active', t === 'multiple');
 }
 function refreshVisualState() {
-    document.querySelectorAll('.option-item').forEach(el => {
+    document.querySelectorAll('.opt').forEach(el => {
         const inp = el.querySelector('input');
         if (inp) el.classList.toggle('checked', inp.checked);
     });
@@ -1428,7 +1564,6 @@ function getSystemFromForm() {
     return out;
 }
 function updatePreview() {
-    if (editingCodeId && !document.getElementById('previewBlock')) return;
     const platform = getSelectedRadio('platform') || 'Ck Lottery';
     const game = getSelectedRadio('game') || 'N/A';
     const sysData = getSystemFromForm();
@@ -1468,7 +1603,7 @@ function onInputChange(e) {
     }
     if (e && e.target && e.target.type === 'radio') {
         const n = e.target.name;
-        if (n === 'game' || n === 'platform') { updatePredictionOptions(); refreshLoseSysSelects(); }
+        if (n === 'game' || n === 'platform') { updatePredictionOptions(); refreshLoseSysSelects(); updateBetMins(); }
         if (n === 'sysType') updateSysConditional();
         if (n === 'betType') updateBetConditional();
     }
@@ -1476,16 +1611,31 @@ function onInputChange(e) {
     updatePreview();
 }
 function attachFieldListeners() {
-    document.querySelectorAll('.ability-customize input, .form-input, .form-select').forEach(el => {
+    document.querySelectorAll('.ability-customize input, .pair-list input, .form-input, .form-select').forEach(el => {
         el.removeEventListener('input', updatePreview);
         el.addEventListener('input', updatePreview);
         el.removeEventListener('change', updatePreview);
         el.addEventListener('change', updatePreview);
     });
+    // clear bet errors live while the user fixes the value
+    const liveClear = [
+        ['betCustomizeInput', 'betCustomizeError'],
+        ['riskBaseInput', 'riskBaseError'],
+        ['multBaseInput', 'multBaseError'],
+        ['nameInput', 'nameError']
+    ];
+    liveClear.forEach(([inId, errId]) => {
+        const inEl = document.getElementById(inId);
+        const errEl = document.getElementById(errId);
+        if (!inEl || !errEl) return;
+        inEl.removeEventListener('input', liveClearFn);
+        inEl.addEventListener('input', liveClearFn);
+        function liveClearFn() { errEl.classList.remove('active'); inEl.classList.remove('error'); }
+    });
 }
 
 /* ═══════════════════════════════════════════════════════
-   VALIDATION
+   VALIDATION — bet minimums enforced per platform / game
    ═══════════════════════════════════════════════════════ */
 function validateForm() {
     let ok = true;
@@ -1493,14 +1643,34 @@ function validateForm() {
     const nameErr = document.getElementById('nameError');
     if (!name || name.length > 40) { nameErr.classList.add('active'); document.getElementById('nameInput').classList.add('error'); ok = false; }
     else { nameErr.classList.remove('active'); document.getElementById('nameInput').classList.remove('error'); }
+
+    const min = currentBetMin();
+    const minTxt = num(fmtGroup(min));
     const betType = getSelectedRadio('betType');
     if (betType === 'customize') {
         const parts = document.getElementById('betCustomizeInput').value.trim().split(/\s+/).filter(p => p);
         const errEl = document.getElementById('betCustomizeError');
+        const inEl = document.getElementById('betCustomizeInput');
         let betOk = parts.length > 0;
-        for (const p of parts) { const n = parseInt(p, 10); if (isNaN(n) || n < 10 || n % 10 !== 0) { betOk = false; break; } }
-        if (!betOk) { errEl.classList.add('active'); document.getElementById('betCustomizeInput').classList.add('error'); ok = false; }
-        else { errEl.classList.remove('active'); document.getElementById('betCustomizeInput').classList.remove('error'); }
+        for (const p of parts) { const n = parseInt(p, 10); if (isNaN(n) || n < min || n % 10 !== 0) { betOk = false; break; } }
+        if (!betOk) { errEl.classList.add('active'); inEl.classList.add('error'); ok = false; }
+        else { errEl.classList.remove('active'); inEl.classList.remove('error'); }
+    } else if (betType === 'riskMgmt') {
+        const base = parseInt(document.getElementById('riskBaseInput').value, 10);
+        const pct = parseInt(document.getElementById('riskPctInput').value, 10);
+        const errEl = document.getElementById('riskBaseError');
+        const inEl = document.getElementById('riskBaseInput');
+        const bad = isNaN(base) || base < min || !pct || pct < 1 || pct > 100;
+        if (bad) { errEl.classList.add('active'); inEl.classList.add('error'); ok = false; }
+        else { errEl.classList.remove('active'); inEl.classList.remove('error'); }
+    } else if (betType === 'multiple') {
+        const base = parseInt(document.getElementById('multBaseInput').value, 10);
+        const mult = parseInt(document.getElementById('multValInput').value, 10);
+        const errEl = document.getElementById('multBaseError');
+        const inEl = document.getElementById('multBaseInput');
+        const bad = isNaN(base) || base < min || !mult || mult < 2;
+        if (bad) { errEl.classList.add('active'); inEl.classList.add('error'); ok = false; }
+        else { errEl.classList.remove('active'); inEl.classList.remove('error'); }
     }
     return ok;
 }
@@ -1517,7 +1687,7 @@ function buildFirebasePayload() {
     const sysData = getSystemFromForm();
 
     let betPayload;
-    if (betData.type === 'customize') betPayload = { t: 'customize', v: betData.amounts || [10] };
+    if (betData.type === 'customize') betPayload = { t: 'customize', v: betData.amounts || [currentBetMin()] };
     else if (betData.type === 'riskMgmt') betPayload = { t: 'riskMgmt', base: betData.baseAmount, pct: betData.percentage };
     else betPayload = { t: 'multiple', base: betData.baseAmount, mult: betData.multiplier };
 
@@ -1600,7 +1770,7 @@ function computeEntryStatus(entry) {
     const u = String(entry.usage || '').toLowerCase().trim();
     const limit = (u && u !== 'none' && u !== '0') ? parseInt(u, 10) : 0;
     const count = Number(entry.usageCount || 0);
-    if (limit > 0 && count >= limit) return { key: 'limit', label: tr('st_limit') + ' ' + count + '/' + limit };
+    if (limit > 0 && count >= limit) return { key: 'limit', label: tr('st_limit') + ' ' + num(count) + '/' + num(limit) };
     return { key: 'active', label: tr('st_active') };
 }
 function formatEntryExpiry(entry) {
@@ -1637,15 +1807,6 @@ function refreshMySnapshot(codeId) {
         saveMyHistory();
     }
 }
-function renderIdentityBar() {
-    const el = document.getElementById('identityBar');
-    if (!el) return;
-    if (USER.isMember) {
-        el.innerHTML = ic('user') + ' <span>' + tr('identity_member') + ': <b>' + escapeHtml(USER.label) + '</b></span>';
-    } else {
-        el.innerHTML = ic('user') + ' <span>' + tr('identity_guest') + '</span>';
-    }
-}
 
 /* ═══════════════════════════════════════════════════════
    GENERATE / SAVE EDIT / DELETE
@@ -1664,7 +1825,7 @@ async function deleteCodeFromFirebase(codeId) {
 }
 
 async function handleGenerate() {
-    if (!fbReady) { alert('Firebase not ready.'); return; }
+    if (!fbReady) { showToast(tr('fb_not_ready'), 'error'); return; }
     if (!validateForm()) return;
 
     const btn = document.getElementById('generateBtn');
@@ -1681,12 +1842,14 @@ async function handleGenerate() {
         document.getElementById('generatedCode').textContent = codeId;
         document.getElementById('codeResultNote').textContent = tr('saved_note');
         document.getElementById('codeResult').classList.add('active');
+        document.getElementById('codeResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
-        alert('Error: ' + e.message);
+        showToast(tr('err_generic') + e.message, 'error');
         console.error(e);
     } finally {
         btn.disabled = false;
-        btn.innerHTML = ic('key') + '<span data-t="generate">' + tr('generate') + '</span>';
+        btn.innerHTML = '<i class="fa-solid fa-key"></i><span data-t="generate">' + tr('generate') + '</span>';
+        attachFieldListeners();
     }
 }
 
@@ -1710,12 +1873,14 @@ async function handleSaveEdit() {
         exitEditMode();
         switchTab('my');
         showMyDetail(saved);
+        showToast(tr('saved_note'), 'success');
     } catch (e) {
-        alert('Error: ' + e.message);
+        showToast(tr('err_generic') + e.message, 'error');
         console.error(e);
     } finally {
         btn.disabled = false;
-        btn.innerHTML = ic('save') + '<span data-t="save_changes">' + tr('save_changes') + '</span>';
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span data-t="save_changes">' + tr('save_changes') + '</span>';
+        attachFieldListeners();
     }
 }
 
@@ -1724,7 +1889,8 @@ async function handleMyDelete() {
     const codeId = myDetailCodeId;
     const entry = cachedCodes[codeId] || myHistory[codeId];
     if (!entry) return;
-    if (!confirm(tr('confirm_delete'))) return;
+    const okBtn = await showConfirmSheet(tr('confirm_title'), tr('confirm_delete'), tr('delete'));
+    if (!okBtn) return;
     const btn = document.getElementById('myDeleteBtn');
     btn.disabled = true;
     try {
@@ -1736,7 +1902,7 @@ async function handleMyDelete() {
         myDetailCodeId = null;
         showMyList();
         renderMyList();
-        alert(tr('deleted_note'));
+        showToast(tr('deleted_note'), 'success');
     } finally {
         btn.disabled = false;
     }
@@ -1751,12 +1917,13 @@ function fillFormFromEntry(entry) {
     document.getElementById('nameInput').value = entry.name || '';
     setSelectedRadio('game', entry.game);
     updatePredictionOptions();
+    updateBetMins();
 
     const ba = entry.betAmount || {};
-    if (ba.t === 'customize') setBetAmountData({ type: 'customize', amounts: ba.v || [10] });
+    if (ba.t === 'customize') setBetAmountData({ type: 'customize', amounts: ba.v || [currentBetMin()] });
     else if (ba.t === 'riskMgmt') setBetAmountData({ type: 'riskMgmt', baseAmount: ba.base, percentage: ba.pct });
     else if (ba.t === 'multiple') setBetAmountData({ type: 'multiple', baseAmount: ba.base, multiplier: ba.mult });
-    else setBetAmountData({ type: 'customize', amounts: [10] });
+    else setBetAmountData({ type: 'customize', amounts: [currentBetMin()] });
 
     const bs = entry.bettingSystem || {};
     if (bs.t === 'ai') { setSelectedRadio('sysType', 'ai'); setSelectedRadio('aiPattern', bs.k); }
@@ -1811,12 +1978,14 @@ function resetForm() {
     document.getElementById('nameInput').value = '';
     setSelectedRadio('game', 'WinGo 30Sec');
     updatePredictionOptions();
+    updateBetMins();
+    const min = getBetMin('Ck Lottery', 'WinGo 30Sec');
     setSelectedRadio('betType', 'customize');
     updateBetConditional();
-    document.getElementById('betCustomizeInput').value = '10 20 50';
-    document.getElementById('riskBaseInput').value = '100000';
+    document.getElementById('betCustomizeInput').value = min + ' ' + (min * 2) + ' ' + (min * 5);
+    document.getElementById('riskBaseInput').value = min;
     document.getElementById('riskPctInput').value = '5';
-    document.getElementById('multBaseInput').value = '10';
+    document.getElementById('multBaseInput').value = min;
     document.getElementById('multValInput').value = '2';
     setSelectedRadio('sysType', 'ai');
     updateSysConditional();
@@ -1839,18 +2008,20 @@ function enterMyEditMode(codeId) {
     if (!entry) return;
     editingCodeId = codeId;
     fillFormFromEntry(entry);
-    document.getElementById('generateBtn').style.display = 'none';
-    document.getElementById('saveEditBtn').style.display = '';
-    document.getElementById('cancelEditBtn').style.display = '';
+    document.getElementById('generateBtn').classList.add('hidden');
+    document.getElementById('saveEditBtn').classList.remove('hidden');
+    document.getElementById('cancelEditBtn').classList.remove('hidden');
+    document.getElementById('editingNote').classList.remove('hidden');
     document.getElementById('codeResult').classList.remove('active');
     switchTab('create');
     document.getElementById('nameInput').focus();
 }
 function exitEditMode() {
     editingCodeId = null;
-    document.getElementById('generateBtn').style.display = '';
-    document.getElementById('saveEditBtn').style.display = 'none';
-    document.getElementById('cancelEditBtn').style.display = 'none';
+    document.getElementById('generateBtn').classList.remove('hidden');
+    document.getElementById('saveEditBtn').classList.add('hidden');
+    document.getElementById('cancelEditBtn').classList.add('hidden');
+    document.getElementById('editingNote').classList.add('hidden');
     resetForm();
 }
 
@@ -1910,7 +2081,7 @@ function buildCustomerMessage(entry, codeId) {
     const view = entryToViewData(entry);
     const previewText = htmlToText(buildPreviewFromData(view.platformDisplay, entry.game, view.sysData, view.betData, view.abData));
     const st = computeEntryStatus(entry);
-    return '⚡ Quick Setup Code\n\n' +
+    return 'Quick Setup Code\n\n' +
         'Name     - ' + (entry.name || '(Untitled)') + '\n' +
         'Code     - ' + codeId + '\n' +
         'Platform - ' + view.platformDisplay + '\n' +
@@ -1947,6 +2118,11 @@ function buildSettingsText(entry, codeId, fromOwner) {
 /* ═══════════════════════════════════════════════════════
    MY CODES LIST + DETAIL
    ═══════════════════════════════════════════════════════ */
+function platBadgeHtml(e) {
+    const tag = e.platform || getPlatformTag(getPlatformDisplay(e));
+    const names = { ck: 'Ck Lottery', '6win': '6Win', bigwin: 'BigWin', shwe: 'Shwe Lottery' };
+    return '<span class="plat-badge p-' + tag + '">' + escapeHtml(names[tag] || tag) + '</span>';
+}
 function renderMyList() {
     Object.keys(myHistory).forEach(refreshMySnapshot);
     const ids = Object.keys(myHistory).filter(cid => {
@@ -1960,12 +2136,12 @@ function renderMyList() {
 
     const all = Object.keys(myHistory).map(cid => cachedCodes[cid] || myHistory[cid]);
     const cnt = tag => all.filter(e => (e.platform || getPlatformTag(getPlatformDisplay(e))) === tag).length;
-    document.getElementById('myTabCountAll').textContent = all.length;
-    document.getElementById('myTabCountCk').textContent = cnt('ck');
-    document.getElementById('myTabCount6win').textContent = cnt('6win');
-    document.getElementById('myTabCountBigwin').textContent = cnt('bigwin');
-    document.getElementById('myTabCountShwe').textContent = cnt('shwe');
-    document.getElementById('myCount').textContent = ids.length + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
+    document.getElementById('myTabCountAll').textContent = num(all.length);
+    document.getElementById('myTabCountCk').textContent = num(cnt('ck'));
+    document.getElementById('myTabCount6win').textContent = num(cnt('6win'));
+    document.getElementById('myTabCountBigwin').textContent = num(cnt('bigwin'));
+    document.getElementById('myTabCountShwe').textContent = num(cnt('shwe'));
+    document.getElementById('myCount').textContent = num(ids.length) + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
 
     const listEl = document.getElementById('myList');
     const emptyEl = document.getElementById('myEmpty');
@@ -1975,19 +2151,27 @@ function renderMyList() {
         return;
     }
     emptyEl.style.display = 'none';
-    listEl.innerHTML = ids.map(cid => {
+    listEl.innerHTML = ids.map((cid, i) => {
         const e = cachedCodes[cid] || myHistory[cid];
         const inFb = !!cachedCodes[cid];
         const st = inFb ? computeEntryStatus(e) : { key: 'expired', label: tr('st_deleted') };
-        return '<div class="history-item" data-my-code="' + escapeHtml(cid) + '">' +
+        const stCls = st.key === 'deleted' ? 'bad' : st.key === 'expired' ? 'bad' : st.key === 'revoked' ? 'neutral' : st.key === 'limit' ? 'demo' : 'ok';
+        return '<div class="qs-item" data-my-code="' + escapeHtml(cid) + '" style="animation-delay:' + Math.min(i * 40, 400) + 'ms;">' +
             '<div class="item-name">' + escapeHtml(e.name || '(Untitled)') + '</div>' +
-            '<div class="item-code">' + escapeHtml(cid) + '</div>' +
-            '<div class="item-status s-' + st.key + '">' + escapeHtml(st.label) + '</div>' +
-            (e.memberUploaded ? '<div class="item-status s-member">Owner</div>' : '') +
-            '<div class="item-meta">' + ic('clock') + ' ' + fmtDate(e.createdAt) + '<br>' + ic('hourglass') + ' ' + escapeHtml(formatEntryExpiry(e)) + ' · ' + ic('target') + ' ' + escapeHtml(e.usage || '—') + ' · ' + ic('checkCircle') + ' ' + Number(e.usageCount || 0) + '</div>' +
+            '<div><span class="item-code">' + escapeHtml(cid) + '</span></div>' +
+            '<div class="item-chips">' + platBadgeHtml(e) +
+                '<span class="chip ' + stCls + '">' + escapeHtml(st.label) + '</span>' +
+                (e.memberUploaded ? '<span class="chip acc">' + escapeHtml(tr('premium_tag')) + '</span>' : '') +
+            '</div>' +
+            '<div class="item-meta">' +
+                '<span><i class="fa-solid fa-clock"></i>' + escapeHtml(fmtDate(e.createdAt)) + '</span>' +
+                '<span><i class="fa-solid fa-hourglass-half"></i>' + escapeHtml(formatEntryExpiry(e)) + '</span>' +
+                '<span><i class="fa-solid fa-bullseye"></i>' + escapeHtml(String(e.usage || '—')) + '</span>' +
+                '<span><i class="fa-solid fa-circle-check"></i>' + num(Number(e.usageCount || 0)) + '</span>' +
+            '</div>' +
         '</div>';
     }).join('');
-    listEl.querySelectorAll('.history-item').forEach(item => {
+    listEl.querySelectorAll('.qs-item').forEach(item => {
         item.addEventListener('click', () => showMyDetail(item.dataset.myCode));
     });
 }
@@ -2010,17 +2194,17 @@ function showMyDetail(codeId) {
     if (tag === 'bigwin') badgeClass = 'p-bigwin';
     else if (tag === '6win') badgeClass = 'p-6win';
     else if (tag === 'shwe') badgeClass = 'p-shwe';
-    platEl.className = 'platform-badge ' + badgeClass;
+    platEl.className = 'plat-badge ' + badgeClass;
 
     document.getElementById('myDetailName').textContent = e.name || '(Untitled)';
     document.getElementById('myDetailCode').textContent = codeId;
     document.getElementById('myDetailSettings').innerHTML = buildSettingsText(e, codeId, false) +
-        (cachedCodes[codeId] ? '' : '\n\n⚠ ' + escapeHtml(tr('fb_missing')));
+        (cachedCodes[codeId] ? '' : '\n\n! ' + escapeHtml(tr('fb_missing')));
     document.getElementById('myDetailPreview').innerHTML = buildPreviewFromData(view.platformDisplay, e.game, view.sysData, view.betData, view.abData);
 }
 
 /* ═══════════════════════════════════════════════════════
-   OWNER CODES LIST + DETAIL
+   PREMIUM CODES LIST + DETAIL
    ═══════════════════════════════════════════════════════ */
 function ownerUploadedIds() {
     return Object.keys(cachedCodes)
@@ -2038,12 +2222,12 @@ function renderOwnerList() {
 
     const all = ownerUploadedIds();
     const cnt = tag => all.filter(cid => (cachedCodes[cid].platform || getPlatformTag(getPlatformDisplay(cachedCodes[cid]))) === tag).length;
-    document.getElementById('ownerTabCountAll').textContent = all.length;
-    document.getElementById('ownerTabCountCk').textContent = cnt('ck');
-    document.getElementById('ownerTabCount6win').textContent = cnt('6win');
-    document.getElementById('ownerTabCountBigwin').textContent = cnt('bigwin');
-    document.getElementById('ownerTabCountShwe').textContent = cnt('shwe');
-    document.getElementById('ownerCount').textContent = ids.length + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
+    document.getElementById('ownerTabCountAll').textContent = num(all.length);
+    document.getElementById('ownerTabCountCk').textContent = num(cnt('ck'));
+    document.getElementById('ownerTabCount6win').textContent = num(cnt('6win'));
+    document.getElementById('ownerTabCountBigwin').textContent = num(cnt('bigwin'));
+    document.getElementById('ownerTabCountShwe').textContent = num(cnt('shwe'));
+    document.getElementById('ownerCount').textContent = num(ids.length) + ' ' + (ids.length === 1 ? tr('codes_one') : tr('codes_many'));
 
     const listEl = document.getElementById('ownerList');
     const emptyEl = document.getElementById('ownerEmpty');
@@ -2053,18 +2237,26 @@ function renderOwnerList() {
         return;
     }
     emptyEl.style.display = 'none';
-    listEl.innerHTML = ids.map(cid => {
+    listEl.innerHTML = ids.map((cid, i) => {
         const e = cachedCodes[cid];
         const st = computeEntryStatus(e);
-        return '<div class="history-item" data-owner-code="' + escapeHtml(cid) + '">' +
+        const stCls = st.key === 'expired' ? 'bad' : st.key === 'revoked' ? 'neutral' : st.key === 'limit' ? 'demo' : 'ok';
+        return '<div class="qs-item" data-owner-code="' + escapeHtml(cid) + '" style="animation-delay:' + Math.min(i * 40, 400) + 'ms;">' +
             '<div class="item-name">' + escapeHtml(e.name || '(Untitled)') + '</div>' +
-            '<div class="item-code">' + escapeHtml(cid) + '</div>' +
-            '<div class="item-status s-' + st.key + '">' + escapeHtml(st.label) + '</div>' +
-            '<div class="item-status s-member">Owner</div>' +
-            '<div class="item-meta">' + ic('clock') + ' ' + fmtDate(e.createdAt) + '<br>' + ic('hourglass') + ' ' + escapeHtml(formatEntryExpiry(e)) + ' · ' + ic('target') + ' ' + escapeHtml(e.usage || '—') + ' · ' + ic('checkCircle') + ' ' + Number(e.usageCount || 0) + '</div>' +
+            '<div><span class="item-code">' + escapeHtml(cid) + '</span></div>' +
+            '<div class="item-chips">' + platBadgeHtml(e) +
+                '<span class="chip ' + stCls + '">' + escapeHtml(st.label) + '</span>' +
+                '<span class="chip acc">' + escapeHtml(tr('premium_tag')) + '</span>' +
+            '</div>' +
+            '<div class="item-meta">' +
+                '<span><i class="fa-solid fa-clock"></i>' + escapeHtml(fmtDate(e.createdAt)) + '</span>' +
+                '<span><i class="fa-solid fa-hourglass-half"></i>' + escapeHtml(formatEntryExpiry(e)) + '</span>' +
+                '<span><i class="fa-solid fa-bullseye"></i>' + escapeHtml(String(e.usage || '—')) + '</span>' +
+                '<span><i class="fa-solid fa-circle-check"></i>' + num(Number(e.usageCount || 0)) + '</span>' +
+            '</div>' +
         '</div>';
     }).join('');
-    listEl.querySelectorAll('.history-item').forEach(item => {
+    listEl.querySelectorAll('.qs-item').forEach(item => {
         item.addEventListener('click', () => showOwnerDetail(item.dataset.ownerCode));
     });
 }
@@ -2087,7 +2279,7 @@ function showOwnerDetail(codeId) {
     if (tag === 'bigwin') badgeClass = 'p-bigwin';
     else if (tag === '6win') badgeClass = 'p-6win';
     else if (tag === 'shwe') badgeClass = 'p-shwe';
-    platEl.className = 'platform-badge ' + badgeClass;
+    platEl.className = 'plat-badge ' + badgeClass;
 
     document.getElementById('ownerDetailName').textContent = e.name || '(Untitled)';
     document.getElementById('ownerDetailCode').textContent = codeId;
@@ -2100,7 +2292,7 @@ function showOwnerDetail(codeId) {
    ═══════════════════════════════════════════════════════ */
 function switchTab(tab) {
     currentTab = tab;
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('#mainTabs button').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     if (tab === 'create') {
         document.getElementById('pageCreate').classList.add('active');
@@ -2113,6 +2305,39 @@ function switchTab(tab) {
         showOwnerList();
         renderOwnerList();
     }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOAST + CONFIRM SHEET
+   ═══════════════════════════════════════════════════════ */
+let toastTimer = null;
+function showToast(msg, type) {
+    let el = document.getElementById('appToast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'appToast';
+        el.className = 'toast';
+        document.body.appendChild(el);
+    }
+    el.className = 'toast ' + (type || '');
+    el.innerHTML = (type === 'error' ? '<i class="fa-solid fa-triangle-exclamation"></i>' : '<i class="fa-solid fa-circle-check"></i>') + '<span>' + escapeHtml(msg) + '</span>';
+    el.style.display = 'flex';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+let sheetResolve = null;
+function showConfirmSheet(title, msg, okLabel) {
+    document.getElementById('sheetTitle').textContent = title;
+    document.getElementById('sheetMsg').textContent = msg;
+    document.getElementById('sheetOk').innerHTML = '<i class="fa-solid fa-trash"></i>' + (okLabel || tr('delete'));
+    document.getElementById('sheetOverlay').classList.add('active');
+    document.getElementById('confirmSheet').classList.add('active');
+    return new Promise(resolve => { sheetResolve = resolve; });
+}
+function closeConfirmSheet(result) {
+    document.getElementById('sheetOverlay').classList.remove('active');
+    document.getElementById('confirmSheet').classList.remove('active');
+    if (sheetResolve) { sheetResolve(result); sheetResolve = null; }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -2132,7 +2357,7 @@ function legacyCopy(text) {
     document.body.removeChild(ta);
 }
 function copyTextToClipboard(text, btn) {
-    const done = () => { if (btn) flashBtn(btn, ic('checkCircle') + '<span>' + tr('copied') + '</span>'); };
+    const done = () => { if (btn) flashBtn(btn, '<i class="fa-solid fa-circle-check"></i><span>' + tr('copied') + '</span>'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(() => { legacyCopy(text); done(); });
     } else {
@@ -2153,55 +2378,30 @@ function handleReset() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   APP-SYNC (theme + language from the app, iframe mode)
-   ═══════════════════════════════════════════════════════ */
-window.addEventListener('message', (ev) => {
-    const d = ev.data;
-    if (!d || d.type !== 'app-sync') return;
-    if (d.theme) setTheme(d.theme);
-    if (d.language) setLang(d.language, true);
-});
-
-/* ═══════════════════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
-    injectIcons();
     initUserIdentity();
     loadMyHistory();
+    applyLang();
 
-    // language: our saved choice -> the app's language -> english
-    let startLang = 'en';
-    try { startLang = localStorage.getItem('memberQSLang') || localStorage.getItem('appLang') || 'en'; } catch (e) {}
-    lang = (startLang === 'mm') ? 'mm' : 'en';
+    document.querySelectorAll('#mainTabs button').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-    document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
-
-    document.querySelectorAll('#myPlatformTabs .sub-tab').forEach(t => {
+    document.querySelectorAll('#myPlatformTabs button').forEach(t => {
         t.addEventListener('click', () => {
-            document.querySelectorAll('#myPlatformTabs .sub-tab').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('#myPlatformTabs button').forEach(x => x.classList.remove('active'));
             t.classList.add('active');
             myPlatformFilter = t.dataset.myTab;
             renderMyList();
         });
     });
-    document.querySelectorAll('#ownerPlatformTabs .sub-tab').forEach(t => {
+    document.querySelectorAll('#ownerPlatformTabs button').forEach(t => {
         t.addEventListener('click', () => {
-            document.querySelectorAll('#ownerPlatformTabs .sub-tab').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('#ownerPlatformTabs button').forEach(x => x.classList.remove('active'));
             t.classList.add('active');
             ownerPlatformFilter = t.dataset.ownerTab;
             renderOwnerList();
         });
-    });
-
-    document.querySelectorAll('input[name="platform"], input[name="game"]').forEach(r => {
-        r.addEventListener('change', () => { updatePredictionOptions(); updatePreview(); });
-    });
-    document.querySelectorAll('input[name="sysType"]').forEach(r => {
-        r.addEventListener('change', () => { updateSysConditional(); updatePreview(); });
-    });
-    document.querySelectorAll('input[name="betType"]').forEach(r => {
-        r.addEventListener('change', () => { updateBetConditional(); updatePreview(); });
     });
 
     document.getElementById('generateBtn').addEventListener('click', handleGenerate);
@@ -2220,8 +2420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e) copyTextToClipboard(buildCustomerMessage(e, myDetailCodeId), document.getElementById('myCopyMsgBtn'));
     });
     document.getElementById('myRefreshBtn').addEventListener('click', () => { loadMyHistory(); renderMyList(); });
-    const mySearchEl = document.getElementById('mySearch');
-    mySearchEl.addEventListener('input', (e) => { mySearchQuery = e.target.value; renderMyList(); });
+    document.getElementById('mySearch').addEventListener('input', (e) => { mySearchQuery = e.target.value; renderMyList(); });
 
     document.getElementById('ownerBackBtn').addEventListener('click', () => { ownerDetailCodeId = null; showOwnerList(); renderOwnerList(); });
     document.getElementById('ownerCopyBtn').addEventListener('click', () => { if (ownerDetailCodeId) copyTextToClipboard(ownerDetailCodeId, document.getElementById('ownerCopyBtn')); });
@@ -2230,8 +2429,11 @@ document.addEventListener('DOMContentLoaded', () => {
         copyTextToClipboard(buildCustomerMessage(cachedCodes[ownerDetailCodeId], ownerDetailCodeId), document.getElementById('ownerCopyMsgBtn'));
     });
     document.getElementById('ownerRefreshBtn').addEventListener('click', renderOwnerList);
-    const ownerSearchEl = document.getElementById('ownerSearch');
-    ownerSearchEl.addEventListener('input', (e) => { ownerSearchQuery = e.target.value; renderOwnerList(); });
+    document.getElementById('ownerSearch').addEventListener('input', (e) => { ownerSearchQuery = e.target.value; renderOwnerList(); });
+
+    document.getElementById('sheetOk').addEventListener('click', () => closeConfirmSheet(true));
+    document.getElementById('sheetCancel').addEventListener('click', () => closeConfirmSheet(false));
+    document.getElementById('sheetOverlay').addEventListener('click', () => closeConfirmSheet(false));
 
     document.querySelectorAll('[data-pair-add]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2253,18 +2455,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ensurePairsInitialized('loseSys');
     ensurePairsInitialized('loseSkipped');
+    // prefill the customize amounts if the box is empty (first visit)
+    (function() {
+        const cIn = document.getElementById('betCustomizeInput');
+        if (cIn && !cIn.value.trim()) {
+            const min = getBetMin(getSelectedRadio('platform') || 'Ck Lottery', getSelectedRadio('game'));
+            cIn.value = min + ' ' + (min * 2) + ' ' + (min * 5);
+        }
+    })();
     updatePredictionOptions();
     updateSysConditional();
     updateBetConditional();
+    updateBetMins();
     attachOptionListeners();
     attachFieldListeners();
     refreshVisualState();
-    applyLang();
     updatePreview();
+    renderConn();
 
     initFirebase();
 });
-
 </script>
 
 </body>

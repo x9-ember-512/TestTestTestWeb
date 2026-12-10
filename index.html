@@ -2556,7 +2556,7 @@
     subBody.appendChild(loadingEl);
     const iframe = document.createElement('iframe');
     iframe.id = 'quickSetUpCodeIframe';
-    iframe.src = 'Member_QuickSetUp_Code.html';
+    iframe.src = 'Tools/Member_QuickSetUp_Code.html';
     iframe.title = currentLang === 'mm' ? 'Quick SetUp Code ထုတ်ရန်' : 'Quick SetUp Code Generate';
     iframe.addEventListener('load', () => { pushStateToIframe(iframe); hideIframeLoading(loadingEl); });
     subBody.appendChild(iframe);
