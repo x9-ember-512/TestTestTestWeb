@@ -154,6 +154,42 @@
   body.dark .form-input:focus, body.dark .form-select:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15); }
   .form-input.error { border-color: var(--bad-text); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* ── custom select: styled dropdown rendered over the native select ── */
+  .cs { position: relative; flex: 1; min-width: 0; }
+  .cs-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+  .cs-trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 38px; padding: 8px 12px;
+    background: var(--bg-page); border: 1px solid var(--border); border-radius: 11px;
+    font-family: inherit; font-weight: 600; color: var(--text);
+    cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  .cs-trigger:active { transform: scale(0.98); }
+  .cs.open .cs-trigger { border-color: var(--ck-2); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13); }
+  body.dark .cs.open .cs-trigger { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15); }
+  .cs-val { flex: 1; text-align: left; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-chev { font-size: 0.62rem; color: var(--text-subtle); transition: transform 0.25s var(--ease); }
+  .cs.open .cs-chev { transform: rotate(180deg); }
+  .cs-menu {
+    position: fixed; z-index: 6000; padding: 5px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 14px 44px rgba(15, 23, 42, 0.18);
+    max-height: 264px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    opacity: 0; transform: translateY(-6px) scale(0.97); pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.2s var(--spring);
+  }
+  body.dark .cs-menu { box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55); }
+  .cs-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+  .cs-item {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 8px 10px; border: none; background: none; border-radius: 9px;
+    font-family: inherit; font-size: 0.7rem; font-weight: 600; color: var(--text);
+    text-align: left; white-space: nowrap; cursor: pointer;
+  }
+  .cs-item:active { background: var(--ck-bg); }
+  .cs-item.sel { background: var(--ck-bg); color: var(--ck-text); font-weight: 800; }
+  .cs-item.sel::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-left: auto; font-size: 0.62rem; }
+  .cs-item.dis { color: var(--text-subtle); opacity: 0.55; }
   .form-hint { display: flex; align-items: center; gap: 5px; font-size: 0.66rem; font-weight: 700; color: var(--text-subtle); margin-top: 5px; }
   .form-error { display: none; font-size: 0.66rem; font-weight: 700; color: var(--bad-text); margin-top: 5px; }
   .form-error.active { display: block; }
@@ -399,9 +435,9 @@
       <div class="card-title"><span class="step-num">1</span><span class="ct-label" data-t="step_platform">Platform</span><span class="required">*</span></div>
       <div class="opt-grid c2">
         <label class="opt pf" data-pf="ck"><input type="radio" name="platform" value="Ck Lottery" checked><i class="fa-solid fa-star"></i><span class="lbl">Ck Lottery</span></label>
-        <label class="opt pf" data-pf="6win"><input type="radio" name="platform" value="6Win"><i class="fa-solid fa-dice"></i><span class="lbl">6Win</span></label>
-        <label class="opt pf" data-pf="bigwin"><input type="radio" name="platform" value="BigWin"><i class="fa-solid fa-coins"></i><span class="lbl">BigWin</span></label>
-        <label class="opt pf" data-pf="shwe"><input type="radio" name="platform" value="Shwe Lottery"><i class="fa-solid fa-gem"></i><span class="lbl">Shwe Lottery</span></label>
+        <label class="opt pf" data-pf="6win"><input type="radio" name="platform" value="6Win"><i class="fa-solid fa-star"></i><span class="lbl">6Win</span></label>
+        <label class="opt pf" data-pf="bigwin"><input type="radio" name="platform" value="BigWin"><i class="fa-solid fa-star"></i><span class="lbl">BigWin</span></label>
+        <label class="opt pf" data-pf="shwe"><input type="radio" name="platform" value="Shwe Lottery"><i class="fa-solid fa-star"></i><span class="lbl">Shwe Lottery</span></label>
       </div>
     </div>
 
@@ -437,7 +473,7 @@
             <label class="form-label" style="margin-bottom:0;" data-t="amounts_lbl">Amounts (space-separated)</label>
             <span class="min-chip" id="minChipCustomize"><i class="fa-solid fa-circle-info"></i><span></span></span>
           </div>
-          <input type="text" class="form-input" id="betCustomizeInput" placeholder="10000 20000 50000" value="10000 20000 50000" inputmode="numeric">
+          <input type="text" class="form-input" id="betCustomizeInput" placeholder="10 20 50" value="10 20 50" inputmode="numeric">
           <div class="form-error" id="betCustomizeError"></div>
         </div>
       </div>
@@ -445,7 +481,7 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label"><span data-t="base_amount">Base Amount</span> · <span id="riskMinInline"></span></label>
-            <input type="number" class="form-input" id="riskBaseInput" value="10000" min="10000" step="1000" inputmode="numeric">
+            <input type="number" class="form-input" id="riskBaseInput" value="10" min="10" step="10" inputmode="numeric">
           </div>
           <div class="form-group">
             <label class="form-label" data-t="percentage">Percentage (%)</label>
@@ -459,7 +495,7 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label"><span data-t="base_amount">Base Amount</span> · <span id="multMinInline"></span></label>
-            <input type="number" class="form-input" id="multBaseInput" value="10000" min="10000" step="1000" inputmode="numeric">
+            <input type="number" class="form-input" id="multBaseInput" value="10" min="10" step="10" inputmode="numeric">
           </div>
           <div class="form-group">
             <label class="form-label" data-t="multiplier">Multiplier (×)</label>
@@ -501,7 +537,7 @@
       </div>
       <div class="conditional-section" id="secPrediction">
         <div class="form-label" style="margin-bottom:7px;" data-t="select_pred">Select Prediction System</div>
-        <div class="opt-grid c2" id="predictionOptions"></div>
+        <div class="opt-grid c2" id="predictionOptions" style="grid-template-columns:1fr;"></div>
       </div>
     </div>
 
@@ -771,16 +807,16 @@ function getFirebaseRootForCode(codeId) {
 
 /* ═══════════════════════════════════════════════════════
    BET AMOUNT MINIMUMS — per platform / game
-   Ck Lottery : WinGo 10,000 / TRX 100,000
-   6Win       : WinGo 100,000 / TRX 100,000
-   BigWin     : WinGo 10,000 / TRX 10,000
-   Shwe       : WinGo 10,000 / TRX 10,000
+   Ck Lottery : WinGo 10 / TRX 100
+   6Win       : WinGo 100 / TRX 100
+   BigWin     : WinGo 10 / TRX 10
+   Shwe       : WinGo 10 / TRX 10
    ═══════════════════════════════════════════════════════ */
 const BET_MIN = {
-    'Ck Lottery':   { wingo: 10000,  trx: 100000 },
-    '6Win':         { wingo: 100000, trx: 100000 },
-    'BigWin':       { wingo: 10000,  trx: 10000 },
-    'Shwe Lottery': { wingo: 10000,  trx: 10000 }
+    'Ck Lottery':   { wingo: 10,  trx: 100 },
+    '6Win':         { wingo: 100, trx: 100 },
+    'BigWin':       { wingo: 10,  trx: 10 },
+    'Shwe Lottery': { wingo: 10,  trx: 10 }
 };
 function isTrxGame(game) { return String(game || '').toUpperCase().indexOf('TRX') === 0; }
 function getBetMin(platform, game) {
@@ -927,6 +963,7 @@ function applyLang() {
         usel.options[4].textContent = tr('useUnlimited');
         usel.value = cur;
     }
+    syncAllCustomSelects();
     renderConn();
     updateBetMins();
     updatePredictionOptions();
@@ -968,6 +1005,111 @@ window.addEventListener('storage', e => {
 });
 setTheme(localStorage.getItem('appTheme') === 'dark' ? 'dark' : 'light');
 lang = localStorage.getItem('appLang') === 'mm' ? 'mm' : 'en';
+
+/* ═══════════════════════════════════════════════════════
+   CUSTOM SELECT — styled dropdown over the native <select>
+   (the native select stays in the DOM hidden, so all form
+   logic / payload values keep working unchanged)
+   mode 'text'    → trigger shows the selected option label
+   mode 'number'  → trigger shows only the index number
+   ═══════════════════════════════════════════════════════ */
+const CS_STATE = { menu: null, openSel: null };
+function csEnsureMenu() {
+    if (CS_STATE.menu) return CS_STATE.menu;
+    const m = document.createElement('div');
+    m.className = 'cs-menu';
+    m.addEventListener('pointerdown', e => e.stopPropagation());
+    document.body.appendChild(m);
+    CS_STATE.menu = m;
+    return m;
+}
+function csDisplay(sel) {
+    if (sel._csMode === 'number') return num(sel.value);
+    const opt = sel.options[sel.selectedIndex];
+    return opt ? opt.textContent : '';
+}
+function csSync(sel) {
+    const trig = sel._csTrigger;
+    if (trig) trig.querySelector('.cs-val').textContent = csDisplay(sel);
+}
+function syncAllCustomSelects() {
+    document.querySelectorAll('select.cs-native').forEach(s => csSync(s));
+}
+function csClose() {
+    if (CS_STATE.menu) CS_STATE.menu.classList.remove('open');
+    if (CS_STATE.openSel && CS_STATE.openSel._csTrigger) CS_STATE.openSel._csTrigger.closest('.cs').classList.remove('open');
+    CS_STATE.openSel = null;
+}
+function csOpen(sel) {
+    const m = csEnsureMenu();
+    const trig = sel._csTrigger;
+    if (!trig) return;
+    const rect = trig.getBoundingClientRect();
+    m.innerHTML = '';
+    Array.from(sel.options).forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cs-item' + (o.selected ? ' sel' : '') + (o.disabled ? ' dis' : '');
+        b.textContent = o.textContent;
+        if (!o.disabled) b.addEventListener('click', () => {
+            if (String(sel.value) !== String(o.value)) {
+                sel.value = o.value;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            csSync(sel);
+            csClose();
+        });
+        m.appendChild(b);
+    });
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    const mw = Math.max(rect.width, 268);
+    m.style.width = mw + 'px';
+    m.style.maxHeight = '264px';
+    m.style.visibility = 'hidden';
+    m.style.display = 'block';
+    const mh = Math.min(m.scrollHeight, 264);
+    let left = rect.left;
+    if (left + mw > vw - 8) left = vw - 8 - mw;
+    if (left < 8) left = 8;
+    let top = rect.bottom + 6;
+    if (top + mh > vh - 8) top = Math.max(8, rect.top - mh - 6);
+    m.style.left = left + 'px';
+    m.style.top = top + 'px';
+    m.style.visibility = '';
+    m.classList.add('open');
+    trig.closest('.cs').classList.add('open');
+    CS_STATE.openSel = sel;
+}
+function enhanceSelect(sel, mode) {
+    if (!sel) return;
+    if (sel._csTrigger) { sel._csMode = mode || sel._csMode; csSync(sel); return; }
+    sel._csMode = mode || 'text';
+    const wrap = document.createElement('div');
+    wrap.className = 'cs';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    const trig = document.createElement('button');
+    trig.type = 'button';
+    trig.className = 'cs-trigger';
+    trig.innerHTML = '<span class="cs-val"></span><i class="fa-solid fa-chevron-down cs-chev"></i>';
+    wrap.appendChild(trig);
+    sel._csTrigger = trig;
+    sel.classList.add('cs-native');
+    trig.addEventListener('click', e => {
+        e.stopPropagation();
+        if (CS_STATE.openSel === sel) { csClose(); return; }
+        csClose();
+        csOpen(sel);
+    });
+    sel.addEventListener('change', () => csSync(sel));
+    csSync(sel);
+}
+document.addEventListener('pointerdown', e => {
+    if (CS_STATE.openSel && !e.target.closest('.cs-menu') && !e.target.closest('.cs-trigger')) csClose();
+});
+window.addEventListener('scroll', () => csClose(), true);
+window.addEventListener('resize', csClose);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') csClose(); });
 
 /* ═══════════════════════════════════════════════════════
    USER IDENTITY — per-user history isolation
@@ -1093,19 +1235,19 @@ function predOpts() {
         { value: 'wingo30_mini_v11', label: 'Wingo30 Mini V1.1', icon: 'fa-table-cells' },
         { value: 'wingo30_mini_v12', label: 'Wingo30 Mini V1.2', icon: 'fa-table-cells' },
         { value: 'wingo30_mini_v13', label: 'Wingo30 Mini V1.3', icon: 'fa-table-cells' },
-        { value: 'wingo30_code_pred', label: 'Betting System•Wingo30 Premium Code Prediction', icon: 'fa-microchip' },
+        { value: 'wingo30_code_pred', label: 'Wingo30 Premium Code Prediction', icon: 'fa-microchip' },
         { value: 'wingo1_s1', label: 'Wingo1 S-1', icon: 'fa-tower-broadcast' },
         { value: 'wingo1_s2', label: 'Wingo1 S-2', icon: 'fa-tower-broadcast' },
         { value: 'wingo1_mini_v11', label: 'Wingo1 Mini V1.1', icon: 'fa-table-cells' },
         { value: 'wingo1_mini_v12', label: 'Wingo1 Mini V1.2', icon: 'fa-table-cells' },
         { value: 'wingo1_mini_v13', label: 'Wingo1 Mini V1.3', icon: 'fa-table-cells' },
-        { value: 'wingo1_code_pred', label: 'Betting System•Wingo1 Premium Code Prediction', icon: 'fa-microchip' },
+        { value: 'wingo1_code_pred', label: 'Wingo1 Premium Code Prediction', icon: 'fa-microchip' },
         { value: 'trx1_s1', label: 'TRX1 S-1', icon: 'fa-tower-broadcast' },
         { value: 'trx1_s2', label: 'TRX1 S-2', icon: 'fa-tower-broadcast' },
         { value: 'trx1_mini_v11', label: 'TRX1 Mini V1.1', icon: 'fa-table-cells' },
         { value: 'trx1_mini_v12', label: 'TRX1 Mini V1.2', icon: 'fa-table-cells' },
         { value: 'trx1_mini_v13', label: 'TRX1 Mini V1.3', icon: 'fa-table-cells' },
-        { value: 'trx1_hash_pred', label: 'Betting System•Trx1 Hash Value Prediction', icon: 'fa-microchip' }
+        { value: 'trx1_hash_pred', label: 'Trx1 Hash Value Prediction', icon: 'fa-microchip' }
     ];
 }
 function getPredictionOptionsFor(platform, game) {
@@ -1143,7 +1285,7 @@ function getLoseSysOptions() {
     const opts = LOSE_SYS_BASE_LABELS.map((lbl, i) => ({ idx: i + 1, label: (i + 1) + ' - ' + lbl }));
     const preds = getPredictionOptionsFor(platform, game) || [];
     preds.forEach(p => {
-        const lbl = p.label.indexOf('Betting System') === 0 ? p.label : 'Betting System•' + p.label;
+        const lbl = p.label;
         opts.push({ idx: opts.length + 1, label: (opts.length + 1) + ' - ' + lbl });
     });
     opts.push({ idx: opts.length + 1, label: (opts.length + 1) + ' - Disabled', disabled: true });
@@ -1161,6 +1303,7 @@ function refreshLoseSysSelects() {
         const cur = parseInt(sel.value, 10) || 1;
         sel.innerHTML = opts.map(o => '<option value="' + o.idx + '"' + (o.disabled ? ' class="opt-disabled"' : '') + '>' + escapeHtml(o.label) + '</option>').join('');
         sel.value = String(opts.some(o => o.idx === cur) ? cur : 1);
+        csSync(sel);
     });
 }
 
@@ -1252,7 +1395,7 @@ function createPairRowEl(key, data) {
     if (key === 'loseSys') {
         const cVal = (data && data.C != null) ? data.C : cfg.defaults.C;
         const sel = row.querySelector('select[data-pair-field="C"]');
-        if (sel) sel.value = String(cVal);
+        if (sel) { sel.value = String(cVal); enhanceSelect(sel, 'number'); }
     }
     return row;
 }
@@ -1433,9 +1576,9 @@ function updateBetMins() {
     const cErr = document.getElementById('betCustomizeError');
     if (cErr) cErr.textContent = tr('err_customize_a') + ' ' + minTxt + ' ' + tr('err_customize_b');
     const rErr = document.getElementById('riskBaseError');
-    if (rErr) rErr.textContent = tr('err_base_a') + ' ' + minTxt;
+    if (rErr) rErr.textContent = tr('err_base_a') + ' ' + minTxt + ' ' + tr('err_customize_b');
     const mErr = document.getElementById('multBaseError');
-    if (mErr) mErr.textContent = tr('err_base_a') + ' ' + minTxt;
+    if (mErr) mErr.textContent = tr('err_base_a') + ' ' + minTxt + ' ' + tr('err_customize_b');
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -1660,7 +1803,7 @@ function validateForm() {
         const pct = parseInt(document.getElementById('riskPctInput').value, 10);
         const errEl = document.getElementById('riskBaseError');
         const inEl = document.getElementById('riskBaseInput');
-        const bad = isNaN(base) || base < min || !pct || pct < 1 || pct > 100;
+        const bad = isNaN(base) || base < min || base % 10 !== 0 || !pct || pct < 1 || pct > 100;
         if (bad) { errEl.classList.add('active'); inEl.classList.add('error'); ok = false; }
         else { errEl.classList.remove('active'); inEl.classList.remove('error'); }
     } else if (betType === 'multiple') {
@@ -1668,7 +1811,7 @@ function validateForm() {
         const mult = parseInt(document.getElementById('multValInput').value, 10);
         const errEl = document.getElementById('multBaseError');
         const inEl = document.getElementById('multBaseInput');
-        const bad = isNaN(base) || base < min || !mult || mult < 2;
+        const bad = isNaN(base) || base < min || base % 10 !== 0 || !mult || mult < 2;
         if (bad) { errEl.classList.add('active'); inEl.classList.add('error'); ok = false; }
         else { errEl.classList.remove('active'); inEl.classList.remove('error'); }
     }
@@ -2467,6 +2610,8 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSysConditional();
     updateBetConditional();
     updateBetMins();
+    enhanceSelect(document.getElementById('expirySelect'), 'text');
+    enhanceSelect(document.getElementById('usageSelect'), 'text');
     attachOptionListeners();
     attachFieldListeners();
     refreshVisualState();
