@@ -199,6 +199,25 @@ body.dark .stat-val.low { color: #f87171; }
   .stat-val { font-size: 12px; }
   .terminal-line { font-size: 10.5px; }
 }
+
+/* ===== V1.3: white terminal text + compact Next Prediction block ===== */
+.terminal-box .hero-label{color:#ffffff!important}
+.terminal-line .prompt{color:#ffffff!important}
+.terminal-line .text{color:#ffffff!important}
+.blinking-cursor{background:#ffffff!important}
+.result-box{min-height:0!important;padding:12px 14px!important;box-shadow:none!important}
+.result-box .hero-head{margin-bottom:8px!important}
+.result-box .hero-label{color:var(--text-dark)!important}
+.result-area{align-items:stretch!important;gap:5px!important}
+.np-row{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg-page);border-radius:8px;font-family:var(--font-mono);line-height:1.35}
+.np-k{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dark);flex-shrink:0}
+.np-sep{color:var(--text-muted);font-weight:700}
+.np-v{font-size:12px;font-weight:800;color:var(--text-dark);word-break:break-all}
+.np-v.np-pred.big{color:var(--color-big)}
+.np-v.np-pred.small{color:var(--color-small)}
+.np-v.np-rate.low{color:var(--color-low)}
+.np-v.np-rate.medium{color:var(--color-med)}
+.np-v.np-rate.high{color:var(--color-high)}
 </style>
 </head>
 <body>
@@ -238,15 +257,12 @@ body.dark .stat-val.low { color: #f87171; }
 
   <section class="result-box" id="resultBox">
     <div class="hero-head">
-      <span class="hero-label" data-en="Prediction Result" data-mm="ခန့်မှန်းချက် ရလဒ်">Prediction Result</span>
+      <span class="hero-label" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span>
     </div>
     <div class="result-area" id="resultArea">
-      <div class="result-value" id="resultValue">-</div>
-      <div class="result-confidence">
-        <span class="conf-label" data-en="Confidence" data-mm="ယုံကြည်မှု">Confidence</span>
-        <div class="conf-track"><div class="conf-fill" id="confFill"></div></div>
-        <span class="conf-text" id="confText">-</span>
-      </div>
+      <div class="np-row"><span class="np-k" data-en="Next Period Number" data-mm="နောက် ကာလ နံပါတ်">Next Period Number</span><span class="np-sep">-</span><span class="np-v np-period" id="npPeriod">---</span></div>
+      <div class="np-row"><span class="np-k" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span><span class="np-sep">-</span><span class="np-v np-pred" id="npValue">-</span></div>
+      <div class="np-row"><span class="np-k" data-en="Prediction Rate" data-mm="ခန့်မှန်းချက် အဆင့်">Prediction Rate</span><span class="np-sep">-</span><span class="np-v np-rate" id="npRate">-</span></div>
     </div>
   </section>
 
@@ -302,7 +318,7 @@ var db = null, listener = null, currentResults = [], displayedHistory = [], last
 var typeTimer = null, currentLine = 0;
 
 var T = {
-  en: { t1:"Initializing sequence...",t2:"Fetching historical data...",t3:"Applying Mirror & Breakout strategy...",t4:"Computation complete.",conn:'Live',conn_ing:'Connecting...',conn_err:'Offline',win:'Win',lose:'Lose',wait:'-',big:'BIG',small:'SMALL',low:'Low',med:'Med',high:'High' },
+  en: { t1:"Initializing sequence...",t2:"Fetching historical data...",t3:"Applying Mirror & Breakout strategy...",t4:"Computation complete.",conn:'Live',conn_ing:'Connecting...',conn_err:'Offline',win:'Win',lose:'Lose',wait:'-',big:'BIG',small:'SMALL',low:'Low',med:'Medium',high:'High' },
   mm: { t1:"စနစ်စတင်နေသည်...",t2:"မှတ်တမ်းများရှာဖွေနေသည်...",t3:"ခန့်မှန်းချက်တွက်ချက်နေသည်...",t4:"တွက်ချက်မှုပြီးစီးပါပြီ။",conn:'ချိတ်ဆက်ပြီး',conn_ing:'ချိတ်ဆက်နေသည်...',conn_err:'ချိတ်ဆက်မှုမရှိ',win:'အနိုင်',lose:'ရှုံး',wait:'-',big:'ကြီး',small:'သေး',low:'နည်း',med:'အလယ်',high:'မြင့်' }
 };
 function t(k) { return (T[currentLang] && T[currentLang][k]) || k; }
@@ -382,19 +398,30 @@ function renderPrediction(forceAnalyze) {
   else { clearTerminal(); currentLine = 4; updateTerminalTexts(); document.getElementById('cursor').style.display = 'none'; revealResult(pred); }
 }
 
+function getNextPeriodFull(issue) { var s = String(issue == null ? '' : issue).replace(/\D/g, ''); if (!s) return '---'; try { var n = BigInt(s) + 1n; var ns = n.toString(); if (s.length > ns.length) ns = ns.padStart(s.length, '0'); return ns; } catch(e) { return '---'; } }
+
 function revealResult(pred) {
-  var area = document.getElementById('resultArea'), valEl = document.getElementById('resultValue'), confFill = document.getElementById('confFill'), confTxt = document.getElementById('confText');
-  area.classList.add('show'); valEl.textContent = t(pred.value.toLowerCase());
-  valEl.classList.toggle('is-small', pred.value === 'SMALL');
-  var pct = pred.confidence === 'high' ? 85 : pred.confidence === 'medium' ? 55 : 30;
-  confFill.style.width = pct + '%';
-  confFill.className = 'conf-fill ' + pred.confidence;
-  confTxt.className = 'conf-text ' + pred.confidence;
-  var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'med' : 'low');
-  confTxt.textContent = t(confKey);
+  var area = document.getElementById('resultArea');
+  var pEl = document.getElementById('npPeriod'), vEl = document.getElementById('npValue'), rEl = document.getElementById('npRate');
+  if (!area || !pEl || !vEl || !rEl) return;
+  area.classList.add('show');
+  var latest = currentResults[0] || {};
+  pEl.textContent = getNextPeriodFull(latest.issueNumber != null ? latest.issueNumber : latest.period);
+  vEl.textContent = t(pred.value.toLowerCase());
+  vEl.className = 'np-v np-pred ' + pred.value.toLowerCase();
+  var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'medium' : 'low');
+  rEl.textContent = t(confKey === 'medium' ? 'med' : confKey);
+  rEl.className = 'np-v np-rate ' + confKey;
 }
 
-function updateResultLabels() { var pred = calculatePrediction(currentResults); if (!pred) return; var confTxt = document.getElementById('confText'); if (confTxt) { var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'med' : 'low'); confTxt.textContent = t(confKey); } }
+
+function updateResultLabels() {
+  var pred = calculatePrediction(currentResults);
+  if (!pred) return;
+  var vEl = document.getElementById('npValue'), rEl = document.getElementById('npRate');
+  if (vEl) { vEl.textContent = t(pred.value.toLowerCase()); vEl.className = 'np-v np-pred ' + pred.value.toLowerCase(); }
+  if (rEl) { var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'medium' : 'low'); rEl.textContent = t(confKey === 'medium' ? 'med' : confKey); rEl.className = 'np-v np-rate ' + confKey; }
+}
 
 function renderStats() {
   var latestEl = document.getElementById('latestPeriodVal'), accEl = document.getElementById('accuracyVal'), rateEl = document.getElementById('rateVal');
