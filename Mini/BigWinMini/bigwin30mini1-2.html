@@ -113,7 +113,7 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
   align-items: center;
   gap: 8px;
   font-size: 17px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   line-height: 1.2;
@@ -124,7 +124,7 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
   align-items: center;
   padding: 2px 8px;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #b45309;
@@ -142,7 +142,7 @@ body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rg
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-muted);
 }
 .pulse-dot {
@@ -193,17 +193,17 @@ body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rg
 .cd-icon {
   width: 28px; height: 28px;
   border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent-2);
+  background: #eef1f5;
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 900;
 }
+body.dark .cd-icon { background: rgba(148,163,184,0.16); color: #94a3b8; }
+.cd-icon svg { width: 15px; height: 15px; display: block; }
 .cd-label {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -211,7 +211,7 @@ body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rg
 .cd-value {
   font-family: 'SF Mono', ui-monospace, monospace;
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -219,79 +219,126 @@ body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rg
 }
 .cd-value.urgent { color: var(--red); }
 
-/* ===== PREDICTION HERO ===== */
+/* ===== PREDICTION CARD (V1.3, light green) ===== */
 .pred-hero {
   position: relative;
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 18px;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.35s, border-color 0.35s;
+  background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 4px 18px rgba(74,222,128,0.14);
   overflow: hidden;
   animation: fadeUp 0.5s var(--spring) 120ms both;
+  transition: background 0.35s, border-color 0.35s;
 }
-.pred-hero.ready.big { border-color: rgba(234,179,8,0.4); }
-.pred-hero.ready.small { border-color: rgba(37,99,235,0.4); }
-body.dark .pred-hero.ready.big { border-color: rgba(250,204,21,0.3); }
-body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
-
+body.dark .pred-hero {
+  background: linear-gradient(180deg, rgba(34,197,94,0.16), rgba(22,163,74,0.08));
+  border-color: rgba(74,222,128,0.32);
+  box-shadow: 0 4px 18px rgba(22,163,74,0.18);
+}
 .hero-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .hero-label {
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: #15803d;
   display: flex;
   align-items: center;
   gap: 7px;
 }
+body.dark .hero-label { color: #86efac; }
 .hero-label::before {
   content: '';
   width: 5px; height: 5px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent-glow);
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74,222,128,0.7);
 }
+.hero-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #bbf7d0;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #16a34a;
+}
+body.dark .hero-state { background: rgba(15,23,42,0.45); border-color: rgba(74,222,128,0.3); color: #86efac; }
+.hero-state i {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: dotBounce 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+.pred-hero.ready .hero-state { display: none; }
+
+.hero-period-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid #bbf7d0;
+  border-radius: 11px;
+}
+body.dark .hero-period-row { background: rgba(15,23,42,0.4); border-color: rgba(74,222,128,0.25); }
+.hero-period-key {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #16a34a;
+}
+body.dark .hero-period-key { color: #86efac; }
 .hero-period {
   font-family: 'SF Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 10px;
-  background: var(--bg-soft);
-  border-radius: 7px;
-  color: var(--text);
-  transition: background 0.3s;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #14532d;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-align: center;
+  word-break: break-all;
 }
+body.dark .hero-period { color: #dcfce7; }
 
+/* Analyzing state (light green animation) */
 .analyzing-state {
   display: none;
   flex-direction: column;
-  gap: 14px;
-  padding: 8px 0 6px;
+  gap: 10px;
+  padding: 4px 3px 4px;
 }
 .analyzing-state.show { display: flex; }
-
 .analyzing-track {
   position: relative;
   height: 2px;
-  background: var(--border);
+  background: #bbf7d0;
   border-radius: 1px;
   overflow: hidden;
 }
+body.dark .analyzing-track { background: rgba(74,222,128,0.25); }
 .analyzing-beam {
   position: absolute;
   top: 0; left: 0;
   height: 100%;
   width: 40%;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, #4ade80, transparent);
   border-radius: 1px;
   animation: beamSlide 1.4s ease-in-out infinite;
 }
@@ -299,11 +346,10 @@ body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
   0% { left: -40%; }
   100% { left: 100%; }
 }
-
 .analyzing-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #15803d;
   text-align: center;
   min-height: 20px;
   display: flex;
@@ -311,7 +357,9 @@ body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
   justify-content: center;
   gap: 2px;
   letter-spacing: 0.01em;
+  transition: opacity 0.2s;
 }
+body.dark .analyzing-label { color: #86efac; }
 .analyzing-label.swap { animation: labelSwap 0.35s ease; }
 @keyframes labelSwap {
   0% { opacity: 0; transform: translateY(4px); }
@@ -325,7 +373,7 @@ body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
 .analyzing-label .dots span {
   width: 4px; height: 4px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #4ade80;
   animation: dotBounce 1.2s ease-in-out infinite;
 }
 .analyzing-label .dots span:nth-child(2) { animation-delay: 0.15s; }
@@ -334,27 +382,28 @@ body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
   0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
   40% { transform: translateY(-4px); opacity: 1; }
 }
-
 .analyzing-progress {
   height: 3px;
-  background: var(--bg-soft);
+  background: rgba(187,247,208,0.7);
   border-radius: 2px;
   overflow: hidden;
 }
+body.dark .analyzing-progress { background: rgba(74,222,128,0.2); }
 .analyzing-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, #86efac, #4ade80);
   border-radius: 2px;
   transition: width 0.45s var(--ease);
 }
 
+/* Result state */
 .result-state {
   display: none;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0 6px;
+  gap: 10px;
+  padding: 0 0 2px;
 }
 .result-state.show {
   display: flex;
@@ -364,46 +413,61 @@ body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
   0% { opacity: 0; transform: scale(0.94); }
   100% { opacity: 1; transform: scale(1); }
 }
-
+.result-tile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 12px 12px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #bbf7d0;
+  border-radius: 13px;
+}
+body.dark .result-tile { background: rgba(15,23,42,0.45); border-color: rgba(74,222,128,0.28); }
+.result-key {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #16a34a;
+}
+body.dark .result-key { color: #86efac; }
 .result-value {
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
   padding: 2px 0;
   text-transform: uppercase;
+  color: #16a34a;
   transition: color 0.2s;
 }
-.pred-hero.big .result-value { color: #eab308; }
-.pred-hero.small .result-value { color: #2563eb; }
-body.dark .pred-hero.small .result-value { color: #60a5fa; }
-body.dark .pred-hero.big .result-value { color: #facc15; }
-
+body.dark .result-value { color: #86efac; }
 .result-confidence {
   display: flex;
   align-items: center;
   gap: 9px;
   width: 100%;
-  max-width: 200px;
-  padding: 6px 10px;
-  background: var(--bg-soft);
-  border-radius: 8px;
+  padding: 0 2px;
 }
 .conf-label {
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-subtle);
+  color: #16a34a;
   flex-shrink: 0;
 }
+body.dark .conf-label { color: #86efac; }
 .conf-track {
   flex: 1;
   height: 3px;
-  background: var(--border);
+  background: rgba(187,247,208,0.9);
   border-radius: 2px;
   overflow: hidden;
 }
+body.dark .conf-track { background: rgba(74,222,128,0.22); }
 .conf-fill {
   height: 100%;
   border-radius: 2px;
@@ -415,7 +479,7 @@ body.dark .pred-hero.big .result-value { color: #facc15; }
 .conf-fill.high { background: var(--green); }
 .conf-text {
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   flex-shrink: 0;
@@ -453,14 +517,14 @@ body.dark .conf-text.medium { color: #facc15; }
 .stat-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .stat-key {
   font-size: 8.5px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-subtle);
 }
 .stat-val {
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -471,7 +535,7 @@ body.dark .conf-text.medium { color: #facc15; }
   100% { transform: translateY(0); opacity: 1; }
 }
 
-/* ===== INFO STRIP ===== */
+/* ===== INFO STRIP (Latest Period / Accuracy / Rate) ===== */
 .info-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -491,7 +555,7 @@ body.dark .conf-text.medium { color: #facc15; }
 }
 .info-key {
   font-size: 8.5px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-subtle);
@@ -501,7 +565,7 @@ body.dark .conf-text.medium { color: #facc15; }
 }
 .info-val {
   font-size: 13.5px;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -533,7 +597,7 @@ body.dark .info-val.warn { color: #facc15; }
 }
 .history-title {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -556,7 +620,7 @@ body.dark .info-val.warn { color: #facc15; }
   color: var(--green);
   border-radius: 999px;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   opacity: 0;
@@ -595,84 +659,100 @@ body.dark .info-val.warn { color: #facc15; }
   table-layout: fixed;
 }
 .history-table th {
-  padding: 10px 8px;
+  padding: 10px 5px;
   text-align: left;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--text-subtle);
   background: var(--bg-soft);
   border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+  white-space: normal;
+  line-height: 1.25;
 }
-.history-table th:first-child { padding-left: 14px; }
-.history-table th:last-child { padding-right: 14px; text-align: right; }
+.history-table th:first-child { padding-left: 12px; }
+.history-table th.ht-num,
+.history-table th.ht-bs,
+.history-table th.ht-result { text-align: center; }
 .history-table td {
-  padding: 11px 8px;
-  font-size: 12.5px;
-  font-weight: 700;
+  padding: 10px 5px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text);
   border-bottom: 1px solid var(--border-soft);
   vertical-align: middle;
 }
-.history-table td:first-child { padding-left: 14px; }
-.history-table td:last-child { padding-right: 14px; text-align: right; }
+.history-table td:first-child { padding-left: 12px; }
 .history-table tbody tr:last-child td { border-bottom: none; }
 @media (hover: hover) and (pointer: fine) {
   .history-table tbody tr:hover td { background: var(--bg-soft); }
 }
-.hidx {
-  width: 8%;
-  color: var(--text-subtle);
-  font-size: 10px;
-  font-weight: 800;
+.ht-period {
+  width: 28%;
   font-family: 'SF Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: break-all;
 }
-.hperiod {
-  width: 24%;
-  font-family: 'SF Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 800;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hnum { width: 12%; text-align: center; font-weight: 900; font-size: 13px; }
-.hbs { width: 18%; text-align: center; }
-.hwl { width: 38%; text-align: right; }
+.ht-num { width: 9%; text-align: center; font-weight: 600; font-size: 13px; }
+.ht-bs { width: 15%; text-align: center; }
+.ht-premium { width: 28%; }
+.ht-result { width: 20%; text-align: center; }
 
 .bs-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  min-width: 42px;
+  min-width: 36px;
 }
-.bs-chip.big { background: rgba(234,179,8,0.15); color: #eab308; }
-body.dark .bs-chip.big { color: #facc15; }
+.bs-chip.big { background: rgba(234,179,8,0.15); color: #ca8a04; }
+body.dark .bs-chip.big { background: rgba(250,204,21,0.18); color: #facc15; }
 .bs-chip.small { background: rgba(37,99,235,0.12); color: #2563eb; }
-body.dark .bs-chip.small { color: #60a5fa; }
+body.dark .bs-chip.small { background: rgba(96,165,250,0.18); color: #60a5fa; }
 
 .wl-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  min-width: 44px;
+  min-width: 38px;
 }
 .wl-chip.win { background: var(--green-soft); color: var(--green); }
 .wl-chip.lose { background: var(--red-soft); color: var(--red); }
 .wl-chip.wait { background: var(--bg-soft); color: var(--text-subtle); }
+
+.premium-code {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'SF Mono', ui-monospace, monospace;
+}
 
 .row-new td { animation: rowFlash 0.9s ease; }
 @keyframes rowFlash {
@@ -694,21 +774,21 @@ body.dark .bs-chip.small { color: #60a5fa; }
 }
 .empty-title {
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 3px;
 }
 .empty-hint {
   font-size: 11px;
   color: var(--text-subtle);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .last-update {
   text-align: center;
   padding: 6px 0 2px;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-subtle);
   letter-spacing: 0.02em;
 }
@@ -738,7 +818,7 @@ body.dark .bs-chip.small { color: #60a5fa; }
   .history-table td:first-child { padding-left: 10px; }
   .history-table th:last-child { padding-right: 10px; }
   .history-table td:last-child { padding-right: 10px; }
-  .hperiod { font-size: 10px; }
+  .ht-period { font-size: 9px; }
   .pred-hero { padding: 16px 14px; }
 }
 
@@ -748,11 +828,48 @@ body.dark .bs-chip.small { color: #60a5fa; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== V1.3 layout: light green card, index text style, V1.1 history columns ===== */
+body { font-size: 15px; line-height: 1.5; }
+.header-title { font-weight: 700; }
+.history-title { font-weight: 600; }
+.info-val.mono { font-size: 12.5px; white-space: nowrap; word-break: normal; line-height: 1.3; }
+
+/* ===== History size match V1.1 (mobile) ===== */
+.history-table th { padding: 8px 4px !important; font-size: 9px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; white-space: normal !important; line-height: 1.25 !important; }
+.history-table td { padding: 9px 4px !important; font-size: 11px !important; font-weight: 500 !important; vertical-align: middle !important; }
+.history-table th:first-child, .history-table td:first-child { padding-left: 10px !important; }
+.history-table th:last-child, .history-table td:last-child { padding-right: 10px !important; }
+.ht-period { width: 33% !important; font-size: 9.5px !important; font-weight: 500 !important; line-height: 1.25 !important; white-space: normal !important; word-break: break-all !important; overflow: visible !important; text-overflow: clip !important; }
+.ht-num { width: 8% !important; font-size: 12px !important; font-weight: 700 !important; text-align: center !important; }
+.ht-bs { width: 16% !important; text-align: center !important; }
+.ht-premium { width: 24% !important; text-align: center !important; white-space: nowrap !important; }
+.ht-result { width: 19% !important; text-align: center !important; }
+.history-table th.ht-premium { font-size: 7.5px !important; letter-spacing: 0 !important; padding-left: 2px !important; padding-right: 2px !important; white-space: nowrap !important; }
+body.lang-mm .history-table th.ht-premium { font-size: 6.5px !important; }
+.bs-chip, .wl-chip { min-width: 34px !important; font-size: 9px !important; font-weight: 600 !important; padding: 2px 4px !important; letter-spacing: 0.02em !important; }
+.premium-code { display: inline-block !important; vertical-align: middle; font-size: 9px !important; font-weight: 500 !important; padding: 2px 4px !important; letter-spacing: 0 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* ===== Big yellow / Small blue in prediction box ===== */
+.pred-hero.big .result-value { color: #eab308; }
+.pred-hero.small .result-value { color: #2563eb; }
+.pred-hero.big .result-tile { border-color: rgba(234,179,8,0.5); background: rgba(254,249,195,0.6); }
+.pred-hero.small .result-tile { border-color: rgba(37,99,235,0.4); background: rgba(219,234,254,0.65); }
+.pred-hero.big .result-key { color: #a16207; }
+.pred-hero.small .result-key { color: #1d4ed8; }
+body.dark .pred-hero.big .result-value { color: #facc15; }
+body.dark .pred-hero.small .result-value { color: #60a5fa; }
+body.dark .pred-hero.big .result-tile { border-color: rgba(250,204,21,0.4); background: rgba(234,179,8,0.12); }
+body.dark .pred-hero.small .result-tile { border-color: rgba(96,165,250,0.4); background: rgba(37,99,235,0.16); }
+body.dark .pred-hero.big .result-key { color: #fde047; }
+body.dark .pred-hero.small .result-key { color: #93c5fd; }
 </style>
 </head>
 <body>
 
 <div class="app">
+
+  <!-- HEADER -->
   <header class="app-header">
     <h1 class="header-title">
       <span data-en="777 BigWin • WinGo 30 Sec" data-mm="777 BigWin • WinGo 30 စက္ကန့်">777 BigWin • WinGo 30 Sec</span>
@@ -764,31 +881,47 @@ body.dark .bs-chip.small { color: #60a5fa; }
     </div>
   </header>
 
+  <!-- CD BANNER -->
   <div class="cd-banner">
     <div class="cd-label-wrap">
-      <div class="cd-icon">⏱</div>
+      <div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
       <span class="cd-label" data-en="WinGo CD Time" data-mm="WinGo CD အချိန်">WinGo CD Time</span>
     </div>
     <span class="cd-value" id="cdValue">30s</span>
   </div>
 
+  <!-- PREDICTION CARD -->
   <section class="pred-hero" id="predHero">
     <div class="hero-head">
       <span class="hero-label" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span>
+      <span class="hero-state">
+        <i></i>
+        <span class="state-analyzing" data-en="Analyzing" data-mm="စစ်ဆေးနေသည်">Analyzing</span>
+      </span>
+    </div>
+    <div class="hero-period-row">
+      <span class="hero-period-key" data-en="Next Period Number" data-mm="နောက် ကာလ နံပါတ်">Next Period Number</span>
       <span class="hero-period" id="heroPeriod">—</span>
     </div>
 
     <div class="analyzing-state" id="analyzingState">
-      <div class="analyzing-track"><div class="analyzing-beam"></div></div>
+      <div class="analyzing-track">
+        <div class="analyzing-beam"></div>
+      </div>
       <div class="analyzing-label" id="analyzingLabel">
         <span id="analyzingText" data-en="Reading history" data-mm="မှတ်တမ်း ဖတ်နေသည်">Reading history</span>
         <span class="dots"><span></span><span></span><span></span></span>
       </div>
-      <div class="analyzing-progress"><div class="analyzing-progress-fill" id="analyzingProgress"></div></div>
+      <div class="analyzing-progress">
+        <div class="analyzing-progress-fill" id="analyzingProgress"></div>
+      </div>
     </div>
 
     <div class="result-state" id="resultState">
-      <div class="result-value" id="resultValue">BIG</div>
+      <div class="result-tile">
+        <span class="result-key" data-en="Prediction" data-mm="ခန့်မှန်းချက်">Prediction</span>
+        <span class="result-value" id="resultValue">BIG</span>
+      </div>
       <div class="result-confidence">
         <span class="conf-label" data-en="Rate" data-mm="အဆင့်">Rate</span>
         <div class="conf-track"><div class="conf-fill" id="confFill"></div></div>
@@ -797,6 +930,7 @@ body.dark .bs-chip.small { color: #60a5fa; }
     </div>
   </section>
 
+  <!-- STATS -->
   <section class="stats-strip">
     <div class="stat-pill big">
       <div class="stat-dot"></div>
@@ -821,6 +955,7 @@ body.dark .bs-chip.small { color: #60a5fa; }
     </div>
   </section>
 
+  <!-- INFO STRIP (Latest Period / Accuracy / Rate) -->
   <section class="info-strip">
     <div class="info-item">
       <span class="info-key" data-en="Next Period" data-mm="နောက် ကာလ">Next Period</span>
@@ -836,6 +971,7 @@ body.dark .bs-chip.small { color: #60a5fa; }
     </div>
   </section>
 
+  <!-- HISTORY -->
   <section class="history-section">
     <div class="history-head">
       <h2 class="history-title" data-en="History" data-mm="မှတ်တမ်း">History</h2>
@@ -855,12 +991,14 @@ body.dark .bs-chip.small { color: #60a5fa; }
     </div>
     <div class="last-update" id="lastUpdate" style="display:none;"></div>
   </section>
+
 </div>
 
 <script>
 (function(){
 'use strict';
 
+/* ============ CONFIG ============ */
 var firebaseConfig = {
   apiKey: "AIzaSyDj6z3O91NnlQ1zVdripiGhqQMsQhR4_ak",
   authDomain: "ck30-35e97.firebaseapp.com",
@@ -871,38 +1009,52 @@ var firebaseConfig = {
   appId: "1:625630152314:web:c035009eec389371b51dc3"
 };
 var FIREBASE_PATH = "bigwin/default";
-var CD_DURATION = 30;
 
-var db = null, listener = null;
-var currentResults = [], displayedHistory = [];
-var lastSeenKey = null, lastAnalyzedKey = null;
-var analysisTimers = [], analysisActive = false, currentPrediction = null;
-var cdTimer = null, cdSec = CD_DURATION;
+/* ============ STATE ============ */
+var db = null;
+var listener = null;
+var currentResults = [];
+var displayedHistory = [];
+var lastSeenKey = null;
+var lastAnalyzedKey = null;
+var analysisTimers = [];
+var analysisActive = false;
+var currentPrediction = null;
+var cdTimer = null;
+var cdSec = 30;
 var lastUpdateTime = null;
 var currentLang = localStorage.getItem('appLang') || 'en';
 
+/* ============ TRANSLATIONS ============ */
 var T = {
   en: {
-    analyzeHistory: 'Reading history', analyzePattern: 'Analyzing patterns', analyzeCompute: 'Computing prediction',
+    analyzeHistory: 'Reading history',
+    analyzePattern: 'Analyzing patterns',
+    analyzeCompute: 'Computing prediction',
     win: 'Win', lose: 'Lose', wait: '—',
     bigShort: 'BIG', smallShort: 'SMALL',
     low: 'Low', medium: 'Medium', high: 'High',
     connected: 'Connected', connecting: 'Connecting...', error: 'Connection error',
-    lastUpdate: 'Last update', noData: 'No data', waitFeed: 'Waiting for live feed...',
-    colHash: '#', colPeriod: 'Period', colNum: 'Num', colBS: 'B/S', colResult: 'Result'
+    lastUpdate: 'Last update',
+    noData: 'No data', waitFeed: 'Waiting for live feed...',
+    colHash: '#', colPeriod: 'Period', colNum: 'Num', colBS: 'B/S', colPremium: 'Premium / Hash', colResult: 'Result'
   },
   mm: {
-    analyzeHistory: 'မှတ်တမ်း ဖတ်နေသည်', analyzePattern: 'ပုံစံများ စစ်ဆေးနေသည်', analyzeCompute: 'ခန့်မှန်းချက် တွက်ချက်နေသည်',
+    analyzeHistory: 'မှတ်တမ်း ဖတ်နေသည်',
+    analyzePattern: 'ပုံစံများ စစ်ဆေးနေသည်',
+    analyzeCompute: 'ခန့်မှန်းချက် တွက်ချက်နေသည်',
     win: 'အနိုင်', lose: 'ရှုံး', wait: '—',
     bigShort: 'ကြီး', smallShort: 'သေး',
     low: 'နည်း', medium: 'အလယ်', high: 'မြင့်',
     connected: 'ချိတ်ဆက်ပြီး', connecting: 'ချိတ်ဆက်နေသည်...', error: 'ချိတ်ဆက်မှု အမှား',
-    lastUpdate: 'နောက်ဆုံး အပ်ဒိတ်', noData: 'ဒေတာ မရှိပါ', waitFeed: 'တိုက်ရိုက် ဒေတာ စောင့်နေသည်...',
-    colHash: '#', colPeriod: 'ကာလ', colNum: 'ဂဏန်း', colBS: 'ကြီး/သေး', colResult: 'ရလဒ်'
+    lastUpdate: 'နောက်ဆုံး အပ်ဒိတ်',
+    noData: 'ဒေတာ မရှိပါ', waitFeed: 'တိုက်ရိုက် ဒေတာ စောင့်နေသည်...',
+    colHash: '#', colPeriod: 'ကာလ', colNum: 'ဂဏန်း', colBS: 'ကြီး/သေး', colPremium: 'ပရီမီယံ / ဟက်ရှ်', colResult: 'ရလဒ်'
   }
 };
 function t(k) { return (T[currentLang] && T[currentLang][k]) || k; }
 
+/* ============ HELPERS ============ */
 function classifyBS(n) {
   var num = parseInt(n, 10);
   if (isNaN(num)) return null;
@@ -924,7 +1076,7 @@ function getNextPeriod(issue) {
     var n = BigInt(s) + 1n;
     var ns = n.toString();
     if (s.length > ns.length) ns = ns.padStart(s.length, '0');
-    return ns.length > 8 ? ns.slice(-6) : ns;
+    return ns;
   } catch(e) { return '—'; }
 }
 function escapeHtml(s) {
@@ -934,7 +1086,7 @@ function escapeHtml(s) {
 }
 
 /* ========== BigWin PREDICTION LOGIC (Trend + Weighted) ========== */
-function calculatePrediction(history) {
+function predictBase(history) {
   if (!history || history.length < 3) return null;
 
   // Trend follow (last 3 identical)
@@ -961,7 +1113,7 @@ function calculateAccuracyPct(history) {
   if (!history || history.length < 6) return null;
   var correct = 0, total = 0;
   for (var i = 0; i < 3 && i + 5 < history.length; i++) {
-    var pred = calculatePrediction(history.slice(i + 1));
+    var pred = predictBase(history.slice(i + 1));
     var actual = classifyBS(history[i].number);
     if (pred && actual) {
       if (pred === actual) correct++;
@@ -979,7 +1131,7 @@ function calculateRateLabel(history) {
 }
 
 function predictFromHistory(results) {
-  var value = calculatePrediction(results);
+  var value = predictBase(results);
   if (!value) return null;
   var rateLabel = calculateRateLabel(results);
   var confidence = 'medium';
@@ -989,12 +1141,24 @@ function predictFromHistory(results) {
   return { value: value, confidence: confidence };
 }
 
-/* ========== THEME ========== */
+/* adapter for V1.2 (ck30) layout */
+function calculatePrediction(history) {
+  var v = predictBase(history);
+  return v ? { value: v } : null;
+}
+function calculateRate(history) {
+  var pct = calculateAccuracyPct(history);
+  if (pct === null || pct === undefined) return null;
+  return { pct: pct, label: pct < 33 ? 'low' : pct <= 66 ? 'medium' : 'high' };
+}
+
+
+/* ============ THEME (sync only, no toggle) ============ */
 function applyTheme(theme) {
   document.body.classList.toggle('dark', theme === 'dark');
 }
 
-/* ========== LANGUAGE ========== */
+/* ============ LANGUAGE ============ */
 function applyLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('appLang', lang);
@@ -1023,12 +1187,12 @@ function applyLanguage(lang) {
 }
 
 function updateResultLabels() {
-  var pred = predictFromHistory(currentResults);
+  var rate = calculateRate(currentResults);
   var confText = document.getElementById('confText');
   if (!confText) return;
-  if (!pred) { confText.textContent = '—'; return; }
-  confText.className = 'conf-text ' + pred.confidence;
-  confText.textContent = t(pred.confidence);
+  if (!rate) { confText.textContent = '—'; return; }
+  confText.className = 'conf-text ' + rate.label;
+  confText.textContent = t(rate.label);
 }
 
 function updateConnectionText() {
@@ -1040,6 +1204,7 @@ function updateConnectionText() {
   setConnection(cls);
 }
 
+/* ============ CONNECTION ============ */
 function setConnection(state) {
   var dot = document.getElementById('pulseDot');
   var txt = document.getElementById('connectionText');
@@ -1051,7 +1216,7 @@ function setConnection(state) {
   }
 }
 
-/* ========== STATS ========== */
+/* ============ STATS ============ */
 function renderStats() {
   var big = 0, small = 0;
   currentResults.forEach(function(r){
@@ -1075,7 +1240,7 @@ function setStatValue(id, val) {
   el.classList.add('flip');
 }
 
-/* ========== INFO STRIP ========== */
+/* ============ INFO STRIP ============ */
 function renderInfoStrip() {
   var latestEl = document.getElementById('latestPeriodVal');
   var accEl = document.getElementById('accuracyVal');
@@ -1089,25 +1254,25 @@ function renderInfoStrip() {
   }
 
   var latest = currentResults[0];
-  if (latestEl) latestEl.textContent = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
+  if (latestEl) {
+    var np = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
+    latestEl.textContent = np.length > 5 ? np.slice(-5) : np;
+  }
 
-  var acc = calculateAccuracyPct(currentResults);
+  var rate = calculateRate(currentResults);
   if (accEl) {
-    if (acc !== null) {
-      accEl.textContent = acc + '%';
+    if (rate) {
+      accEl.textContent = rate.pct + '%';
       accEl.className = 'info-val';
     } else {
       accEl.textContent = '—';
       accEl.className = 'info-val';
     }
   }
-
-  var rate = calculateRateLabel(currentResults);
   if (rateEl) {
     if (rate) {
-      rateEl.textContent = t(rate.toLowerCase());
-      rateEl.className = 'info-val ' +
-        (rate === 'High' ? 'ok' : rate === 'Medium' ? 'warn' : 'bad');
+      rateEl.textContent = t(rate.label);
+      rateEl.className = 'info-val ' + rate.label.replace('medium', 'warn').replace('high', 'ok').replace('low', 'bad');
     } else {
       rateEl.textContent = '—';
       rateEl.className = 'info-val';
@@ -1115,10 +1280,10 @@ function renderInfoStrip() {
   }
 }
 
-/* ========== CD TIMER ========== */
+/* ============ CD TIMER ============ */
 function startCD() {
   if (cdTimer) clearInterval(cdTimer);
-  cdSec = CD_DURATION;
+  cdSec = 30;
   updateCD();
   cdTimer = setInterval(function(){
     cdSec = Math.max(0, cdSec - 1);
@@ -1133,7 +1298,7 @@ function updateCD() {
   el.classList.toggle('urgent', cdSec <= 5 && cdSec > 0);
 }
 
-/* ========== ANALYSIS ANIMATION ========== */
+/* ============ ANALYSIS ANIMATION ============ */
 function clearAnalysisTimers() {
   analysisTimers.forEach(function(id){ clearTimeout(id); });
   analysisTimers = [];
@@ -1206,6 +1371,7 @@ function runAnalysis(callback) {
   }, 1500));
 }
 
+/* ============ PREDICTION REVEAL ============ */
 function revealResult(pred) {
   var hero = document.getElementById('predHero');
   var resultState = document.getElementById('resultState');
@@ -1223,18 +1389,21 @@ function revealResult(pred) {
     hero.classList.toggle('small', pred.value === 'SMALL');
   }
 
-  var pct = pred.confidence === 'high' ? 85 : pred.confidence === 'medium' ? 60 : 35;
+  var rate = calculateRate(currentResults);
+  var label = rate ? rate.label : 'medium';
+  var pct = rate ? rate.pct : 50;
 
   if (confFill) {
-    confFill.className = 'conf-fill ' + pred.confidence;
-    confFill.style.width = pct + '%';
+    confFill.className = 'conf-fill ' + label;
+    confFill.style.width = Math.max(10, pct) + '%';
   }
   if (confText) {
-    confText.className = 'conf-text ' + pred.confidence;
-    confText.textContent = t(pred.confidence);
+    confText.className = 'conf-text ' + label;
+    confText.textContent = t(label);
   }
 }
 
+/* ============ RENDER PREDICTION ============ */
 function renderPrediction(forceAnalyze) {
   var periodEl = document.getElementById('heroPeriod');
   var analyzingState = document.getElementById('analyzingState');
@@ -1250,7 +1419,7 @@ function renderPrediction(forceAnalyze) {
   var latest = currentResults[0];
   var latestKey = periodKey(latest);
   var nextPeriod = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
-  var pred = predictFromHistory(currentResults);
+  var pred = calculatePrediction(currentResults);
 
   if (periodEl) periodEl.textContent = '#' + nextPeriod;
 
@@ -1264,13 +1433,15 @@ function renderPrediction(forceAnalyze) {
 
   if (needsAnalysis) {
     lastAnalyzedKey = latestKey;
-    runAnalysis(function(){ revealResult(pred); });
+    runAnalysis(function(){
+      revealResult(pred);
+    });
   } else {
     revealResult(pred);
   }
 }
 
-/* ========== HISTORY ========== */
+/* ============ HISTORY RENDER ============ */
 function renderHistory() {
   var container = document.getElementById('historyContainer');
   if (!container) return;
@@ -1285,17 +1456,19 @@ function renderHistory() {
   }
 
   var html = '<div class="history-wrap"><table class="history-table"><thead><tr>' +
-    '<th class="hidx">' + escapeHtml(t('colHash')) + '</th>' +
-    '<th class="hperiod">' + escapeHtml(t('colPeriod')) + '</th>' +
-    '<th class="hnum">' + escapeHtml(t('colNum')) + '</th>' +
-    '<th class="hbs">' + escapeHtml(t('colBS')) + '</th>' +
-    '<th class="hwl">' + escapeHtml(t('colResult')) + '</th>' +
+    '<th class="ht-period">' + escapeHtml(t('colPeriod')) + '</th>' +
+    '<th class="ht-num">' + escapeHtml(t('colNum')) + '</th>' +
+    '<th class="ht-bs">' + escapeHtml(t('colBS')) + '</th>' +
+    '<th class="ht-premium">' + escapeHtml(t('colPremium')) + '</th>' +
+    '<th class="ht-result">' + escapeHtml(t('colResult')) + '</th>' +
     '</tr></thead><tbody>';
 
   displayedHistory.forEach(function(r, i) {
     var bs = classifyBS(r.number);
     var period = displayPeriod(periodKey(r));
     var num = (r.number != null) ? r.number : '—';
+    var prem = (r.premium || r.hashValue || r.blockHashtag || r.hash || '—').toString();
+    if (prem.length > 24) prem = prem.slice(-8);
 
     var idxInFull = currentResults.findIndex(function(x){ return periodKey(x) === periodKey(r); });
     var histBefore = idxInFull >= 0 ? currentResults.slice(idxInFull + 1) : [];
@@ -1303,7 +1476,7 @@ function renderHistory() {
 
     var wlClass = 'wait', wlText = '—';
     if (pred && bs) {
-      if (pred === bs) { wlClass = 'win'; wlText = t('win'); }
+      if (pred.value === bs) { wlClass = 'win'; wlText = t('win'); }
       else { wlClass = 'lose'; wlText = t('lose'); }
     } else if (histBefore.length < 3) {
       wlClass = 'wait'; wlText = '—';
@@ -1312,13 +1485,13 @@ function renderHistory() {
     var rowClass = (i === 0 && displayedHistory.length > 1) ? ' class="row-new"' : '';
 
     html += '<tr' + rowClass + '>' +
-      '<td class="hidx">' + (i + 1) + '</td>' +
-      '<td class="hperiod">' + escapeHtml(period) + '</td>' +
-      '<td class="hnum">' + escapeHtml(num) + '</td>' +
-      '<td class="hbs">' + (bs
+      '<td class="ht-period">' + escapeHtml(period) + '</td>' +
+      '<td class="ht-num">' + escapeHtml(num) + '</td>' +
+      '<td class="ht-bs">' + (bs
         ? '<span class="bs-chip ' + bs.toLowerCase() + '">' + escapeHtml(t(bs === 'BIG' ? 'bigShort' : 'smallShort')) + '</span>'
         : '—') + '</td>' +
-      '<td class="hwl"><span class="wl-chip ' + wlClass + '">' + escapeHtml(wlText) + '</span></td>' +
+      '<td class="ht-premium"><span class="premium-code">' + escapeHtml(prem) + '</span></td>' +
+      '<td class="ht-result"><span class="wl-chip ' + wlClass + '">' + escapeHtml(wlText) + '</span></td>' +
     '</tr>';
   });
 
@@ -1326,6 +1499,7 @@ function renderHistory() {
   container.innerHTML = html;
 }
 
+/* ============ LAST UPDATE ============ */
 function renderLastUpdate(ts) {
   lastUpdateTime = ts;
   var el = document.getElementById('lastUpdate');
@@ -1337,6 +1511,7 @@ function renderLastUpdate(ts) {
   el.style.display = 'block';
 }
 
+/* ============ UPDATE PILL ============ */
 function flashUpdatePill() {
   var pill = document.getElementById('updatePill');
   if (!pill) return;
@@ -1344,7 +1519,7 @@ function flashUpdatePill() {
   setTimeout(function(){ pill.classList.remove('show'); }, 3500);
 }
 
-/* ========== FIREBASE ========== */
+/* ============ FIREBASE ============ */
 function initFirebase() {
   try {
     var app;
@@ -1423,11 +1598,14 @@ function connectFirebase() {
   }
 }
 
-/* ========== SYNC ========== */
+/* ============ SYNC WITH PARENT ============ */
 function applyStoredState() {
-  applyTheme(localStorage.getItem('appTheme') || 'light');
-  applyLanguage(localStorage.getItem('appLang') || 'en');
+  var theme = localStorage.getItem('appTheme') || 'light';
+  var lang = localStorage.getItem('appLang') || 'en';
+  applyTheme(theme);
+  applyLanguage(lang);
 }
+
 window.addEventListener('storage', function(e){
   if (e.key === 'appTheme' && e.newValue) applyTheme(e.newValue);
   if (e.key === 'appLang' && e.newValue) applyLanguage(e.newValue);
@@ -1438,14 +1616,21 @@ window.addEventListener('message', function(e){
   if (e.data.language) applyLanguage(e.data.language);
 });
 
+/* ============ INIT ============ */
 function init() {
   applyStoredState();
-  if (initFirebase()) setTimeout(connectFirebase, 250);
-  else setConnection('error');
+  if (initFirebase()) {
+    setTimeout(connectFirebase, 250);
+  } else {
+    setConnection('error');
+  }
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 
 window.addEventListener('beforeunload', function(){
   if (listener && db) { try { db.ref(FIREBASE_PATH).off('value', listener); } catch(e){} }
