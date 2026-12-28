@@ -118,11 +118,16 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent-2);
-  background: var(--accent-soft);
+  color: #b45309;
+  background: linear-gradient(135deg,#fef9c3,#fde68a);
+  border: 1px solid #f59e0b;
   border-radius: 999px;
   flex-shrink: 0;
+  text-shadow: 0 0 8px rgba(251,191,36,0.6);
+  animation: badgeGlowGold 2.4s ease-in-out infinite;
 }
+body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rgba(245,158,11,0.3),rgba(251,191,36,0.14)); border-color: rgba(251,191,36,0.55); text-shadow: 0 0 10px rgba(251,191,36,0.7); }
+@keyframes badgeGlowGold { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); } 50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); } }
 .header-sub {
   display: flex;
   align-items: center;
@@ -193,7 +198,7 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
   font-family: 'SF Mono', ui-monospace, monospace;
   font-size: 20px;
   font-weight: 900;
-  color: var(--accent-2);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   transition: color 0.2s;
@@ -211,10 +216,10 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
   overflow: hidden;
   animation: fadeUp 0.5s var(--spring) 120ms both;
 }
-.pred-hero.ready.big { border-color: rgba(245,158,11,0.4); }
-.pred-hero.ready.small { border-color: rgba(251,146,60,0.4); }
-body.dark .pred-hero.ready.big { border-color: rgba(251,191,36,0.3); }
-body.dark .pred-hero.ready.small { border-color: rgba(253,186,116,0.3); }
+.pred-hero.ready.big { border-color: rgba(234,179,8,0.4); }
+.pred-hero.ready.small { border-color: rgba(37,99,235,0.4); }
+body.dark .pred-hero.ready.big { border-color: rgba(250,204,21,0.3); }
+body.dark .pred-hero.ready.small { border-color: rgba(96,165,250,0.3); }
 
 .hero-head {
   display: flex;
@@ -354,9 +359,10 @@ body.dark .pred-hero.ready.small { border-color: rgba(253,186,116,0.3); }
   text-transform: uppercase;
   transition: color 0.2s;
 }
-.pred-hero.big .result-value { color: var(--gold-2); }
-.pred-hero.small .result-value { color: var(--accent-2); }
-body.dark .pred-hero.big .result-value { color: var(--gold-bright); }
+.pred-hero.big .result-value { color: #eab308; }
+.pred-hero.small .result-value { color: #2563eb; }
+body.dark .pred-hero.small .result-value { color: #60a5fa; }
+body.dark .pred-hero.big .result-value { color: #facc15; }
 
 .result-confidence {
   display: flex;
@@ -390,7 +396,7 @@ body.dark .pred-hero.big .result-value { color: var(--gold-bright); }
   transition: width 0.7s var(--ease), background 0.3s;
 }
 .conf-fill.low { background: var(--red); }
-.conf-fill.medium { background: var(--gold); }
+.conf-fill.medium { background: #eab308; }
 .conf-fill.high { background: var(--green); }
 .conf-text {
   font-size: 9px;
@@ -400,9 +406,9 @@ body.dark .pred-hero.big .result-value { color: var(--gold-bright); }
   flex-shrink: 0;
 }
 .conf-text.low { color: var(--red); }
-.conf-text.medium { color: var(--gold-2); }
+.conf-text.medium { color: #eab308; }
 .conf-text.high { color: var(--green); }
-body.dark .conf-text.medium { color: var(--gold-bright); }
+body.dark .conf-text.medium { color: #facc15; }
 
 .stats-strip {
   display: grid;
@@ -425,8 +431,8 @@ body.dark .conf-text.medium { color: var(--gold-bright); }
   border-radius: 50%;
   flex-shrink: 0;
 }
-.stat-pill.big .stat-dot { background: var(--gold); }
-.stat-pill.small .stat-dot { background: var(--accent); }
+.stat-pill.big .stat-dot { background: #eab308; }
+.stat-pill.small .stat-dot { background: #2563eb; }
 .stat-pill.total .stat-dot { background: var(--text-subtle); }
 .stat-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .stat-key {
@@ -491,9 +497,9 @@ body.dark .conf-text.medium { color: var(--gold-bright); }
   letter-spacing: 0.01em;
 }
 .info-val.ok { color: var(--green); }
-.info-val.warn { color: var(--gold-2); }
+.info-val.warn { color: #eab308; }
 .info-val.bad { color: var(--red); }
-body.dark .info-val.warn { color: var(--gold-bright); }
+body.dark .info-val.warn { color: #facc15; }
 
 .history-section {
   position: relative;
@@ -629,9 +635,10 @@ body.dark .info-val.warn { color: var(--gold-bright); }
   text-transform: uppercase;
   min-width: 42px;
 }
-.bs-chip.big { background: var(--gold-soft); color: var(--gold-2); }
-body.dark .bs-chip.big { color: var(--gold-bright); }
-.bs-chip.small { background: var(--accent-soft); color: var(--accent-2); }
+.bs-chip.big { background: rgba(234,179,8,0.15); color: #eab308; }
+body.dark .bs-chip.big { color: #facc15; }
+.bs-chip.small { background: rgba(37,99,235,0.12); color: #2563eb; }
+body.dark .bs-chip.small { color: #60a5fa; }
 
 .wl-chip {
   display: inline-flex;
@@ -796,7 +803,7 @@ body.dark .bs-chip.big { color: var(--gold-bright); }
 
   <section class="info-strip">
     <div class="info-item">
-      <span class="info-key" data-en="Latest Period" data-mm="နောက်ဆုံး ကာလ">Latest Period</span>
+      <span class="info-key" data-en="Next Period" data-mm="နောက် ကာလ">Next Period</span>
       <span class="info-val mono" id="latestPeriodVal">—</span>
     </div>
     <div class="info-item">
@@ -1052,12 +1059,12 @@ function renderInfoStrip() {
     return;
   }
   var latest = currentResults[0];
-  if (latestEl) latestEl.textContent = displayPeriod(periodKey(latest));
+  if (latestEl) latestEl.textContent = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
   var acc = calculateAccuracyPct(currentResults);
   if (accEl) {
     if (acc !== null) {
       accEl.textContent = acc + '%';
-      accEl.className = 'info-val ' + (acc >= 66 ? 'ok' : acc >= 33 ? 'warn' : 'bad');
+      accEl.className = 'info-val';
     } else {
       accEl.textContent = '—';
       accEl.className = 'info-val';

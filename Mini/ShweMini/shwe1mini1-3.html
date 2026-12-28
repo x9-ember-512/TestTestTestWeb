@@ -35,15 +35,15 @@
   --terminal-text: #fb923c; 
 
   /* Specific Colors */
-  --color-big: #ca8a04;
-  --color-small: #0284c7;
+  --color-big: #eab308;
+  --color-small: #2563eb;
   --color-win: #16a34a;
   --color-lose: #dc2626;
   --color-low: #dc2626;
-  --color-med: #ea580c;
+  --color-med: #eab308;
   --color-high: #16a34a;
-  --bg-big: rgba(202, 138, 4, 0.15);
-  --bg-small: rgba(2, 132, 199, 0.15);
+  --bg-big: rgba(234, 179, 8, 0.15);
+  --bg-small: rgba(37, 99, 235, 0.15);
 
   --spring: cubic-bezier(0.34,1.56,0.64,1);
   --ease: cubic-bezier(0.32,0.72,0,1);
@@ -67,15 +67,15 @@ body.dark {
   --terminal-bg: #020617;
   --terminal-text: #fb923c;
 
-  --color-big: #fde047;
-  --color-small: #38bdf8;
+  --color-big: #facc15;
+  --color-small: #60a5fa;
   --color-win: #4ade80;
   --color-lose: #f87171;
   --color-low: #f87171;
-  --color-med: #fb923c;
+  --color-med: #facc15;
   --color-high: #4ade80;
-  --bg-big: rgba(253, 224, 71, 0.15);
-  --bg-small: rgba(56, 189, 248, 0.15);
+  --bg-big: rgba(250, 204, 21, 0.15);
+  --bg-small: rgba(96, 165, 250, 0.15);
 }
 
 html, body { -webkit-font-smoothing: antialiased; background: var(--bg-page); color: var(--text-dark); transition: background-color 0.35s ease, color 0.35s ease; }
@@ -86,7 +86,22 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
 .app-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 4px 10px; border-bottom: 1px solid var(--border); animation: fadeDown 0.5s var(--ease) both; }
 .header-left { display: flex; flex-direction: column; gap: 4px; }
 .header-title { font-size: 16px; font-weight: 800; color: var(--text-dark); line-height: 1.2; display: flex; align-items: center; gap: 8px; }
-.version-badge { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 2px 8px; background: var(--accent); color: #fff; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase; }
+.version-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  color: #b45309;
+  background: linear-gradient(135deg,#fef9c3,#fde68a);
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(251,191,36,0.6);
+  animation: badgeGlowGold 2.4s ease-in-out infinite;
+}
+body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg,rgba(245,158,11,0.3),rgba(251,191,36,0.14)); border-color: rgba(251,191,36,0.55); text-shadow: 0 0 10px rgba(251,191,36,0.7); }
+@keyframes badgeGlowGold { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); } 50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); } }
 .header-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
 .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); transition: background 0.3s; }
 .pulse-dot.live { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
@@ -138,7 +153,12 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
 .stat-box::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); opacity: 0.6; }
 .stat-label { font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
 .stat-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stat-val.ok { color: var(--accent); }
+.stat-val.ok { color: #16a34a; }
+body.dark .stat-val.ok { color: #4ade80; }
+.stat-val.med { color: #eab308; }
+body.dark .stat-val.med { color: #facc15; }
+.stat-val.low { color: #dc2626; }
+body.dark .stat-val.low { color: #f87171; }
 .stat-val.bad { color: var(--color-lose); }
 
 .history-section { animation: fadeUp 0.5s var(--ease) 320ms both; }
@@ -232,7 +252,7 @@ body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
 
   <section class="stats-grid">
     <div class="stat-box">
-      <span class="stat-label" data-en="Latest Period" data-mm="နောက်ဆုံးကာလ">Latest Period</span>
+      <span class="stat-label" data-en="Next Period" data-mm="နောက် ကာလ">Next Period</span>
       <span class="stat-val" id="latestPeriodVal">---</span>
     </div>
     <div class="stat-box">
@@ -379,12 +399,12 @@ function updateResultLabels() { var pred = calculatePrediction(currentResults); 
 function renderStats() {
   var latestEl = document.getElementById('latestPeriodVal'), accEl = document.getElementById('accuracyVal'), rateEl = document.getElementById('rateVal');
   if (!currentResults.length) { latestEl.textContent = '---'; accEl.textContent = '--%'; rateEl.textContent = '--'; return; }
-  latestEl.textContent = displayPeriod(periodKey(currentResults[0]));
+  latestEl.textContent = getNextPeriod(currentResults[0].issueNumber != null ? currentResults[0].issueNumber : currentResults[0].period);
   var acc = calculateAccuracyPct(currentResults);
-  if (acc !== null) { accEl.textContent = acc + '%'; accEl.className = 'stat-val ' + (acc >= 66 ? 'ok' : acc < 40 ? 'bad' : ''); }
+  if (acc !== null) { accEl.textContent = acc + '%'; accEl.className = 'stat-val'; }
   else { accEl.textContent = '--%'; accEl.className = 'stat-val'; }
   var pred = calculatePrediction(currentResults);
-  if (pred) { var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'med' : 'low'); rateEl.textContent = t(confKey); rateEl.className = 'stat-val ' + (pred.confidence === 'high' ? 'ok' : ''); }
+  if (pred) { var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'med' : 'low'); rateEl.textContent = t(confKey); rateEl.className = 'stat-val ' + (pred.confidence === 'high' ? 'ok' : pred.confidence === 'medium' ? 'med' : 'low'); }
   else { rateEl.textContent = '--'; rateEl.className = 'stat-val'; }
 }
 
