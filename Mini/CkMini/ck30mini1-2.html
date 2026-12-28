@@ -275,10 +275,7 @@ body.dark .hero-state { background: rgba(15,23,42,0.45); border-color: rgba(56,1
   animation: dotBounce 1.2s ease-in-out infinite;
   display: inline-block;
 }
-.pred-hero.ready .hero-state i { background: var(--green); animation: none; }
-.state-ready { display: none; }
-.pred-hero.ready .state-ready { display: inline; }
-.pred-hero.ready .state-analyzing { display: none; }
+.pred-hero.ready .hero-state { display: none; }
 
 .hero-period-row {
   display: flex;
@@ -828,7 +825,36 @@ body.dark .bs-chip.small { background: rgba(96,165,250,0.18); color: #60a5fa; }
 body { font-size: 15px; line-height: 1.5; }
 .header-title { font-weight: 700; }
 .history-title { font-weight: 600; }
-.info-val.mono { font-size: 10.5px; white-space: normal; word-break: break-all; line-height: 1.3; }
+.info-val.mono { font-size: 12.5px; white-space: nowrap; word-break: normal; line-height: 1.3; }
+
+/* ===== History size match V1.1 (mobile) ===== */
+.history-table th { padding: 8px 4px !important; font-size: 9px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; white-space: normal !important; line-height: 1.25 !important; }
+.history-table td { padding: 9px 4px !important; font-size: 11px !important; font-weight: 500 !important; vertical-align: middle !important; }
+.history-table th:first-child, .history-table td:first-child { padding-left: 10px !important; }
+.history-table th:last-child, .history-table td:last-child { padding-right: 10px !important; }
+.ht-period { width: 33% !important; font-size: 9.5px !important; font-weight: 500 !important; line-height: 1.25 !important; white-space: normal !important; word-break: break-all !important; overflow: visible !important; text-overflow: clip !important; }
+.ht-num { width: 8% !important; font-size: 12px !important; font-weight: 700 !important; text-align: center !important; }
+.ht-bs { width: 16% !important; text-align: center !important; }
+.ht-premium { width: 24% !important; text-align: center !important; white-space: nowrap !important; }
+.ht-result { width: 19% !important; text-align: center !important; }
+.history-table th.ht-premium { font-size: 7.5px !important; letter-spacing: 0 !important; padding-left: 2px !important; padding-right: 2px !important; white-space: nowrap !important; }
+body.lang-mm .history-table th.ht-premium { font-size: 6.5px !important; }
+.bs-chip, .wl-chip { min-width: 34px !important; font-size: 9px !important; font-weight: 600 !important; padding: 2px 4px !important; letter-spacing: 0.02em !important; }
+.premium-code { display: inline-block !important; vertical-align: middle; font-size: 9px !important; font-weight: 500 !important; padding: 2px 4px !important; letter-spacing: 0 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* ===== Big yellow / Small blue in prediction box ===== */
+.pred-hero.big .result-value { color: #eab308; }
+.pred-hero.small .result-value { color: #2563eb; }
+.pred-hero.big .result-tile { border-color: rgba(234,179,8,0.5); background: rgba(254,249,195,0.6); }
+.pred-hero.small .result-tile { border-color: rgba(37,99,235,0.4); background: rgba(219,234,254,0.65); }
+.pred-hero.big .result-key { color: #a16207; }
+.pred-hero.small .result-key { color: #1d4ed8; }
+body.dark .pred-hero.big .result-value { color: #facc15; }
+body.dark .pred-hero.small .result-value { color: #60a5fa; }
+body.dark .pred-hero.big .result-tile { border-color: rgba(250,204,21,0.4); background: rgba(234,179,8,0.12); }
+body.dark .pred-hero.small .result-tile { border-color: rgba(96,165,250,0.4); background: rgba(37,99,235,0.16); }
+body.dark .pred-hero.big .result-key { color: #fde047; }
+body.dark .pred-hero.small .result-key { color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -863,7 +889,6 @@ body { font-size: 15px; line-height: 1.5; }
       <span class="hero-state">
         <i></i>
         <span class="state-analyzing" data-en="Analyzing" data-mm="စစ်ဆေးနေသည်">Analyzing</span>
-        <span class="state-ready" data-en="Ready" data-mm="အသင့်">Ready</span>
       </span>
     </div>
     <div class="hero-period-row">
@@ -1189,7 +1214,10 @@ function renderInfoStrip() {
   }
 
   var latest = currentResults[0];
-  if (latestEl) latestEl.textContent = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
+  if (latestEl) {
+    var np = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period);
+    latestEl.textContent = np.length > 5 ? np.slice(-5) : np;
+  }
 
   var rate = calculateRate(currentResults);
   if (accEl) {
