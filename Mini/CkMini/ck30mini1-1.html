@@ -656,7 +656,7 @@ function periodKey(r){
 function displayPeriod(p){
   if (!p) return '—';
   var s = String(p);
-  return s;
+  return s.length > 6 ? s.slice(-6) : s;
 }
 function nextPeriodFrom(issue){
   var s = String(issue == null ? '' : issue);

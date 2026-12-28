@@ -721,38 +721,58 @@ body.dark .bs-chip.big { color: #facc15; }
     transition-duration: 0.01ms !important;
   }
 }
-/* ===== V1.1 compact layout: purple main color, normal text ===== */
-body *{font-weight:400!important}
-.header-title,.header-title>span[data-en]{font-weight:800!important}
-.version-badge{font-weight:400!important}
-.pred-hero{padding:10px 12px!important;border-radius:12px!important;box-shadow:none!important}
-.pred-hero.ready,.pred-hero.ready.big,.pred-hero.ready.small{border-color:rgba(168,85,247,.35)!important;box-shadow:none!important}
-.hero-label::before{box-shadow:none!important}
-.analyzing-state{padding:2px 0!important;gap:8px!important}
+/* ===== V1.1 layout: BigWin accent, index-style typography, green analysis ===== */
+body{font-size:14px;line-height:1.5}
+.header-title{font-weight:800!important;letter-spacing:-0.02em}
+.version-badge{font-weight:700!important}
+.header-sub{font-weight:600!important}
+.cd-label{font-weight:700!important}
+.cd-value{font-weight:700!important}
+.hero-label{font-weight:700!important}
+.hero-period{font-weight:600!important}
+.analyzing-label{font-weight:500!important}
+.stat-key,.info-key{font-weight:700!important}
+.stat-val,.info-val{font-weight:700!important}
+.history-title{font-weight:700!important}
+.empty-title{font-weight:700!important}
+.last-update{font-weight:500!important}
+.pred-hero{padding:12px 14px!important;border-radius:14px!important;border-color:rgba(34,197,94,.30)!important;box-shadow:none!important}
+.pred-hero.ready,.pred-hero.ready.big,.pred-hero.ready.small{border-color:rgba(34,197,94,.45)!important;box-shadow:none!important}
+.hero-label::before{background:#22c55e!important;box-shadow:none!important}
+.analyzing-state{padding:2px 0!important;gap:10px!important}
+.analyzing-beam{background:linear-gradient(90deg,transparent,#22c55e,transparent)!important}
+.analyzing-label .dots span{background:#4ade80!important}
+.analyzing-progress-fill{background:linear-gradient(90deg,#4ade80,#22c55e)!important}
 .result-state{display:none;flex-direction:column;align-items:stretch!important;gap:0!important;padding:0!important}
 .result-state.show{display:flex;animation:none!important}
-.pred-line{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35;border-bottom:1px solid var(--border-soft)}
+.pred-line{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12.5px;line-height:1.4;border-bottom:1px solid var(--border-soft)}
 .pred-line:last-child{border-bottom:none}
-.pred-k{color:var(--text-muted);flex-shrink:0}
+.pred-k{color:var(--text-muted);font-weight:600!important;flex-shrink:0}
 .pred-dash{color:var(--text-subtle);flex-shrink:0}
-.pred-v{color:var(--text);word-break:break-all}
-.pred-v.mono{font-family:'SF Mono',ui-monospace,monospace}
+.pred-v{color:var(--text);font-weight:700!important;font-family:'SF Mono',Consolas,monospace;letter-spacing:0;word-break:break-all}
 .pred-hero.big #resultValue{color:#eab308!important}
 .pred-hero.small #resultValue{color:#2563eb!important}
 body.dark .pred-hero.big #resultValue{color:#facc15!important}
 body.dark .pred-hero.small #resultValue{color:#60a5fa!important}
-.pred-v.low{color:var(--red)}
-.pred-v.medium{color:#eab308}
-.pred-v.high{color:var(--green)}
+.pred-v.low{color:var(--red);font-weight:700!important}
+.pred-v.medium{color:#eab308;font-weight:700!important}
+.pred-v.high{color:var(--green);font-weight:700!important}
 body.dark .pred-v.medium{color:#facc15}
-.history-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.history-table{table-layout:auto!important;min-width:620px}
-.history-table th,.history-table td{white-space:nowrap}
-.hperiod{width:auto!important;overflow:visible!important;text-overflow:clip!important;font-size:11px!important}
-.hnum{width:auto!important}
-.hbs{width:auto!important}
-.hhash{width:auto!important;text-align:left!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important}
-.hwl{width:auto!important;text-align:right!important}
+.history-wrap{overflow:hidden!important;width:100%}
+.history-wrap.scanning::before{background:linear-gradient(180deg,transparent,rgba(34,197,94,.10),transparent)!important}
+.history-table{table-layout:fixed!important;width:100%!important;min-width:0!important}
+.history-table th{padding:8px 4px!important;font-size:9px!important;font-weight:700!important;letter-spacing:.03em!important;text-align:center!important;white-space:normal!important;line-height:1.25}
+.history-table td{padding:9px 4px!important;font-size:11px!important;font-weight:500!important;text-align:center!important;vertical-align:middle!important}
+.history-table th:first-child,.history-table td:first-child{padding-left:10px!important;text-align:left!important}
+.history-table th:last-child,.history-table td:last-child{padding-right:10px!important;text-align:center!important}
+.hperiod{width:33%!important;font-size:9.5px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.25!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+.hnum{width:8%!important;font-size:12px!important;font-weight:700!important}
+.hbs{width:16%!important}
+.hhash{width:24%!important;font-size:9px!important;font-weight:500!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:center!important}
+.hwl{width:19%!important}
+.bs-chip,.wl-chip{min-width:34px!important;font-size:9px!important;font-weight:600!important;padding:2px 4px!important;letter-spacing:.02em!important}
+@keyframes rowFlashAccent{0%,100%{background:transparent}50%{background:rgba(34,197,94,.14)}}
+.row-new td{animation:rowFlashAccent .9s ease!important}
 </style>
 </head>
 <body>
@@ -931,10 +951,10 @@ function classifyBS(n) {
 function periodKey(r) {
   return String(r.issueNumber != null ? r.issueNumber : (r.period != null ? r.period : ''));
 }
-function displayPeriod(p) {
+function displayPeriod(p){
   if (!p) return '—';
   var s = String(p);
-  return s;
+  return s.length > 6 ? s.slice(-6) : s;
 }
 function getNextPeriod(issue) {
   var s = String(issue == null ? '' : issue).replace(/\D/g, '');
