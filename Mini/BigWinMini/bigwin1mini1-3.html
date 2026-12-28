@@ -560,6 +560,24 @@ body.dark .stat-val.low { color: #f87171; }
 .np-v.np-rate.low{color:var(--color-low)}
 .np-v.np-rate.medium{color:var(--color-med)}
 .np-v.np-rate.high{color:var(--color-high)}
+
+/* ===== V1.3 fix: History Logs full width — no horizontal scroll ===== */
+.history-wrap{overflow-x:hidden!important;-webkit-overflow-scrolling:auto!important}
+.history-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.history-table th{font-size:8.5px!important;padding:8px 4px!important;letter-spacing:.02em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-table td{padding:8px 4px!important;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-table th:nth-child(1),.history-table td:nth-child(1){width:8%;padding-left:6px!important;padding-right:2px!important}
+.history-table th:nth-child(2),.history-table td:nth-child(2){width:22%}
+.history-table th:nth-child(3),.history-table td:nth-child(3){width:11%}
+.history-table th:nth-child(4),.history-table td:nth-child(4){width:21%}
+.history-table th:nth-child(5),.history-table td:nth-child(5){width:24%}
+.history-table th:nth-child(6),.history-table td:nth-child(6){width:14%;padding-right:6px!important}
+.history-table td.hid{width:auto!important;font-size:9px!important}
+.history-table td.hper{font-size:9px!important}
+.history-table td.hnum{font-size:10px!important}
+.history-table td.hprem{font-size:8.5px!important}
+.history-table td.hres{font-size:8.5px!important}
+.badge-bs{min-width:0!important;padding:2px 4px!important;font-size:7.5px!important}
 </style>
 </head>
 <body>
