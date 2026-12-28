@@ -11,7 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ck-1:#fb923c;--ck-2:#ea580c;--gold:#d97706;--green:#16a34a;--red:#dc2626;--bg-page:#f8fafc;--bg-card:#fff;--bg-soft:#f1f5f9;--text:#0f172a;--text-muted:#64748b;--text-subtle:#94a3b8;--border:#e2e8f0;--border-soft:#f1f5f9;--spring:cubic-bezier(0.34,1.56,0.64,1);--ease:cubic-bezier(0.32,0.72,0,1)}
+:root{--ck-1:#a855f7;--ck-2:#9333ea;--gold:#d97706;--green:#16a34a;--red:#dc2626;--bg-page:#f8fafc;--bg-card:#fff;--bg-soft:#f1f5f9;--text:#0f172a;--text-muted:#64748b;--text-subtle:#94a3b8;--border:#e2e8f0;--border-soft:#f1f5f9;--spring:cubic-bezier(0.34,1.56,0.64,1);--ease:cubic-bezier(0.32,0.72,0,1)}
 body.dark{--bg-page:#0f172a;--bg-card:#1e293b;--bg-soft:#162033;--text:#f1f5f9;--text-muted:#94a3b8;--text-subtle:#64748b;--border:#334155;--border-soft:#1e293b}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--bg-page);color:var(--text);transition:background-color .3s ease,color .3s ease}
 body{font-family:'Inter','Padauk',system-ui,-apple-system,sans-serif;min-height:100vh;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -39,7 +39,7 @@ body.dark .app-version{color:#fde68a;background:linear-gradient(135deg,rgba(245,
 .stat-val.success{color:var(--green)}
 .stat-val.warning{color:#eab308}.stat-val.danger{color:var(--red)}
 .pred-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:18px;padding:14px 16px;overflow:hidden;position:relative;animation:slideUp .5s var(--spring) 120ms both;transition:border-color .3s,box-shadow .3s;min-height:130px}
-.pred-card.ready{border-color:rgba(234,88,12,.4);box-shadow:0 4px 20px rgba(234,88,12,.12)}
+.pred-card.ready{border-color:rgba(168,85,247,.4);box-shadow:0 4px 20px rgba(168,85,247,.12)}
 .pred-card.ready.high{border-color:rgba(217,119,6,.5);box-shadow:0 4px 24px rgba(217,119,6,.18)}
 .pred-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .pred-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
@@ -59,7 +59,7 @@ body.dark .app-version{color:#fde68a;background:linear-gradient(135deg,rgba(245,
 .analyzing-progress-fill{height:100%;background:linear-gradient(90deg,var(--ck-1),var(--ck-2));border-radius:2px;transition:width .5s var(--ease)}
 .analyzing-steps{display:flex;gap:5px;align-items:center}
 .analyzing-step{width:16px;height:2.5px;border-radius:2px;background:var(--border);transition:background .4s,box-shadow .4s}
-.analyzing-step.active{background:var(--ck-2);box-shadow:0 0 8px rgba(234,88,12,.5)}
+.analyzing-step.active{background:var(--ck-2);box-shadow:0 0 8px rgba(168,85,247,.5)}
 .analyzing-step.done{background:var(--ck-1)}
 .pred-ready{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 2px;animation:resultPop .5s var(--spring) both}
 @keyframes resultPop{0%{opacity:0;transform:scale(.92)}60%{transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
@@ -116,9 +116,9 @@ body.dark .result-badge.lose{background:rgba(248,113,113,.15);color:#fca5a5}
 .hc-num{font-size:18px;font-weight:900;color:var(--text);line-height:1}
 .hc-premium{font-family:'SF Mono',Consolas,monospace;font-size:9px;font-weight:800;padding:2px 5px;background:var(--bg-soft);border-radius:4px;color:var(--text-muted);letter-spacing:.03em;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row-flash td{animation:rowFlash .5s ease}
-@keyframes rowFlash{0%,100%{background:transparent}50%{background:rgba(234,88,12,.15)}}
+@keyframes rowFlash{0%,100%{background:transparent}50%{background:rgba(168,85,247,.15)}}
 .history-card.row-flash{animation:cardFlash .5s ease}
-@keyframes cardFlash{0%,100%{border-color:var(--border)}50%{border-color:var(--ck-2);background:rgba(234,88,12,.08)}}
+@keyframes cardFlash{0%,100%{border-color:var(--border)}50%{border-color:var(--ck-2);background:rgba(168,85,247,.08)}}
 .empty-state{padding:44px 20px;text-align:center;background:var(--bg-card);border:1.5px dashed var(--border);border-radius:14px}
 .empty-icon{width:44px;height:44px;margin:0 auto 12px;color:var(--text-subtle);opacity:.5}
 .empty-title{font-size:12.5px;font-weight:800;color:var(--text);margin-bottom:3px}
@@ -139,6 +139,37 @@ body.dark .result-badge.lose{background:rgba(248,113,113,.15);color:#fca5a5}
 @keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){body{padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.app{gap:10px}.app-title{font-size:16px}.history-table-wrap{display:none}.history-cards{display:grid}.pred-value{font-size:26px}.app-version{font-size:9.5px;padding:2px 7px}.stat-val{font-size:13px}.pred-card{min-height:120px;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== V1.1 compact layout: purple main color, normal text ===== */
+body *{font-weight:400!important}
+.app-title,.app-title>span[data-en]{font-weight:800!important}
+.app-version{font-weight:400!important}
+.pred-card{min-height:0!important;padding:10px 12px!important;border-radius:12px!important;box-shadow:none!important}
+.pred-card.ready,.pred-card.ready.high,.pred-card.ready.big,.pred-card.ready.small{border-color:rgba(168,85,247,.35)!important;box-shadow:none!important}
+.pred-analyzing{min-height:52px!important;padding:2px 6px!important;gap:6px!important}
+.analyzing-spinner{width:28px!important;height:28px!important}
+.pred-ready{display:flex;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0!important;animation:none!important}
+.pred-line{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;line-height:1.35;border-bottom:1px solid var(--border-soft)}
+.pred-line:last-child{border-bottom:none}
+.pred-k{color:var(--text-muted);flex-shrink:0}
+.pred-dash{color:var(--text-subtle);flex-shrink:0}
+.pred-v{color:var(--text);font-family:'SF Mono',Consolas,monospace;word-break:break-all}
+.pred-card.big #predValue{color:#eab308!important}
+.pred-card.small #predValue{color:#2563eb!important}
+body.dark .pred-card.big #predValue{color:#facc15!important}
+body.dark .pred-card.small #predValue{color:#60a5fa!important}
+.pred-v.low{color:var(--red)}
+.pred-v.medium{color:#eab308}
+.pred-v.high{color:var(--green)}
+body.dark .pred-v.medium{color:#facc15}
+.history-cards{display:none!important}
+.history-table-wrap{display:block!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.history-table{table-layout:auto!important;min-width:620px}
+.history-table th,.history-table td{white-space:nowrap}
+.ht-period{width:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;font-size:11px!important}
+.ht-num{width:auto!important;font-size:13px!important}
+.ht-bs{width:auto!important}
+.ht-premium{width:auto!important;padding-right:8px!important}
+.ht-result{width:auto!important}
 </style>
 </head>
 <body>
@@ -169,10 +200,6 @@ body.dark .result-badge.lose{background:rgba(248,113,113,.15);color:#fca5a5}
   </div>
 
   <div class="pred-card" id="predCard">
-    <div class="pred-header">
-      <span class="pred-label" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span>
-      <span class="pred-period" id="predPeriod">—</span>
-    </div>
     <div class="pred-analyzing" id="predAnalyzing">
       <div class="analyzing-spinner"></div>
       <div class="analyzing-text"><span id="analyzingTextContent" data-en="Waiting for data" data-mm="ဒေတာ စောင့်နေသည်">Waiting for data</span><span class="dots-anim"></span></div>
@@ -180,12 +207,9 @@ body.dark .result-badge.lose{background:rgba(248,113,113,.15);color:#fca5a5}
       <div class="analyzing-steps"><span class="analyzing-step" data-step="0"></span><span class="analyzing-step" data-step="1"></span><span class="analyzing-step" data-step="2"></span></div>
     </div>
     <div class="pred-ready" id="predReady" style="display:none">
-      <div class="pred-value" id="predValue">BIG</div>
-      <div class="pred-confidence">
-        <span class="pred-conf-label" data-en="Rate" data-mm="အဆင့်">Rate</span>
-        <div class="pred-conf-bar"><div class="pred-conf-fill" id="confFill" style="width:0%"></div></div>
-        <span class="pred-conf-text" id="confText">—</span>
-      </div>
+      <div class="pred-line"><span class="pred-k" data-en="Next Period Number" data-mm="နောက် ကာလ နံပါတ်">Next Period Number</span><span class="pred-dash">-</span><span class="pred-v mono" id="predPeriod">—</span></div>
+      <div class="pred-line"><span class="pred-k" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span><span class="pred-dash">-</span><span class="pred-v" id="predValue">BIG</span></div>
+      <div class="pred-line"><span class="pred-k" data-en="Prediction Rate" data-mm="ခန့်မှန်းချက် အဆင့်">Prediction Rate</span><span class="pred-dash">-</span><span class="pred-v" id="confText">—</span></div>
     </div>
   </div>
 
@@ -211,12 +235,12 @@ var firebaseConfig = {apiKey:"AIzaSyDj6z3O91NnlQ1zVdripiGhqQMsQhR4_ak",authDomai
 var FIREBASE_PATH = "shwewingo30/default";
 var ANALYSIS_MS = 550;
 var db=null,firebaseListener=null,currentResults=[],currentLang=localStorage.getItem('appLang')||'en',lastAnalyzedKey=null,displayedHistory=[],lastSeenLatestKey=null,analysisTimers=[],lastUpdateTime=null;
-var T={en:{a1:'Reading latest results',a2:'Analyzing pattern',a3:'Computing prediction',connected:'Connected',connecting:'Connecting...',error:'Connection error',noData:'No data available',noDataHint:'Waiting for live updates...',win:'WIN',lose:'LOSE',wait:'WAIT',big:'BIG',small:'SMALL',low:'Low',medium:'Med',high:'High',lastUpdate:'Last updated',cIdx:'No.',cPeriod:'Period',cNum:'Num',cBS:'B/S',cPremium:'Premium',cResult:'Result'},mm:{a1:'ဒေတာ ဖတ်နေသည်',a2:'ပုံစံ စစ်ဆေးနေသည်',a3:'ခန့်မှန်း တွက်ချက်နေသည်',connected:'ချိတ်ဆက်ပြီး',connecting:'ချိတ်ဆက်နေသည်...',error:'ချိတ်ဆက်မှု အမှား',noData:'ဒေတာ မရှိပါ',noDataHint:'တိုက်ရိုက် အပ်ဒိတ် စောင့်နေသည်...',win:'အနိုင်',lose:'ရှုံး',wait:'စောင့်',big:'အကြီး',small:'အသေး',low:'နည်း',medium:'အလယ်',high:'မြင့်',lastUpdate:'နောက်ဆုံး အပ်ဒိတ်',cIdx:'နံ.',cPeriod:'ကာလ',cNum:'ဂဏန်း',cBS:'အကြီး/အသေး',cPremium:'ပရီမီယံ',cResult:'ရလဒ်'}};
+var T={en:{a1:'Reading latest results',a2:'Analyzing pattern',a3:'Computing prediction',connected:'Connected',connecting:'Connecting...',error:'Connection error',noData:'No data available',noDataHint:'Waiting for live updates...',win:'WIN',lose:'LOSE',wait:'WAIT',big:'BIG',small:'SMALL',low:'Low',medium:'Med',high:'High',lastUpdate:'Last updated',cIdx:'No.',cPeriod:'Period',cNum:'Num',cBS:'B/S',cPremium:'Premium / Hash',cResult:'Result'},mm:{a1:'ဒေတာ ဖတ်နေသည်',a2:'ပုံစံ စစ်ဆေးနေသည်',a3:'ခန့်မှန်း တွက်ချက်နေသည်',connected:'ချိတ်ဆက်ပြီး',connecting:'ချိတ်ဆက်နေသည်...',error:'ချိတ်ဆက်မှု အမှား',noData:'ဒေတာ မရှိပါ',noDataHint:'တိုက်ရိုက် အပ်ဒိတ် စောင့်နေသည်...',win:'အနိုင်',lose:'ရှုံး',wait:'စောင့်',big:'အကြီး',small:'အသေး',low:'နည်း',medium:'အလယ်',high:'မြင့်',lastUpdate:'နောက်ဆုံး အပ်ဒိတ်',cIdx:'နံ.',cPeriod:'ကာလ',cNum:'ဂဏန်း',cBS:'အကြီး/အသေး',cPremium:'ပရီမီယံ / ဟက်ရှ်',cResult:'ရလဒ်'}};
 function t(k){return(T[currentLang]&&T[currentLang][k])||k;}
 function classifyBS(num){var n=parseInt(num,10);if(isNaN(n))return null;return n>=5?'BIG':'SMALL';}
 function periodKey(r){return String(r.issueNumber!=null?r.issueNumber:(r.period!=null?r.period:''));}
-function displayPeriod(p){if(!p)return '—';var s=String(p);if(s.length>8)return s.slice(-6);return s;}
-function nextPeriodFrom(issue){var s=String(issue==null?'':issue);if(!/^\d+$/.test(s))return '—';try{var n=BigInt(s)+1n;var ns=n.toString();if(s.length>ns.length)ns=ns.padStart(s.length,'0');return ns.length>8?ns.slice(-6):ns;}catch(e){return '—';}}
+function displayPeriod(p){if(!p)return '—';var s=String(p);return s;}
+function nextPeriodFrom(issue){var s=String(issue==null?'':issue);if(!/^\d+$/.test(s))return '—';try{var n=BigInt(s)+1n;var ns=n.toString();if(s.length>ns.length)ns=ns.padStart(s.length,'0');return ns;}catch(e){return '—';}}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
 
 // SixWin prediction logic (counter-trend)
@@ -248,7 +272,7 @@ function applyLanguage(lang){
   document.body.classList.toggle('lang-mm',lang==='mm');
   document.documentElement.lang=lang==='mm'?'my':'en';
   document.querySelectorAll('[data-en][data-mm]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v;});
-  if(currentResults.length>0){renderHistoryTable();renderStats();var pReady=document.getElementById('predReady');if(pReady&&pReady.style.display!=='none'){var pred=predictFromHistory(currentResults);if(pred&&pred.confidence){var confText=document.getElementById('confText');if(confText)confText.textContent=t(pred.confidence).toUpperCase();}}}
+  if(currentResults.length>0){renderHistoryTable();renderStats();var pReady=document.getElementById('predReady');if(pReady&&pReady.style.display!=='none'){var pred=predictFromHistory(currentResults);if(pred&&pred.confidence){var confText=document.getElementById('confText');if(confText)confText.textContent=t(pred.confidence);}}}
   if(lastUpdateTime)renderLastUpdate(lastUpdateTime);
 }
 function showToast(msg,type){var c=document.getElementById('toastContainer');if(!c)return;var el=document.createElement('div');el.className='toast '+(type||'');el.textContent=msg;c.appendChild(el);requestAnimationFrame(function(){el.classList.add('show');});setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove();},300);},2400);}
@@ -260,26 +284,37 @@ function renderStats(){
   var acc=calcAccuracy(currentResults);
   if(winEl){if(acc.rate!==null){winEl.textContent=acc.rate+'%';winEl.className = 'stat-val';}else{winEl.textContent='—';winEl.className='stat-val';}}
   var pred=predictFromHistory(currentResults);
-  if(confEl){if(pred){confEl.textContent=t(pred.confidence).toUpperCase();confEl.className = 'stat-val ' + (pred.confidence === 'high' ? 'success' : pred.confidence === 'medium' ? 'warning' : 'danger');}else{confEl.textContent='—';confEl.className='stat-val';}}
+  if(confEl){if(pred){confEl.textContent=t(pred.confidence);confEl.className = 'stat-val ' + (pred.confidence === 'high' ? 'success' : pred.confidence === 'medium' ? 'warning' : 'danger');}else{confEl.textContent='—';confEl.className='stat-val';}}
 }
 
 function renderHistoryTable(){
   var container=document.getElementById('historyContainer');if(!container)return;
-  if(!displayedHistory.length){container.innerHTML='<div class="empty-state"><svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg><p class="empty-title">'+t('noData')+'</p><p class="empty-hint">'+t('noDataHint')+'</p></div>';return;}
-  var html='<div class="history-table-wrap"><table class="history-table"><thead><tr><th class="ht-idx">'+t('cIdx')+'</th><th class="ht-period">'+t('cPeriod')+'</th><th class="ht-num">'+t('cNum')+'</th><th class="ht-bs">'+t('cBS')+'</th><th class="ht-premium">'+t('cPremium')+'</th><th class="ht-result">'+t('cResult')+'</th></tr></thead><tbody>';
-  var cardsHtml='<div class="history-cards">';
+  if(!displayedHistory.length){container.innerHTML='<div class="empty-state"><p class="empty-title">'+t('noData')+'</p><p class="empty-hint">'+t('noDataHint')+'</p></div>';return;}
+  var html='<div class="history-table-wrap"><table class="history-table"><thead><tr>'+
+    '<th class="ht-period">'+t('cPeriod')+'</th>'+
+    '<th class="ht-num">'+t('cNum')+'</th>'+
+    '<th class="ht-bs">'+t('cBS')+'</th>'+
+    '<th class="ht-premium">'+t('cPremium')+'</th>'+
+    '<th class="ht-result">'+t('cResult')+'</th>'+
+    '</tr></thead><tbody>';
   displayedHistory.forEach(function(r,i){
-    var bs=classifyBS(r.number);var num=(r.number!=null)?r.number:'—';var prem=r.premium||'—';var period=displayPeriod(periodKey(r));
-    var bsCls=bs==='BIG'?'big':'small';var bsLabel=bs==='BIG'?t('big'):bs==='SMALL'?t('small'):'—';
-    var idx=currentResults.findIndex(function(x){return periodKey(x)===periodKey(r);});var histBefore=idx>=0?currentResults.slice(idx+1):[];var pred=predictFromHistory(histBefore);
+    var bs=classifyBS(r.number);
+    var num=(r.number!=null)?r.number:'—';
+    var prem=(r.premium||r.hashValue||r.blockHashtag||r.hash||'—').toString();
+    if(prem.length>24)prem=prem.slice(-8);
+    var period=displayPeriod(periodKey(r));
+    var bsCls=bs==='BIG'?'big':'small';
+    var bsLabel=bs==='BIG'?t('big'):bs==='SMALL'?t('small'):'—';
+    var idx=currentResults.findIndex(function(x){return periodKey(x)===periodKey(r);});
+    var histBefore=idx>=0?currentResults.slice(idx+1):[];
+    var pred=predictFromHistory(histBefore);
     var resultCls='wait',resultLabel=t('wait');
     if(pred&&bs){if(pred.value===bs){resultCls='win';resultLabel=t('win');}else{resultCls='lose';resultLabel=t('lose');}}
     else if(histBefore.length<2){resultCls='wait';resultLabel='—';}
-    html+='<tr class="history-row" data-idx="'+i+'"><td class="ht-idx">'+(i+1)+'</td><td class="ht-period">'+escapeHtml(period)+'</td><td class="ht-num">'+escapeHtml(num)+'</td><td class="ht-bs"><span class="bs-badge '+bsCls+'">'+bsLabel+'</span></td><td class="ht-premium"><span class="premium-code">'+escapeHtml(prem)+'</span></td><td class="ht-result"><span class="result-badge '+resultCls+'">'+resultLabel+'</span></td></tr>';
-    cardsHtml+='<div class="history-card history-card-'+i+'" data-idx="'+i+'" style="animation-delay:'+Math.min(i*40,320)+'ms"><div class="hc-top"><span class="hc-idx">#'+(i+1)+'</span><span class="hc-period">'+escapeHtml(period)+'</span></div><div class="hc-body"><span class="hc-num">'+escapeHtml(num)+'</span><span class="bs-badge '+bsCls+'">'+bsLabel+'</span></div><span class="hc-premium">'+escapeHtml(prem)+'</span><span class="result-badge '+resultCls+'">'+resultLabel+'</span></div>';
+    html+='<tr class="history-row" data-idx="'+i+'"><td class="ht-period">'+escapeHtml(period)+'</td><td class="ht-num">'+escapeHtml(num)+'</td><td class="ht-bs"><span class="bs-badge '+bsCls+'">'+bsLabel+'</span></td><td class="ht-premium"><span class="premium-code">'+escapeHtml(prem)+'</span></td><td class="ht-result"><span class="result-badge '+resultCls+'">'+resultLabel+'</span></td></tr>';
   });
-  html+='</tbody></table></div>';cardsHtml+='</div>';
-  container.innerHTML=html+cardsHtml;
+  html+='</tbody></table></div>';
+  container.innerHTML=html;
 }
 
 function renderLastUpdate(ts){lastUpdateTime=ts;var el=document.getElementById('lastUpdate');if(!el)return;if(!ts){el.style.display='none';return;}var dateStr=new Date(ts).toLocaleString(currentLang==='mm'?'my-MM':'en-US');el.textContent=t('lastUpdate')+': '+dateStr;el.style.display='block';}
@@ -317,7 +352,7 @@ function renderPrediction(){
     if(card){card.classList.add('ready');card.classList.toggle('big',pred.value==='BIG');card.classList.toggle('small',pred.value==='SMALL');card.classList.toggle('high',pred.confidence==='high');}
     var pct=pred.confidence==='high'?85:pred.confidence==='medium'?60:35;
     if(confFill){confFill.style.width=pct+'%';confFill.className='pred-conf-fill '+pred.confidence;}
-    if(confText){confText.textContent=t(pred.confidence).toUpperCase();confText.className='pred-conf-text '+pred.confidence;}
+    if(confText){confText.textContent=t(pred.confidence);confText.className='pred-v '+pred.confidence;}
   });
 }
 
