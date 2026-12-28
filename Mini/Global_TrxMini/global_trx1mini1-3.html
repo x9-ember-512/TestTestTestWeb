@@ -1079,7 +1079,7 @@ function processData(data) {
   var isNew = false;
 
   if (lastSeenKey === null) {
-    displayedHistory = [latest];
+    displayedHistory = list.slice();
     lastSeenKey = latestKey;
     startCD();
   } else if (latestKey !== lastSeenKey) {
@@ -1089,7 +1089,6 @@ function processData(data) {
     startCD();
   }
 
-  if (displayedHistory.length > 20) displayedHistory = displayedHistory.slice(0, 20); // Keep it clean
 
   renderStats();
   renderHistory();
