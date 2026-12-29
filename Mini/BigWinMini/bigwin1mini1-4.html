@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BigWin • WinGo 1 Min V1.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --font-sans: 'Inter', 'Padauk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* V1.4 Light Green Theme */
+  --bg-page: #f0fdf4;
+  --bg-card: #ffffff;
+  --bg-soft: #dcfce7;
+  --text-dark: #14532d;
+  --text-muted: #5f8a72;
+  --text-light: #bbf7d0;
+
+  --accent: #22c55e;
+  --accent-2: #16a34a;
+  --accent-bright: #4ade80;
+  --accent-soft: rgba(34, 197, 94, 0.12);
+  --accent-glow: rgba(34, 197, 94, 0.25);
+
+  --border: #bbf7d0;
+  --border-soft: #dcfce7;
+
+  --color-big: #d97706;
+  --color-small: #2563eb;
+  --color-win: #059669;
+  --color-lose: #dc2626;
+  --color-low: #dc2626;
+  --color-med: #d97706;
+  --color-high: #059669;
+  --bg-big: rgba(217, 119, 6, 0.12);
+  --bg-small: rgba(37, 99, 235, 0.12);
+  --bg-win: rgba(5, 150, 105, 0.12);
+  --bg-lose: rgba(220, 38, 38, 0.1);
+
+  --radius: 18px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body.dark {
+  --bg-page: #051a12;
+  --bg-card: #0a2a1d;
+  --bg-soft: #0e3526;
+  --text-dark: #e6fff2;
+  --text-muted: #7fb89c;
+  --text-light: #2a5c45;
+
+  --accent: #4ade80;
+  --accent-2: #22c55e;
+  --accent-bright: #86efac;
+  --accent-soft: rgba(74, 222, 128, 0.14);
+  --accent-glow: rgba(74, 222, 128, 0.3);
+
+  --border: #164a34;
+  --border-soft: #0f3a28;
+
+  --color-big: #fbbf24;
+  --color-small: #60a5fa;
+  --color-win: #34d399;
+  --color-lose: #f87171;
+  --color-low: #f87171;
+  --color-med: #fbbf24;
+  --color-high: #34d399;
+  --bg-big: rgba(251, 191, 36, 0.15);
+  --bg-small: rgba(96, 165, 250, 0.15);
+  --bg-win: rgba(52, 211, 153, 0.15);
+  --bg-lose: rgba(248, 113, 113, 0.14);
+}
+
+html, body { -webkit-font-smoothing: antialiased; background: var(--bg-page); color: var(--text-dark); transition: background-color 0.35s ease, color 0.35s ease; }
+body {
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  padding: 14px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+body.lang-mm { font-family: 'Padauk', 'Inter', sans-serif; }
+
+.app { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ===== HEADER ===== */
+.app-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 2px 2px 12px; border-bottom: 1.5px dashed var(--border);
+  animation: fadeDown 0.45s var(--ease) both;
+}
+.header-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.header-title {
+  font-size: 16px; font-weight: 800; color: var(--text-dark); line-height: 1.2;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.version-badge {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  padding: 2px 9px; color: #b45309;
+  background: linear-gradient(135deg, #fef9c3, #fde68a);
+  border: 1px solid #f59e0b; border-radius: 999px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(251,191,36,0.6);
+  animation: badgeGlowGold 2.4s ease-in-out infinite;
+}
+body.dark .version-badge { color: #fde68a; background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(251,191,36,0.14)); border-color: rgba(251,191,36,0.55); text-shadow: 0 0 10px rgba(251,191,36,0.7); }
+@keyframes badgeGlowGold { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); } 50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); } }
+.header-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); transition: background 0.3s; flex-shrink: 0; }
+.pulse-dot.live { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); animation: dotPulse 1.8s ease-in-out infinite; }
+.pulse-dot.error { background: var(--color-lose); }
+@keyframes dotPulse { 0%,100% { box-shadow: 0 0 0 3px var(--accent-soft); } 50% { box-shadow: 0 0 0 6px transparent; } }
+
+.timer-pill {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  padding: 8px 12px; background: var(--bg-card);
+  border: 1.5px solid var(--border); border-radius: 14px; flex-shrink: 0;
+}
+.timer-label { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.timer-value { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--accent); line-height: 1; transition: color 0.3s; }
+.timer-value.urgent { color: var(--color-lose); }
+
+/* ===== ANALYSIS SCAN CARD ===== */
+.scan-card {
+  position: relative; overflow: hidden;
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  animation: fadeUp 0.5s var(--ease) 60ms both;
+}
+.scan-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent), transparent);
+}
+.scan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.scan-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+.scan-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-bright); }
+.scan-period { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+
+.scan-stage { display: flex; align-items: center; gap: 16px; }
+.radar {
+  --p: 0;
+  position: relative; width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--border-soft) 0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s linear;
+}
+.radar::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 1.5px solid transparent; border-top-color: var(--accent-bright);
+  animation: radarSpin 1.1s linear infinite;
+}
+.radar.done::after { animation: none; border-color: var(--accent); opacity: 0.5; }
+@keyframes radarSpin { to { transform: rotate(360deg); } }
+.radar-core {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+}
+.radar-core span { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent); }
+
+.scan-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.scan-label { font-size: 12px; font-weight: 600; color: var(--text-dark); min-height: 18px; line-height: 1.35; }
+.scan-label.swap { animation: labelSwap 0.3s ease; }
+@keyframes labelSwap { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
+.scan-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.scan-step {
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em;
+  padding: 3px 8px; border-radius: 999px; color: var(--text-muted);
+  background: var(--bg-soft); border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.scan-step.active { color: #ffffff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.scan-step.done { color: var(--accent); background: var(--accent-soft); border-color: var(--border); }
+
+/* ===== NEXT PREDICTION BOX ===== */
+.pred-box {
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  box-shadow: 0 4px 18px rgba(34, 197, 94, 0.06);
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.5s var(--ease) 120ms both;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.pred-box.ready { border-color: var(--accent); box-shadow: 0 6px 22px var(--accent-soft); }
+.pred-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+.pred-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dark); display: flex; align-items: center; gap: 7px; }
+.pred-title::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: var(--accent); }
+.pred-state { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: var(--accent); background: var(--accent-soft); }
+.pred-state.locked { color: #ffffff; background: var(--accent); }
+body.dark .pred-state.locked { color: #051a12; }
+
+.pred-body { display: flex; flex-direction: column; gap: 6px; }
+.p-row { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: var(--bg-soft); border-radius: 10px; line-height: 1.35; }
+.p-key { font-size: 9.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; }
+.p-sep { color: var(--text-muted); font-weight: 700; }
+.p-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-dark); word-break: break-all; }
+.p-val.skeleton { color: var(--text-muted); letter-spacing: 0.15em; }
+
+.p-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), transparent 75%); border: 1px solid var(--border); }
+.p-main-key { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.p-pred { font-size: 26px; font-weight: 900; letter-spacing: 0.1em; line-height: 1; text-transform: uppercase; }
+.p-pred.big { color: var(--color-big); text-shadow: 0 0 18px var(--bg-big); }
+.p-pred.small { color: var(--color-small); text-shadow: 0 0 18px var(--bg-small); }
+.p-pred.pending { color: var(--text-muted); letter-spacing: 0.05em; font-size: 20px; }
+
+.p-rate-row { display: flex; align-items: center; gap: 9px; padding: 4px 2px 0; }
+.p-rate-label { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); flex-shrink: 0; }
+.p-rate-track { flex: 1; height: 4px; background: var(--border-soft); border-radius: 2px; overflow: hidden; }
+.p-rate-fill { height: 100%; width: 0%; border-radius: 2px; background: var(--accent); transition: width 0.7s var(--ease), background 0.3s; }
+.p-rate-fill.low { background: var(--color-low); }
+.p-rate-fill.medium { background: var(--color-med); }
+.p-rate-fill.high { background: var(--color-high); }
+.p-rate-text { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; flex-shrink: 0; }
+.p-rate-text.low { color: var(--color-low); }
+.p-rate-text.medium { color: var(--color-med); }
+.p-rate-text.high { color: var(--color-high); }
+.p-rate-fill.loading { opacity: 0.6; }
+.p-rate-text.loading { animation: ratePulse 0.9s ease-in-out infinite; }
+@keyframes ratePulse { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* ===== STATS ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; animation: fadeUp 0.5s var(--ease) 180ms both; }
+.stat-box {
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 11px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.stat-label { font-size: 8.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-val.ok { color: var(--color-high); }
+.stat-val.med { color: var(--color-med); }
+.stat-val.low { color: var(--color-low); }
+
+/* ===== HISTORY LOGS ===== */
+.history-section { animation: fadeUp 0.5s var(--ease) 240ms both; }
+.history-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1.5px dashed var(--border); }
+.history-title { font-size: 12px; font-weight: 800; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 7px; }
+.history-title::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+.history-badge { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; color: var(--accent); padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; opacity: 0; transition: opacity 0.3s; }
+.history-badge.show { opacity: 1; }
+
+.history-wrap { position: relative; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; }
+.history-wrap.scanning::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 42%;
+  background: linear-gradient(180deg, transparent, var(--accent-soft), transparent);
+  animation: scanLine 1.1s ease-in-out infinite; pointer-events: none;
+}
+@keyframes scanLine { 0% { top: -45%; } 100% { top: 105%; } }
+
+.history-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.history-table th {
+  font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--text-muted); text-align: left; padding: 9px 4px;
+  border-bottom: 1px solid var(--border); background: var(--bg-soft);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history-table td {
+  padding: 9px 4px; border-bottom: 1px solid var(--border-soft);
+  font-size: 10px; font-weight: 600; color: var(--text-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+}
+.history-table tbody tr:last-child td { border-bottom: none; }
+.history-table th:nth-child(1), .history-table td:nth-child(1) { width: 8%; padding-left: 8px; }
+.history-table th:nth-child(2), .history-table td:nth-child(2) { width: 22%; }
+.history-table th:nth-child(3), .history-table td:nth-child(3) { width: 11%; text-align: center; }
+.history-table th:nth-child(4), .history-table td:nth-child(4) { width: 20%; text-align: center; }
+.history-table th:nth-child(5), .history-table td:nth-child(5) { width: 24%; }
+.history-table th:nth-child(6), .history-table td:nth-child(6) { width: 15%; text-align: right; padding-right: 8px; }
+.history-table td.hid { color: var(--text-muted); font-family: var(--font-mono); font-size: 9px; }
+.history-table td.hper { font-family: var(--font-mono); font-weight: 700; font-size: 9px; }
+.history-table td.hnum { text-align: center; font-weight: 700; font-size: 11px; }
+.history-table td.hprem { font-family: var(--font-mono); font-size: 8.5px; color: var(--text-muted); }
+.history-table td.hres { text-align: right; }
+
+.badge-bs { display: inline-block; padding: 2px 5px; border-radius: 5px; font-size: 7.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+.badge-bs.big { background: var(--bg-big); color: var(--color-big); }
+.badge-bs.small { background: var(--bg-small); color: var(--color-small); }
+.badge-res { display: inline-block; padding: 2px 5px; border-radius: 5px; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+.badge-res.win { background: var(--bg-win); color: var(--color-win); }
+.badge-res.lose { background: var(--bg-lose); color: var(--color-lose); }
+.badge-res.wait { color: var(--text-muted); }
+
+.row-new td { animation: rowIn 0.5s var(--ease) both; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.last-update { text-align: center; font-size: 9.5px; color: var(--text-muted); margin-top: 10px; font-family: var(--font-mono); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 380px) {
+  .header-title { font-size: 15px; }
+  .p-pred { font-size: 22px; }
+  .stat-val { font-size: 12px; }
+  .scan-label { font-size: 11px; }
+  .radar { width: 56px; height: 56px; }
+  .radar-core { width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="header-title">
+        <span data-en="BigWin • WinGo 1 Min" data-mm="BigWin • WinGo 1 မိနစ်">BigWin • WinGo 1 Min</span>
+        <span class="version-badge">V1.4</span>
+      </h1>
+      <div class="header-sub">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span id="connectionText" data-en="Connecting..." data-mm="ချိတ်ဆက်နေသည်...">Connecting...</span>
+      </div>
+    </div>
+    <div class="timer-pill">
+      <span class="timer-label" data-en="Next Round In" data-mm="နောက်ပွဲစဉ်စောင့်ချိန်">Next Round In</span>
+      <span class="timer-value" id="cdValue">00:30</span>
+    </div>
+  </header>
+
+  <section class="scan-card" id="scanCard">
+    <div class="scan-head">
+      <span class="scan-title" data-en="Analysis" data-mm="ခွဲခြမ်းစိတ်ဖြာမှု">Analysis</span>
+      <span class="scan-period" id="heroPeriod">#---</span>
+    </div>
+    <div class="scan-stage">
+      <div class="radar" id="radar">
+        <div class="radar-core"><span id="scanPct">0%</span></div>
+      </div>
+      <div class="scan-info">
+        <div class="scan-label" id="scanLabel" data-en="Waiting for data" data-mm="ဒေတာစောင့်နေသည်">Waiting for data</div>
+        <div class="scan-steps" id="scanSteps">
+          <span class="scan-step" data-step="0" data-en="READ" data-mm="ဖတ်">READ</span>
+          <span class="scan-step" data-step="1" data-en="CHAIN" data-mm="ဆက်စပ်">CHAIN</span>
+          <span class="scan-step" data-step="2" data-en="LOCK" data-mm="သတ်မှတ်">LOCK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pred-box" id="predBox">
+    <div class="pred-head">
+      <span class="pred-title" data-en="Next Prediction" data-mm="နောက် ခန့်မှန်းချက်">Next Prediction</span>
+      <span class="pred-state" id="predState" data-en="Scanning" data-mm="စစ်ဆေးနေသည်">Scanning</span>
+    </div>
+    <div class="pred-body">
+      <div class="p-row">
+        <span class="p-key" data-en="Next Period Number" data-mm="နောက် ကာလ နံပါတ်">Next Period Number</span>
+        <span class="p-sep">-</span>
+        <span class="p-val" id="npPeriod">---</span>
+      </div>
+      <div class="p-main">
+        <span class="p-main-key" data-en="Prediction" data-mm="ခန့်မှန်းချက်">Prediction</span>
+        <span class="p-pred pending" id="npValue">-----</span>
+      </div>
+      <div class="p-rate-row">
+        <span class="p-rate-label" data-en="Prediction Rate" data-mm="ခန့်မှန်းချက် အဆင့်">Prediction Rate</span>
+        <span class="p-rate-track"><span class="p-rate-fill" id="npRateFill"></span></span>
+        <span class="p-rate-text" id="npRate">-</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-box">
+      <span class="stat-label" data-en="Next Period" data-mm="နောက် ကာလ">Next Period</span>
+      <span class="stat-val" id="latestPeriodVal">---</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label" data-en="Accuracy" data-mm="တိကျမှု">Accuracy</span>
+      <span class="stat-val" id="accuracyVal">--%</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label" data-en="Rate" data-mm="အဆင့်">Rate</span>
+      <span class="stat-val" id="rateVal">--</span>
+    </div>
+  </section>
+
+  <section class="history-section">
+    <div class="history-head">
+      <h2 class="history-title" data-en="History Logs" data-mm="မှတ်တမ်း">History Logs</h2>
+      <span class="history-badge" id="historyBadge" data-en="Syncing" data-mm="အပ်ဒိတ်လုပ်နေသည်">Syncing</span>
+    </div>
+    <div class="history-wrap" id="historyWrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th data-en="Period" data-mm="ကာလ">Period</th>
+            <th data-en="Num" data-mm="ဂဏန်း">Num</th>
+            <th data-en="B/S" data-mm="ကြီး/သေး">B/S</th>
+            <th data-en="Premium" data-mm="ပရီမီယံ">Premium</th>
+            <th data-en="Result" data-mm="ရလဒ်">Result</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="6" style="text-align:center; padding: 24px; color: var(--text-muted); font-size:11px;" data-en="Waiting for data..." data-mm="ဒေတာစောင့်နေသည်...">Waiting for data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="last-update" id="lastUpdate" style="display:none;"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var firebaseConfig = {apiKey:"AIzaSyDj6z3O91NnlQ1zVdripiGhqQMsQhR4_ak",authDomain:"ck30-35e97.firebaseapp.com",databaseURL:"https://ck30-35e97-default-rtdb.europe-west1.firebasedatabase.app",projectId:"ck30-35e97",storageBucket:"ck30-35e97.appspot.com",messagingSenderId:"625630152314",appId:"1:625630152314:web:c035009eec389371b51dc3"};
+var FIREBASE_PATH = "bigwinwingo1/default";
+var CD_DURATION = 60;
+
+var db = null, listener = null, currentResults = [], displayedHistory = [], lastSeenKey = null, lastAnalyzedKey = null, cdTimer = null, cdSec = CD_DURATION, lastUpdateTime = null, currentLang = localStorage.getItem('appLang') || 'en';
+var scanTimer = null, typeTimer = null;
+
+var T = {
+  en: { t1:"Reading round history",t2:"Tracing Markov transitions",t3:"Locking the signal",t4:"Signal locked.",conn:'Live',conn_ing:'Connecting...',conn_err:'Offline',win:'Win',lose:'Lose',wait:'-',big:'BIG',small:'SMALL',low:'Low',med:'Medium',high:'High',scanning:'Scanning',locked:'Locked',nextRound:'Next Round In' },
+  mm: { t1:"မှတ်တမ်းများဖတ်နေသည်",t2:"ပုံစံ ဆက်စပ်မှုစစ်နေသည်",t3:"ခန့်မှန်းချက် သတ်မှတ်နေသည်",t4:"သတ်မှတ်ပြီးပါပြီ။",conn:'ချိတ်ဆက်ပြီး',conn_ing:'ချိတ်ဆက်နေသည်...',conn_err:'ချိတ်ဆက်မှုမရှိ',win:'အနိုင်',lose:'ရှုံး',wait:'-',big:'ကြီး',small:'သေး',low:'နည်း',med:'အလယ်',high:'မြင့်',scanning:'စစ်ဆေးနေသည်',locked:'သတ်မှတ်ပြီး',nextRound:'နောက်ပွဲစဉ်စောင့်ချိန်' }
+};
+function t(k) { return (T[currentLang] && T[currentLang][k]) || k; }
+function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+function classifyBS(n) { var num = parseInt(n, 10); if (isNaN(num)) return null; return num >= 5 ? 'BIG' : 'SMALL'; }
+
+/* ============ V1.4 PREDICTION LOGIC: Markov Chain + Zigzag + Reversal ============ */
+function calculatePrediction(history) {
+  if (!history || history.length < 3) return null;
+  var seq = history.slice(0, 12).map(function(r){ return classifyBS(r.number); }).filter(Boolean);
+  if (seq.length < 3) return null;
+  var last = seq[0];
+  var opposite = last === 'BIG' ? 'SMALL' : 'BIG';
+
+  // 1) Zigzag: last 4 outcomes alternate (A B A B) → continue the zigzag
+  if (seq.length >= 4 && seq[0] !== seq[1] && seq[1] === seq[3] && seq[0] === seq[2]) {
+    return { value: opposite, confidence: 'high', mode: 'zigzag' };
+  }
+
+  // 2) Long same streak (4+) → reversal
+  var streak = 1;
+  for (var i = 1; i < seq.length; i++) {
+    if (seq[i] === last) streak++;
+    else break;
+  }
+  if (streak >= 4) return { value: opposite, confidence: 'high', mode: 'reversal' };
+
+  // 3) Markov: what usually follows the current outcome?
+  var big = 0, small = 0, total = 0;
+  for (var j = 0; j < seq.length - 1; j++) {
+    if (seq[j] === last) {
+      total++;
+      if (seq[j + 1] === 'BIG') big++; else small++;
+    }
+  }
+  if (total >= 2) {
+    var top = Math.max(big, small);
+    var value, ratio;
+    if (big === small) { value = opposite; ratio = 0.5; }
+    else { value = big > small ? 'BIG' : 'SMALL'; ratio = top / total; }
+    var confidence = ratio >= 0.67 ? 'high' : (ratio >= 0.5 ? 'medium' : 'low');
+    return { value: value, confidence: confidence, mode: 'markov' };
+  }
+
+  // 4) Fallback: weighted balance of last 6
+  var bw = 0, sw = 0;
+  seq.slice(0, 6).forEach(function(v, idx){ var w = 6 - idx; if (v === 'BIG') bw += w; else sw += w; });
+  var totalW = bw + sw;
+  if (totalW === 0) return null;
+  var diff = Math.abs(bw - sw) / totalW;
+  var pick = bw === sw ? opposite : (bw > sw ? 'BIG' : 'SMALL');
+  return { value: pick, confidence: diff >= 0.35 ? 'medium' : 'low', mode: 'balance' };
+}
+
+function calculateAccuracyPct(history) {
+  if (!history || history.length < 6) return null;
+  var correct = 0, total = 0;
+  for (var i = 0; i < 5 && i + 3 < history.length; i++) {
+    var pred = calculatePrediction(history.slice(i + 1));
+    var actual = classifyBS(history[i].number);
+    if (pred && actual) { if (pred.value === actual) correct++; total++; }
+  }
+  if (total === 0) return null;
+  return Math.round((correct / total) * 100);
+}
+
+function periodKey(r) { return String(r.issueNumber != null ? r.issueNumber : (r.period != null ? r.period : '')) || ''; }
+function displayPeriod(p) { if (!p) return '---'; var s = String(p); return s.length > 6 ? s.slice(-6) : s; }
+function getNextPeriodFull(issue) {
+  var s = String(issue == null ? '' : issue).replace(/\D/g, '');
+  if (!s) return '---';
+  try {
+    var n = BigInt(s) + 1n;
+    var ns = n.toString();
+    if (s.length > ns.length) ns = ns.padStart(s.length, '0');
+    return ns;
+  } catch(e) { return '---'; }
+}
+function getNextPeriod(issue) { var f = getNextPeriodFull(issue); return f.length > 8 ? f.slice(-6) : f; }
+
+function applyTheme(theme) { document.body.classList.toggle('dark', theme === 'dark'); }
+function applyLanguage(lang) {
+  currentLang = lang; localStorage.setItem('appLang', lang);
+  document.documentElement.lang = lang === 'mm' ? 'my' : 'en';
+  document.body.classList.toggle('lang-mm', lang === 'mm');
+  document.querySelectorAll('[data-en][data-mm]').forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+  if (scanTimer !== null) { /* label will refresh on next stage */ }
+  else if (lastAnalyzedKey !== null) { setScanLabel(t('t4')); }
+  else { setScanLabel(t('conn_ing')); }
+  if (currentResults.length > 0) {
+    renderStats(); renderHistory();
+    if (document.getElementById('predBox').classList.contains('ready')) updateResultLabels();
+  }
+  updateConnText();
+}
+
+function updateConnText() {
+  var dot = document.getElementById('pulseDot'), txt = document.getElementById('connectionText');
+  if (!dot || !txt) return;
+  if (dot.classList.contains('live')) txt.textContent = t('conn');
+  else if (dot.classList.contains('error')) txt.textContent = t('conn_err');
+  else txt.textContent = t('conn_ing');
+}
+function setConn(state) { var dot = document.getElementById('pulseDot'); if (!dot) return; dot.className = 'pulse-dot ' + (state || ''); updateConnText(); }
+
+function startCD() {
+  if (cdTimer) clearInterval(cdTimer);
+  cdSec = CD_DURATION; updateCD();
+  cdTimer = setInterval(function(){
+    cdSec = Math.max(0, cdSec - 1); updateCD();
+    if (cdSec <= 0) { clearInterval(cdTimer); cdTimer = null; }
+  }, 1000);
+}
+function updateCD() {
+  var el = document.getElementById('cdValue'); if (!el) return;
+  var m = Math.floor(cdSec / 60), s = cdSec % 60;
+  el.textContent = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+  el.classList.toggle('urgent', cdSec <= 5 && cdSec > 0);
+}
+
+/* ============ V1.4 ANALYSIS ANIMATION: radar ring + % counter + step chips ============ */
+function setScanLabel(txt) {
+  var el = document.getElementById('scanLabel'); if (!el) return;
+  if (el.textContent !== txt) {
+    el.textContent = txt;
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+  }
+}
+function setScanStep(activeIdx) {
+  var steps = document.querySelectorAll('.scan-step');
+  steps.forEach(function(el, i){
+    el.classList.remove('active', 'done');
+    if (i < activeIdx) el.classList.add('done');
+    else if (i === activeIdx) el.classList.add('active');
+  });
+}
+function setScanPct(p) {
+  var r = document.getElementById('radar'), pct = document.getElementById('scanPct');
+  if (r) r.style.setProperty('--p', String(p));
+  if (pct) pct.textContent = Math.round(p) + '%';
+}
+function clearScan() {
+  if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+  if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+}
+function runAnalysisAnimation(pred, onComplete) {
+  clearScan();
+  var box = document.getElementById('predBox'), state = document.getElementById('predState');
+  box.classList.remove('ready');
+  if (state) { state.textContent = t('scanning'); state.classList.remove('locked'); }
+  var valEl = document.getElementById('npValue'); if (valEl) { valEl.textContent = '-----'; valEl.className = 'p-pred pending'; }
+  var confKey0 = pred && pred.confidence === 'high' ? 'high' : (pred && pred.confidence === 'medium' ? 'medium' : 'low');
+  var pct0 = confKey0 === 'high' ? 85 : (confKey0 === 'medium' ? 60 : 35);
+  var rateEl = document.getElementById('npRate');
+  if (rateEl) { rateEl.textContent = t(confKey0 === 'medium' ? 'med' : confKey0); rateEl.className = 'p-rate-text loading ' + confKey0; }
+  var fill = document.getElementById('npRateFill');
+  if (fill) {
+    fill.style.width = '0%'; fill.className = 'p-rate-fill loading ' + confKey0;
+    void fill.offsetWidth;
+    fill.style.width = pct0 + '%';
+  }
+  var radar = document.getElementById('radar'); if (radar) radar.classList.remove('done');
+  var wrap = document.getElementById('historyWrap'); if (wrap) { wrap.classList.remove('scanning'); void wrap.offsetWidth; wrap.classList.add('scanning'); }
+
+  setScanPct(0);
+  setScanLabel(t('t1'));
+  setScanStep(0);
+
+  var total = 1500, start = Date.now(), stage = 0;
+  scanTimer = setInterval(function(){
+    var elapsed = Date.now() - start;
+    var pct = Math.min(100, (elapsed / total) * 100);
+    setScanPct(pct);
+    if (elapsed >= 500 && stage < 1) { stage = 1; setScanStep(1); setScanLabel(t('t2')); }
+    if (elapsed >= 1000 && stage < 2) { stage = 2; setScanStep(2); setScanLabel(t('t3')); }
+    if (elapsed >= total) {
+      clearScan();
+      setScanPct(100);
+      setScanStep(3);
+      setScanLabel(t('t4'));
+      if (radar) radar.classList.add('done');
+      if (wrap) wrap.classList.remove('scanning');
+      typeTimer = setTimeout(function(){ typeTimer = null; if (onComplete) onComplete(); }, 180);
+    }
+  }, 40);
+}
+
+function revealResult(pred) {
+  var box = document.getElementById('predBox'), state = document.getElementById('predState');
+  var pEl = document.getElementById('npPeriod'), vEl = document.getElementById('npValue');
+  var rEl = document.getElementById('npRate'), fill = document.getElementById('npRateFill');
+  var latest = currentResults[0] || {};
+  if (pEl) pEl.textContent = getNextPeriodFull(latest.issueNumber != null ? latest.issueNumber : latest.period);
+  if (vEl) { vEl.textContent = t(pred.value.toLowerCase()); vEl.className = 'p-pred ' + pred.value.toLowerCase(); }
+  var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'medium' : 'low');
+  var pct = confKey === 'high' ? 85 : (confKey === 'medium' ? 60 : 35);
+  if (rEl) { rEl.textContent = t(confKey === 'medium' ? 'med' : confKey); rEl.className = 'p-rate-text ' + confKey; }
+  if (fill) { fill.style.width = pct + '%'; fill.className = 'p-rate-fill ' + confKey; }
+  if (state) { state.textContent = t('locked'); state.classList.add('locked'); }
+  if (box) box.classList.add('ready');
+}
+
+function updateResultLabels() {
+  var pred = calculatePrediction(currentResults); if (!pred) return;
+  var vEl = document.getElementById('npValue'), rEl = document.getElementById('npRate'), fill = document.getElementById('npRateFill');
+  if (vEl) { vEl.textContent = t(pred.value.toLowerCase()); vEl.className = 'p-pred ' + pred.value.toLowerCase(); }
+  var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'medium' : 'low');
+  if (rEl) { rEl.textContent = t(confKey === 'medium' ? 'med' : confKey); rEl.className = 'p-rate-text ' + confKey; }
+  if (fill) fill.className = 'p-rate-fill ' + confKey;
+}
+
+function renderPrediction(forceAnalyze) {
+  var periodEl = document.getElementById('heroPeriod');
+  if (!currentResults.length) {
+    clearScan();
+    document.getElementById('predBox').classList.remove('ready');
+    if (periodEl) periodEl.textContent = '#---';
+    setScanPct(0); setScanLabel(t('conn_ing')); setScanStep(-1);
+    var radar = document.getElementById('radar'); if (radar) radar.classList.remove('done');
+    return;
+  }
+  var latest = currentResults[0], latestKey = periodKey(latest), nextPeriod = getNextPeriod(latest.issueNumber != null ? latest.issueNumber : latest.period), pred = calculatePrediction(currentResults);
+  if (periodEl) periodEl.textContent = '#' + nextPeriod;
+  if (!pred) {
+    clearScan();
+    document.getElementById('predBox').classList.remove('ready');
+    return;
+  }
+  var needsAnalysis = forceAnalyze || lastAnalyzedKey !== latestKey;
+  if (needsAnalysis) {
+    lastAnalyzedKey = latestKey;
+    runAnalysisAnimation(pred, function(){ revealResult(pred); });
+  } else {
+    clearScan();
+    setScanPct(100); setScanStep(3); setScanLabel(t('t4'));
+    var r = document.getElementById('radar'); if (r) r.classList.add('done');
+    revealResult(pred);
+  }
+}
+
+function renderStats() {
+  var latestEl = document.getElementById('latestPeriodVal'), accEl = document.getElementById('accuracyVal'), rateEl = document.getElementById('rateVal');
+  if (!currentResults.length) { latestEl.textContent = '---'; accEl.textContent = '--%'; rateEl.textContent = '--'; return; }
+  latestEl.textContent = getNextPeriod(currentResults[0].issueNumber != null ? currentResults[0].issueNumber : currentResults[0].period);
+  var acc = calculateAccuracyPct(currentResults);
+  if (acc !== null) { accEl.textContent = acc + '%'; accEl.className = 'stat-val'; }
+  else { accEl.textContent = '--%'; accEl.className = 'stat-val'; }
+  var pred = calculatePrediction(currentResults);
+  if (pred) {
+    var confKey = pred.confidence === 'high' ? 'high' : (pred.confidence === 'medium' ? 'med' : 'low');
+    rateEl.textContent = t(confKey); rateEl.className = 'stat-val ' + (pred.confidence === 'high' ? 'ok' : pred.confidence === 'medium' ? 'med' : 'low');
+  } else { rateEl.textContent = '--'; rateEl.className = 'stat-val'; }
+}
+
+function renderHistory() {
+  var tbody = document.getElementById('historyBody'); if (!tbody) return;
+  if (!displayedHistory.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 24px; color: var(--text-muted); font-size:11px;">' + escapeHtml(t('conn_ing')) + '</td></tr>';
+    return;
+  }
+  var html = '';
+  displayedHistory.forEach(function(r, i) {
+    var bs = classifyBS(r.number), period = displayPeriod(periodKey(r)), num = (r.number != null) ? r.number : '-';
+    var prem = (r.premium || r.hashValue || r.blockHashtag || '-').toString();
+    if (prem.length > 8) prem = prem.slice(-8);
+    var bsLabel = bs ? t(bs.toLowerCase()) : '-';
+    var idxInFull = currentResults.findIndex(function(x){ return periodKey(x) === periodKey(r); });
+    var histBefore = idxInFull >= 0 ? currentResults.slice(idxInFull + 1) : [];
+    var pred = calculatePrediction(histBefore);
+    var resClass = 'wait', resTxt = t('wait');
+    if (pred && bs) { if (pred.value === bs) { resClass = 'win'; resTxt = t('win'); } else { resClass = 'lose'; resTxt = t('lose'); } }
+    var rowClass = (i === 0 && displayedHistory.length > 1) ? ' class="row-new"' : '';
+    html += '<tr' + rowClass + '><td class="hid">' + (i + 1) + '</td><td class="hper">' + escapeHtml(period) + '</td><td class="hnum">' + escapeHtml(num) + '</td><td class="hbs"><span class="badge-bs ' + (bs ? bs.toLowerCase() : '') + '">' + bsLabel + '</span></td><td class="hprem">' + escapeHtml(prem) + '</td><td class="hres"><span class="badge-res ' + resClass + '">' + resTxt + '</span></td></tr>';
+  });
+  tbody.innerHTML = html;
+}
+
+function renderLastUpdate(ts) {
+  lastUpdateTime = ts;
+  var el = document.getElementById('lastUpdate'); if (!el) return;
+  if (!ts) { el.style.display = 'none'; return; }
+  var date = new Date(ts);
+  el.textContent = 'Last Sync: ' + date.toLocaleTimeString('en-US');
+  el.style.display = 'block';
+}
+
+function flashBadge() {
+  var b = document.getElementById('historyBadge'); if (!b) return;
+  b.classList.add('show');
+  setTimeout(function(){ b.classList.remove('show'); }, 2500);
+}
+
+function initFirebase() {
+  try {
+    var app;
+    try { app = firebase.app('bw1mini14'); }
+    catch (e) { app = firebase.initializeApp(firebaseConfig, 'bw1mini14'); }
+    db = app.database();
+    return true;
+  } catch (e) { console.error(e); setConn('error'); return false; }
+}
+
+function processData(data) {
+  var list = (data && data.list && Array.isArray(data.list)) ? data.list : [];
+  currentResults = list;
+  if (!list.length) {
+    displayedHistory = []; lastSeenKey = null; lastAnalyzedKey = null;
+    renderStats(); renderHistory(); renderPrediction(false); renderLastUpdate(null);
+    return;
+  }
+  var latest = list[0], latestKey = periodKey(latest), isNew = false;
+  if (lastSeenKey === null) { displayedHistory = [latest]; lastSeenKey = latestKey; startCD(); }
+  else if (latestKey !== lastSeenKey) { displayedHistory = [latest].concat(displayedHistory); lastSeenKey = latestKey; isNew = true; startCD(); }
+  if (displayedHistory.length > 40) displayedHistory = displayedHistory.slice(0, 40);
+  renderStats(); renderHistory(); renderPrediction(isNew || lastAnalyzedKey === null);
+  renderLastUpdate(data && data.publishedAt ? data.publishedAt : Date.now());
+  if (isNew) flashBadge();
+}
+
+function connectFirebase() {
+  if (!db && !initFirebase()) return;
+  setConn('connecting');
+  try {
+    if (listener) db.ref(FIREBASE_PATH).off('value', listener);
+    listener = db.ref(FIREBASE_PATH).on('value', function(snap){
+      var data = snap.val();
+      if (data && data.list && Array.isArray(data.list)) { processData(data); setConn('live'); }
+      else { processData(null); setConn('connecting'); }
+    }, function(err){ console.error(err); setConn('error'); });
+  } catch (e) { setConn('error'); }
+}
+
+function applyStoredState() {
+  applyTheme(localStorage.getItem('appTheme') || 'light');
+  applyLanguage(localStorage.getItem('appLang') || 'en');
+}
+window.addEventListener('storage', function(e){
+  if (e.key === 'appTheme' && e.newValue) applyTheme(e.newValue);
+  if (e.key === 'appLang' && e.newValue) applyLanguage(e.newValue);
+});
+window.addEventListener('message', function(e){
+  if (!e.data || e.data.type !== 'app-sync') return;
+  if (e.data.theme) applyTheme(e.data.theme);
+  if (e.data.language) applyLanguage(e.data.language);
+});
+
+function init() { applyStoredState(); if (initFirebase()) setTimeout(connectFirebase, 250); else setConn('error'); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+window.addEventListener('beforeunload', function(){
+  if (listener && db) { try { db.ref(FIREBASE_PATH).off('value', listener); } catch(e){} }
+  if (cdTimer) clearInterval(cdTimer);
+  clearScan();
+});
+})();
+</script>
+</body>
+</html>
