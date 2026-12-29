@@ -1102,6 +1102,7 @@ function processData(data) {
   if (!list.length) {
     displayedHistory = [];
     lastSeenKey = null;
+    if (displayedHistory.length > 40) displayedHistory = displayedHistory.slice(0, 40);
     renderStats();
     renderHistory();
     renderPrediction(false);
@@ -1114,7 +1115,7 @@ function processData(data) {
   var isNew = false;
 
   if (lastSeenKey === null) {
-    displayedHistory = list.slice();
+    displayedHistory = [latest];
     lastSeenKey = latestKey;
     startCD();
   } else if (latestKey !== lastSeenKey) {

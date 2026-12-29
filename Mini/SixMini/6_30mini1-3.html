@@ -485,8 +485,9 @@ function processData(data) {
   var list = (data && data.list && Array.isArray(data.list)) ? data.list : []; currentResults = list;
   if (!list.length) { displayedHistory = []; lastSeenKey = null; renderStats(); renderHistory(); renderPrediction(false); renderLastUpdate(null); return; }
   var latest = list[0], latestKey = periodKey(latest), isNew = false;
-  if (lastSeenKey === null) { displayedHistory = list.slice(); lastSeenKey = latestKey; startCD(); }
+  if (lastSeenKey === null) { displayedHistory = [latest]; lastSeenKey = latestKey; startCD(); }
   else if (latestKey !== lastSeenKey) { displayedHistory = [latest].concat(displayedHistory); lastSeenKey = latestKey; isNew = true; startCD(); }
+  if (displayedHistory.length > 40) displayedHistory = displayedHistory.slice(0, 40);
   renderStats(); renderHistory(); renderPrediction(isNew || lastAnalyzedKey === null); renderLastUpdate(data && data.publishedAt ? data.publishedAt : Date.now());
   if (isNew) flashBadge();
 }
