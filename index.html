@@ -3322,7 +3322,8 @@
           special: [
             { ver: 'v1.1', path: 'Mini/CkMini/ck30mini1-1.html' },
             { ver: 'v1.2', path: 'Mini/CkMini/ck30mini1-2.html' },
-            { ver: 'v1.3', path: 'Mini/CkMini/ck30mini1-3.html' }
+            { ver: 'v1.3', path: 'Mini/CkMini/ck30mini1-3.html' },
+            { ver: 'v1.4', path: 'Mini/CkMini/ck30mini1-4.html' }
           ],
           free: [{ ver: 'v1.1', path: 'Mini/CkMini/ck30mini1-1-free.html' }]
         },
@@ -3499,6 +3500,40 @@
     if (total === 0) return null;
     return Math.round((correct / total) * 100);
   }
+  function v14Predict(history) {
+    if (!history || history.length < 3) return null;
+    var seq = history.slice(0, 12).map(r => classifyBS(r.number)).filter(Boolean);
+    if (seq.length < 3) return null;
+    var last = seq[0];
+    var opposite = last === 'BIG' ? 'SMALL' : 'BIG';
+    if (seq.length >= 4 && seq[0] !== seq[1] && seq[1] === seq[3] && seq[0] === seq[2]) return { value: opposite };
+    var streak = 1;
+    for (var i = 1; i < seq.length; i++) { if (seq[i] === last) streak++; else break; }
+    if (streak >= 4) return { value: opposite };
+    var big = 0, small = 0, total = 0;
+    for (var j = 0; j < seq.length - 1; j++) {
+      if (seq[j] === last) { total++; if (seq[j + 1] === 'BIG') big++; else small++; }
+    }
+    if (total >= 2) {
+      if (big === small) return { value: opposite };
+      return { value: big > small ? 'BIG' : 'SMALL' };
+    }
+    var bw = 0, sw = 0;
+    seq.slice(0, 6).forEach((v, idx) => { var w = 6 - idx; if (v === 'BIG') bw += w; else sw += w; });
+    if (bw + sw === 0) return null;
+    return { value: bw === sw ? opposite : (bw > sw ? 'BIG' : 'SMALL') };
+  }
+  function v14WinRate(results) {
+    if (!results || results.length < 6) return null;
+    var correct = 0, total = 0;
+    for (var i = 0; i < 5 && i + 3 < results.length; i++) {
+      var pred = v14Predict(results.slice(i + 1));
+      var actual = classifyBS(results[i].number);
+      if (pred && actual) { if (pred.value === actual) correct++; total++; }
+    }
+    if (total === 0) return null;
+    return Math.round((correct / total) * 100);
+  }
   function freeStrategyPredict(history) {
     if (!history || history.length < 2) return null;
     var recent = history.slice(0, Math.min(3, history.length));
@@ -3556,6 +3591,7 @@
       v11: v11WinRate(results),
       v12: v12WinRate(results),
       v13: v13WinRate(results),
+      v14: v14WinRate(results),
       free: freeStrategyWinRate(results)
     };
     winRateCache[cacheKey].rates = rates;
@@ -3571,6 +3607,7 @@
     if (ver === 'v1.1') return cached.rates.v11;
     if (ver === 'v1.2') return cached.rates.v12;
     if (ver === 'v1.3') return cached.rates.v13;
+    if (ver === 'v1.4') return cached.rates.v14;
     return null;
   }
   function getFreeWinRate(platformKey, gameKey) {
