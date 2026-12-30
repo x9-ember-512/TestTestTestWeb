@@ -3449,17 +3449,21 @@
     seq.slice(0, 5).forEach((v, i) => { if (v === 'BIG') bigW += weights[i]; else smallW += weights[i]; });
     return { value: bigW > smallW ? 'SMALL' : 'BIG' };
   }
-  function v11WinRate(results) {
-    if (!results || results.length < 6) return null;
-    var testCount = Math.min(20, results.length - 5);
+  var WIN_RATE_TEST_ROUNDS = 40;
+  function backtestWinRate(predictFn, results, minHistory) {
+    if (!results || results.length < minHistory + 1) return null;
+    var testCount = Math.min(WIN_RATE_TEST_ROUNDS, results.length - minHistory);
     var hits = 0, total = 0;
     for (var i = 0; i < testCount; i++) {
-      var pred = v11Predict(results.slice(i + 1));
+      var pred = predictFn(results.slice(i + 1));
       var actual = classifyBS(results[i].number);
-      if (pred && actual) { total++; if (pred.value === actual) hits++; }
+      if (!actual) continue;
+      var pv = (pred && typeof pred === 'object') ? pred.value : pred;
+      if (pv) { total++; if (pv === actual) hits++; }
     }
     return total > 0 ? Math.round(hits / total * 100) : null;
   }
+  function v11WinRate(results) { return backtestWinRate(v11Predict, results, 5); }
   function v12Predict(history) {
     if (!history || history.length < 3) return null;
     var last3 = history.slice(0, 3).map(r => classifyBS(r.number)).filter(Boolean);
@@ -3476,18 +3480,7 @@
     if (big === 0 && small === 0) return null;
     return { value: big >= small ? 'BIG' : 'SMALL' };
   }
-  function v12WinRate(results) {
-    if (!results || results.length < 6) return null;
-    var testCount = Math.min(20, results.length - 5);
-    var correct = 0, total = 0;
-    for (var i = 0; i < testCount; i++) {
-      var pred = v12Predict(results.slice(i + 1));
-      var actual = classifyBS(results[i].number);
-      if (pred && actual) { if (pred.value === actual) correct++; total++; }
-    }
-    if (total === 0) return null;
-    return Math.round((correct / total) * 100);
-  }
+  function v12WinRate(results) { return backtestWinRate(v12Predict, results, 3); }
   function v13Predict(history) {
     if (!history || history.length < 2) return null;
     var bsList = history.map(r => classifyBS(r.number)).filter(Boolean);
@@ -3496,18 +3489,7 @@
     if (bsList.length >= 4 && bsList[0] === bsList[1] && bsList[1] === bsList[2] && bsList[2] === bsList[3]) return { value: bsList[0] === 'BIG' ? 'SMALL' : 'BIG' };
     return { value: bsList[0] === 'BIG' ? 'SMALL' : 'BIG' };
   }
-  function v13WinRate(results) {
-    if (!results || results.length < 6) return null;
-    var testCount = Math.min(20, results.length - 4);
-    var correct = 0, total = 0;
-    for (var i = 0; i < testCount; i++) {
-      var pred = v13Predict(results.slice(i + 1));
-      var actual = classifyBS(results[i].number);
-      if (pred && actual) { if (pred.value === actual) correct++; total++; }
-    }
-    if (total === 0) return null;
-    return Math.round((correct / total) * 100);
-  }
+  function v13WinRate(results) { return backtestWinRate(v13Predict, results, 2); }
   function v14Predict(history) {
     if (!history || history.length < 3) return null;
     var seq = history.slice(0, 12).map(r => classifyBS(r.number)).filter(Boolean);
@@ -3531,17 +3513,7 @@
     if (bw + sw === 0) return null;
     return { value: bw === sw ? opposite : (bw > sw ? 'BIG' : 'SMALL') };
   }
-  function v14WinRate(results) {
-    if (!results || results.length < 6) return null;
-    var correct = 0, total = 0;
-    for (var i = 0; i < 5 && i + 3 < results.length; i++) {
-      var pred = v14Predict(results.slice(i + 1));
-      var actual = classifyBS(results[i].number);
-      if (pred && actual) { if (pred.value === actual) correct++; total++; }
-    }
-    if (total === 0) return null;
-    return Math.round((correct / total) * 100);
-  }
+  function v14WinRate(results) { return backtestWinRate(v14Predict, results, 3); }
   function freeStrategyPredict(history) {
     if (!history || history.length < 2) return null;
     var recent = history.slice(0, Math.min(3, history.length));
@@ -3555,18 +3527,7 @@
     if (s > b) return 'SMALL';
     return classifyBS(recent[0].number);
   }
-  function freeStrategyWinRate(results) {
-    if (!results || results.length < 5) return null;
-    var testCount = Math.min(20, results.length - 4);
-    var ok = 0, tot = 0;
-    for (var i = 0; i < testCount; i++) {
-      var p = freeStrategyPredict(results.slice(i + 1));
-      var a = classifyBS(results[i].number);
-      if (p && a) { if (p === a) ok++; tot++; }
-    }
-    if (tot === 0) return null;
-    return Math.round((ok / tot) * 100);
-  }
+  function freeStrategyWinRate(results) { return backtestWinRate(freeStrategyPredict, results, 2); }
 
   async function fetchWinRateResults(platformKey, gameKey) {
     const path = PLATFORM_FIREBASE[platformKey] && PLATFORM_FIREBASE[platformKey][gameKey];
