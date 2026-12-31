@@ -3431,6 +3431,23 @@
   const predictionLockedClicks = {};
   const PREDICTION_LOCK_THRESHOLD = 3;
 
+  // ===== V1.4 Fixing Mode gate =====
+  // V14_MODE = 'fixing' → Version 1.4 only for V14_ALLOW_IDS. Guest / other IDs see "Fixing" and cannot open it.
+  // V14_MODE = 'active' → normal permission (no extra gate).
+  const V14_MODE = 'fixing';
+  const V14_ALLOW_IDS = ['6612134641'];
+  function isV14FixingForCurrentUser() {
+    if (V14_MODE !== 'fixing') return false;
+    if (appState.mode !== 'user') return true;   // guest / not logged in
+    let data = userDataCache;
+    if (!data) { try { data = JSON.parse(localStorage.getItem('webUserData') || '{}'); } catch (e) { data = {}; } }
+    const id = String((data && data.chatId) || '').trim();
+    return !(id && V14_ALLOW_IDS.indexOf(id) !== -1);
+  }
+  function isV14FixingItem(v) {
+    return !!(v && v.ver === 'v1.4' && isV14FixingForCurrentUser());
+  }
+
   function classifyBS(num) {
     var n = parseInt(num, 10);
     if (isNaN(n)) return null;
@@ -3747,16 +3764,17 @@
     if (g.special && g.special.length) {
       html += '<div class="pred-version-section"><div class="pred-version-label">Special</div><div class="pred-version-row-h">';
       g.special.forEach(v => {
+        const v14Fixing = isV14FixingItem(v);
         let cls = 'pred-version-btn special';
-        if (v.placeholder) cls += ' is-placeholder';
-        const locked = !isPremium && !v.placeholder;
+        if (v.placeholder || v14Fixing) cls += ' is-placeholder';
+        const locked = !isPremium && !v.placeholder && !v14Fixing;
         if (locked) cls += ' is-locked-premium';
-        const iconHtml = v.placeholder
+        const iconHtml = (v.placeholder || v14Fixing)
           ? '<span class="ver-icon"><i class="fa-solid fa-wrench"></i></span>'
           : locked
             ? '<span class="ver-icon"><i class="fa-solid fa-lock"></i></span>'
             : '<span class="ver-icon"><i class="fa-solid fa-crown"></i></span>';
-        const winRateHtml = v.placeholder
+        const winRateHtml = (v.placeholder || v14Fixing)
           ? '<span class="ver-winrate fixing">' + escapeHtml(T[currentLang].fixing || 'Fixing...') + '</span>'
           : '<span class="ver-winrate loading">...</span>';
         html += '<button class="' + cls + '" data-ver="' + v.ver + '" data-type="special" onclick="handlePredVersionClick(\'' + gameKey + '\', \'' + v.ver + '\', \'special\')">' +
@@ -3831,7 +3849,7 @@
     const list = g[type] || [];
     const v = list.find(item => item.ver === verKey);
     if (!v) return;
-    if (v.placeholder) { showFixingBanner(); return; }
+    if (v.placeholder || isV14FixingItem(v)) { showFixingBanner(); return; }
     if (type === 'special' && !predictionState.unlocked) {
       const key = 'special_' + gameKey + '_' + verKey;
       predictionLockedClicks[key] = (predictionLockedClicks[key] || 0) + 1;
@@ -3863,7 +3881,7 @@
     const list = g[type] || [];
     const v = list.find(item => item.ver === verKey);
     if (!v) return;
-    if (v.placeholder) { showFixingBanner(); return; }
+    if (v.placeholder || isV14FixingItem(v)) { showFixingBanner(); return; }
     predictionState.game = gameKey;
     predictionState.ver = verKey;
     predictionState.type = type;
